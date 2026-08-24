@@ -39,6 +39,7 @@ lerna-debug.log*
 .cache/
 .eslintcache
 
-# Exclude videos over GitHub 100MB limit
+# Exclude raw local heavy videos
+BiohubVenture Evento.mp4
 public/videos/testimonial3.mp4
 

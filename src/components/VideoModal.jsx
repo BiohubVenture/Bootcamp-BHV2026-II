@@ -43,7 +43,7 @@ export default function VideoModal({ isOpen, onClose, videoData }) {
     >
       {/* Modal Container */}
       <div 
-        className="relative w-full max-w-sm sm:max-w-md bg-bio-navyDeep rounded-3xl shadow-2xl border-2 border-bio-green/30 overflow-hidden flex flex-col my-auto max-h-[90vh]"
+        className={`relative w-full ${videoData.isLandscape ? 'max-w-3xl sm:max-w-4xl' : 'max-w-sm sm:max-w-md'} bg-bio-navyDeep rounded-3xl shadow-2xl border-2 border-bio-green/30 overflow-hidden flex flex-col my-auto max-h-[92vh]`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}
@@ -52,21 +52,21 @@ export default function VideoModal({ isOpen, onClose, videoData }) {
             <span className="px-3 py-1 rounded-full bg-bio-green text-white font-black text-[10px] uppercase tracking-wider shadow-md">
               {videoData.tag || 'BHV Testimonio'}
             </span>
-            <span className="text-white text-xs font-bold truncate max-w-[180px]">
+            <span className="text-white text-xs font-bold truncate max-w-[240px]">
               {videoData.company || 'Biohub Venture'}
             </span>
           </div>
 
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-bio-green transition-colors border border-white/20"
+            className="w-9 h-9 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-bio-green transition-colors border border-white/20 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Video Frame / Native HTML5 Video Player */}
-        <div className="relative aspect-[9/16] w-full bg-black flex items-center justify-center overflow-hidden group">
+        <div className={`relative ${videoData.isLandscape ? 'aspect-video' : 'aspect-[9/16]'} w-full bg-black flex items-center justify-center overflow-hidden group`}>
           <video
             ref={videoRef}
             src={videoData.videoUrl}
@@ -74,7 +74,8 @@ export default function VideoModal({ isOpen, onClose, videoData }) {
             loop
             muted={isMuted}
             playsInline
-            className="w-full h-full object-cover cursor-pointer"
+            controls={videoData.isLandscape}
+            className={`w-full h-full ${videoData.isLandscape ? 'object-contain' : 'object-cover'} cursor-pointer`}
             onClick={togglePlay}
           />
 

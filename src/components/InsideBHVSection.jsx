@@ -9,16 +9,17 @@ export default function InsideBHVSection({ onOpenApply, currentLang }) {
   const [hoveredVideoId, setHoveredVideoId] = useState(null);
 
   const explainerVideoData = {
-    title: 'Biohub Venture Metodología & Ecosistema',
-    author: 'Equipo Consorcio BHV',
-    role: 'Plataforma Biotecnológica',
-    company: 'BHV Amazonía',
-    tag: 'Vídeo Oficial 90s',
-    quote: 'Descubre cómo conectamos la investigación científica de laboratorio con fondos de inversión y corporaciones globales en 8 semanas.',
-    highlight: '8 Semanas • 3 Aliados del Consorcio',
-    videoUrl: '/videos/testimonial1.mp4',
+    title: 'Biohub Venture — Video Institucional',
+    author: 'Biohub Venture',
+    role: 'Ecosistema de Aceleración Biotecnológica',
+    company: 'Consorcio BioGenia • IGBM • Scale UP',
+    tag: 'Vídeo Institucional',
+    quote: 'Impulsamos y conectamos la investigación científica de laboratorio con fondos de inversión, corporaciones y bioemprendimientos de alto impacto en la Amazonía.',
+    highlight: 'BioGenia • IGBM • Scale UP',
+    videoUrl: '/videos/biohub_institucional.mp4',
     icon: Dna,
-    iconBg: '#2D9B4C'
+    iconBg: '#2D9B4C',
+    isLandscape: true
   };
 
   const steps = [
