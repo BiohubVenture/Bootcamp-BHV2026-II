@@ -1,0 +1,40 @@
+name: Supabase Keep-Alive
+
+# Evita que el proyecto de Supabase en plan gratuito se pause por inactividad (7 días).
+# Configura en GitHub -> Settings -> Secrets and variables -> Actions:
+#   - SUPABASE_URL       (ej. https://tu-proyecto.supabase.co)
+#   - SUPABASE_ANON_KEY  (clave pública anon de Supabase)
+
+on:
+  schedule:
+    # Ejecuta cada 4 días a las 12:00 UTC
+    - cron: '0 12 */4 * *'
+  workflow_dispatch:
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::warning::Faltan los secrets SUPABASE_URL o SUPABASE_ANON_KEY en GitHub Actions."
+            exit 0
+          fi
+
+          HTTP_STATUS=$(curl -s -o /tmp/supabase_response.txt -w "%{http_code}" \
+            "${SUPABASE_URL}/rest/v1/startups?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}")
+
+          echo "Supabase Keep-Alive HTTP status: ${HTTP_STATUS}"
+          if [ "$HTTP_STATUS" -ge 200 ] && [ "$HTTP_STATUS" -lt 300 ]; then
+            echo "Supabase activo y respondiendo correctamente."
+          else
+            echo "::error::Supabase respondió con HTTP ${HTTP_STATUS}"
+            cat /tmp/supabase_response.txt
+            exit 1
+          fi

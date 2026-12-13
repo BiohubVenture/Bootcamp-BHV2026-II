@@ -1,15 +1,19 @@
 import React, { useState } from 'react';
-import { BOOTCAMP_WEEKS } from '../data/mockData';
+import { getLocalizedData } from '../data/mockData';
 import { TRANSLATIONS } from '../data/translations';
+import { useLanguage } from '../context/LanguageContext';
 import { 
-  Globe, Lightbulb, BarChart3, Users, Box, Rocket, DollarSign, Award, ArrowRight, CheckCircle2, Calendar 
+  Globe, Lightbulb, BarChart3, Users, Box, Rocket, DollarSign, Award, CheckCircle2 
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const weekIcons = [Globe, Lightbulb, BarChart3, Users, Box, Rocket, DollarSign, Award];
 
 export default function BootcampTimeline({ onOpenApply, currentLang }) {
-  const t = TRANSLATIONS[currentLang] || TRANSLATIONS.ES;
+  const { lang, tx } = useLanguage();
+  const activeLang = currentLang || lang;
+  const t = TRANSLATIONS[activeLang] || TRANSLATIONS.ES;
+  const { BOOTCAMP_WEEKS } = getLocalizedData(activeLang);
   const [activeWeek, setActiveWeek] = useState(0);
 
   return (
@@ -72,7 +76,7 @@ export default function BootcampTimeline({ onOpenApply, currentLang }) {
                     <IconComp className="w-4 h-4" />
                   </div>
                   <span className="text-[10px] font-mono font-black uppercase">
-                    SEM {w.week}
+                    {tx('SEM', 'WK', 'SEM')} {w.week}
                   </span>
                   <span className="text-[11px] font-extrabold truncate w-full mt-0.5">
                     {w.title.split(' ')[0]}
@@ -90,7 +94,11 @@ export default function BootcampTimeline({ onOpenApply, currentLang }) {
             <div className="lg:col-span-8 space-y-4">
               <div className="flex items-center space-x-3">
                 <span className="px-3.5 py-1 rounded-full bg-bio-green text-white text-xs font-black font-mono shadow-xs">
-                  SEMANA {BOOTCAMP_WEEKS[activeWeek].week} DE 08
+                  {tx(
+                    `SEMANA ${BOOTCAMP_WEEKS[activeWeek].week} DE 08`,
+                    `WEEK ${BOOTCAMP_WEEKS[activeWeek].week} OF 08`,
+                    `SEMANA ${BOOTCAMP_WEEKS[activeWeek].week} DE 08`
+                  )}
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-bio-navy">
                   {BOOTCAMP_WEEKS[activeWeek].title}

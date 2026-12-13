@@ -1,7 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { X, Play, Pause, Volume2, VolumeX, Sparkles, ShieldCheck, Dna, Bot, Leaf, Award } from 'lucide-react';
+import { X, Play, Volume2, VolumeX, Sparkles, ShieldCheck } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function VideoModal({ isOpen, onClose, videoData }) {
+  const { tx } = useLanguage();
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const videoRef = useRef(null);
@@ -50,7 +52,7 @@ export default function VideoModal({ isOpen, onClose, videoData }) {
         <div className="flex items-center justify-between p-4 bg-gradient-to-b from-black/90 via-black/50 to-transparent absolute top-0 left-0 right-0 z-30">
           <div className="flex items-center space-x-2">
             <span className="px-3 py-1 rounded-full bg-bio-green text-white font-black text-[10px] uppercase tracking-wider shadow-md">
-              {videoData.tag || 'BHV Testimonio'}
+              {videoData.tag || tx('Testimonio BHV', 'BHV Testimonial', 'Depoimento BHV')}
             </span>
             <span className="text-white text-xs font-bold truncate max-w-[240px]">
               {videoData.company || 'Biohub Venture'}
@@ -59,6 +61,8 @@ export default function VideoModal({ isOpen, onClose, videoData }) {
 
           <button
             onClick={onClose}
+            aria-label={tx('Cerrar vídeo', 'Close video', 'Fechar vídeo')}
+            title={tx('Cerrar', 'Close', 'Fechar')}
             className="w-9 h-9 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-bio-green transition-colors border border-white/20 cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -83,6 +87,7 @@ export default function VideoModal({ isOpen, onClose, videoData }) {
           {!isPlaying && (
             <button 
               onClick={togglePlay}
+              aria-label={tx('Reproducir vídeo', 'Play video', 'Reproduzir vídeo')}
               className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-bio-green/90 text-white flex items-center justify-center shadow-2xl border-2 border-white/40 z-20"
             >
               <Play className="w-8 h-8 fill-current ml-1" />
@@ -93,6 +98,8 @@ export default function VideoModal({ isOpen, onClose, videoData }) {
           <div className="absolute bottom-4 right-4 flex items-center space-x-2 z-30">
             <button
               onClick={toggleMute}
+              aria-label={isMuted ? tx('Activar sonido', 'Unmute', 'Ativar som') : tx('Silenciar', 'Mute', 'Silenciar')}
+              title={isMuted ? tx('Activar sonido', 'Unmute', 'Ativar som') : tx('Silenciar', 'Mute', 'Silenciar')}
               className="w-10 h-10 rounded-full bg-black/70 backdrop-blur-xs text-white flex items-center justify-center border border-white/20 hover:bg-bio-green transition-colors"
             >
               {isMuted ? <VolumeX className="w-5 h-5 text-red-400" /> : <Volume2 className="w-5 h-5 text-bio-green" />}

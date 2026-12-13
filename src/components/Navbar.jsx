@@ -1,15 +1,24 @@
 import React, { useState } from 'react';
-import { Menu, X, ChevronDown, Sparkles, Globe, ArrowRight, Flame, BarChart3, ShieldCheck } from 'lucide-react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Menu, X, ChevronDown, Sparkles, Globe, BarChart3 } from 'lucide-react';
+import { Link, NavLink } from 'react-router-dom';
 import { TRANSLATIONS } from '../data/translations';
+import { useLanguage } from '../context/LanguageContext';
 import bhvLogo from '../assets/logoBHV.png';
+
+const LANGUAGES = [
+  { code: 'ES', label: 'Español' },
+  { code: 'EN', label: 'English' },
+  { code: 'PT', label: 'Português' }
+];
 
 export default function Navbar({ onOpenApply, onOpenSrl, currentLang, onSelectLang }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
-  const navigate = useNavigate();
+  const { lang, setLang, tx } = useLanguage();
 
-  const t = TRANSLATIONS[currentLang] || TRANSLATIONS.ES;
+  const activeLang = currentLang || lang;
+  const handleLangChange = onSelectLang || setLang;
+  const t = TRANSLATIONS[activeLang] || TRANSLATIONS.ES;
 
   const navLinks = [
     { name: t.nav.inicio, path: '/' },
@@ -44,7 +53,7 @@ export default function Navbar({ onOpenApply, onOpenSrl, currentLang, onSelectLa
               className="bg-bio-green/20 hover:bg-bio-green/40 text-bio-neon px-2.5 py-0.5 rounded text-[10px] uppercase font-extrabold border border-bio-green/40 flex items-center transition-colors cursor-pointer"
             >
               <BarChart3 className="w-3 h-3 mr-1" />
-              <span>Evaluar Madurez SRL</span>
+              <span>{t.nav.evalSrl}</span>
             </button>
             <button
               type="button"
@@ -62,17 +71,24 @@ export default function Navbar({ onOpenApply, onOpenSrl, currentLang, onSelectLa
         <div className="flex items-center justify-between h-20">
           
           {/* Left: Logo */}
-          <Link to="/" className="flex items-center flex-shrink-0 group py-1">
+          <Link
+            to="/"
+            className="flex items-center flex-shrink-0 group py-1"
+            aria-label={tx('Biohub Venture — Inicio', 'Biohub Venture — Home', 'Biohub Venture — Início')}
+          >
             <img
               src={bhvLogo}
               alt="Biohub Venture"
-              className="h-10 md:h-12 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
+              className="h-10 md:h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
               loading="eager"
             />
           </Link>
 
           {/* Center: Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2">
+          <nav
+            aria-label={tx('Navegación principal', 'Main navigation', 'Navegação principal')}
+            className="hidden lg:flex items-center space-x-1 xl:space-x-2"
+          >
             {navLinks.map((link) => (
               <NavLink
                 key={link.path}
@@ -98,7 +114,7 @@ export default function Navbar({ onOpenApply, onOpenSrl, currentLang, onSelectLa
           </nav>
 
           {/* Right: Actions */}
-          <div className="hidden md:flex items-center space-x-3 flex-shrink-0 ml-auto lg:ml-0">
+          <div className="hidden lg:flex items-center space-x-3 flex-shrink-0">
             
             {/* SRL Readiness Calculator Trigger */}
             <button
@@ -106,41 +122,39 @@ export default function Navbar({ onOpenApply, onOpenSrl, currentLang, onSelectLa
               className="flex items-center space-x-1.5 text-xs font-bold text-bio-navy border border-bio-navy/20 px-3 py-2 rounded-xl hover:bg-bio-green/10 hover:border-bio-green transition shadow-2xs cursor-pointer"
             >
               <BarChart3 className="w-4 h-4 text-bio-green" />
-              <span>Evaluar SRL</span>
+              <span>{t.nav.evalSrlShort}</span>
             </button>
 
             {/* Interactive Language Selector Dropdown */}
             <div className="relative">
               <button
                 onClick={() => setLangDropdownOpen(!langDropdownOpen)}
+                aria-label={tx('Seleccionar idioma', 'Select language', 'Selecionar idioma')}
+                aria-expanded={langDropdownOpen}
                 className="flex items-center space-x-1.5 text-xs font-bold text-bio-navy border border-bio-navy/20 px-3 py-2 rounded-xl hover:bg-bio-paper transition shadow-2xs cursor-pointer"
               >
                 <Globe className="w-4 h-4 text-bio-green" />
-                <span>{currentLang}</span>
+                <span>{activeLang}</span>
                 <ChevronDown className="w-3.5 h-3.5 ml-0.5 text-bio-navy/60" />
               </button>
 
               {langDropdownOpen && (
                 <div className="absolute right-0 mt-2 w-32 bg-white border border-bio-navy/10 rounded-xl shadow-xl py-1.5 z-50">
-                  {[
-                    { code: 'ES', label: 'Español' },
-                    { code: 'EN', label: 'English' },
-                    { code: 'PT', label: 'Português' }
-                  ].map((l) => (
+                  {LANGUAGES.map((l) => (
                     <button
                       key={l.code}
                       onClick={() => {
-                        onSelectLang(l.code);
+                        handleLangChange(l.code);
                         setLangDropdownOpen(false);
                       }}
                       className={`w-full text-left px-3.5 py-2 text-xs font-bold transition-colors flex items-center justify-between cursor-pointer ${
-                        currentLang === l.code 
+                        activeLang === l.code 
                           ? 'text-bio-green bg-bio-neon/15 font-black' 
                           : 'text-bio-navy hover:bg-bio-cream'
                       }`}
                     >
                       <span>{l.label}</span>
-                      {currentLang === l.code && <span className="w-1.5 h-1.5 rounded-full bg-bio-green" />}
+                      {activeLang === l.code && <span className="w-1.5 h-1.5 rounded-full bg-bio-green" />}
                     </button>
                   ))}
                 </div>
@@ -161,6 +175,8 @@ export default function Navbar({ onOpenApply, onOpenSrl, currentLang, onSelectLa
           <div className="lg:hidden flex items-center space-x-2">
             <button
               onClick={onOpenSrl}
+              aria-label={t.nav.evalSrl}
+              title={t.nav.evalSrl}
               className="px-2.5 py-1.5 text-xs font-bold text-bio-navy bg-bio-cream border border-bio-navy/20 rounded-lg flex items-center"
             >
               <BarChart3 className="w-3.5 h-3.5 text-bio-green mr-1" />
@@ -176,6 +192,8 @@ export default function Navbar({ onOpenApply, onOpenSrl, currentLang, onSelectLa
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? tx('Cerrar menú', 'Close menu', 'Fechar menu') : tx('Abrir menú', 'Open menu', 'Abrir menu')}
+              aria-expanded={mobileMenuOpen}
               className="p-2 text-bio-navy hover:text-bio-green focus:outline-none"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -188,7 +206,10 @@ export default function Navbar({ onOpenApply, onOpenSrl, currentLang, onSelectLa
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-b border-bio-navy/10 px-4 pt-3 pb-6 space-y-3">
-          <nav className="flex flex-col space-y-1">
+          <nav
+            aria-label={tx('Navegación móvil', 'Mobile navigation', 'Navegação móvel')}
+            className="flex flex-col space-y-1"
+          >
             {navLinks.map((link) => (
               <NavLink
                 key={link.path}
@@ -207,8 +228,49 @@ export default function Navbar({ onOpenApply, onOpenSrl, currentLang, onSelectLa
             ))}
           </nav>
 
+          {/* Mobile Language Switcher */}
+          <div className="pt-3 border-t border-bio-navy/10 space-y-2">
+            <div className="flex items-center justify-between px-1">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-bio-textMuted flex items-center gap-1.5">
+                <Globe className="w-3.5 h-3.5 text-bio-green" />
+                <span>{tx('Idioma', 'Language', 'Idioma')}</span>
+              </span>
+              <div className="flex items-center gap-1.5">
+                {LANGUAGES.map((l) => (
+                  <button
+                    key={l.code}
+                    type="button"
+                    onClick={() => {
+                      handleLangChange(l.code);
+                      setMobileMenuOpen(false);
+                    }}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                      activeLang === l.code
+                        ? 'bg-bio-green text-white font-black'
+                        : 'bg-bio-cream text-bio-navy hover:bg-bio-paper border border-bio-navy/10'
+                    }`}
+                  >
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
           <div className="pt-3 border-t border-bio-navy/10 flex flex-col space-y-2">
             <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenSrl();
+              }}
+              className="w-full py-2.5 rounded-xl bg-bio-cream border border-bio-navy/15 text-bio-navy text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5"
+            >
+              <BarChart3 className="w-4 h-4 text-bio-green" />
+              <span>{t.nav.evalSrl}</span>
+            </button>
+            <button
+              type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenApply();

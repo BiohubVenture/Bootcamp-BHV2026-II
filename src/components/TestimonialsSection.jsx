@@ -1,27 +1,50 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { ArrowRight, ExternalLink, Quote, Sparkles, Trophy, Newspaper, MessageSquare, Award, Play, Pause } from 'lucide-react';
+import { ArrowRight, ExternalLink, Quote, Sparkles, Trophy, Newspaper, MessageSquare, Award } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getPublishedMentions } from '../services/mentionsService';
+import { useLanguage } from '../context/LanguageContext';
 
-const TYPE_CONFIG = {
-  testimonial: { label: 'Testimonio', bg: 'bg-emerald-50 text-emerald-700 border-emerald-200', icon: MessageSquare },
-  news: { label: 'Noticia', bg: 'bg-blue-50 text-blue-700 border-blue-200', icon: Newspaper },
-  award: { label: 'Premio / Hito', bg: 'bg-amber-50 text-amber-700 border-amber-200', icon: Trophy },
-  mention: { label: 'Mención', bg: 'bg-purple-50 text-purple-700 border-purple-200', icon: Award }
-};
-
-export default function TestimonialsSection() {
+export default function TestimonialsSection({ currentLang }) {
+  const { lang, tx } = useLanguage();
+  const activeLang = currentLang || lang;
   const [mentions, setMentions] = useState([]);
   const [isPaused, setIsPaused] = useState(false);
   const marqueeRef = useRef(null);
 
+  const typeConfig = {
+    testimonial: {
+      label: tx('Testimonio', 'Testimonial', 'Depoimento'),
+      bg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      icon: MessageSquare
+    },
+    news: {
+      label: tx('Noticia', 'News', 'Notícia'),
+      bg: 'bg-blue-50 text-blue-700 border-blue-200',
+      icon: Newspaper
+    },
+    award: {
+      label: tx('Premio / Hito', 'Award / Milestone', 'Prêmio / Marco'),
+      bg: 'bg-amber-50 text-amber-700 border-amber-200',
+      icon: Trophy
+    },
+    mention: {
+      label: tx('Mención', 'Mention', 'Menção'),
+      bg: 'bg-purple-50 text-purple-700 border-purple-200',
+      icon: Award
+    }
+  };
+
   useEffect(() => {
-    getPublishedMentions().then((data) => {
-      if (data && data.length) {
+    let cancelled = false;
+    getPublishedMentions({ lang: activeLang }).then((data) => {
+      if (!cancelled && data && data.length) {
         setMentions(data);
       }
     });
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [activeLang]);
 
   if (!mentions.length) return null;
 
@@ -42,15 +65,23 @@ export default function TestimonialsSection() {
           <div className="space-y-3 max-w-2xl">
             <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-bio-green/15 border border-bio-green/30 text-bio-greenDark text-xs font-mono font-black uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5 text-bio-green" />
-              <span>Testimonios y Menciones</span>
+              <span>{tx('Testimonios y Menciones', 'Testimonials & Media Mentions', 'Depoimentos e Menções')}</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-bio-navy tracking-tight leading-tight">
-              Lo que dicen nuestros founders, aliados y medios
+              {tx(
+                'Lo que dicen nuestros founders, aliados y medios',
+                'What Our Founders, Partners & Media Say',
+                'O que Dizem Nossos Fundadores, Parceiros e Mídia'
+              )}
             </h2>
 
             <p className="text-bio-textMuted text-sm sm:text-base leading-relaxed">
-              El ecosistema biotecnológico amazónico en voz de quienes lo están construyendo e impulsando.
+              {tx(
+                'El ecosistema biotecnológico amazónico en voz de quienes lo están construyendo e impulsando.',
+                'The Amazonian biotech ecosystem in the voices of those building and driving it forward.',
+                'O ecossistema biotecnológico amazônico na voz de quem o está construindo e impulsionando.'
+              )}
             </p>
           </div>
 
@@ -58,14 +89,14 @@ export default function TestimonialsSection() {
           <div className="flex items-center space-x-4 flex-shrink-0">
             <div className="hidden sm:flex items-center space-x-2 text-xs font-bold text-bio-textMuted bg-white/80 border border-bio-navy/10 px-3 py-1.5 rounded-full shadow-2xs">
               <span className="w-2 h-2 rounded-full bg-bio-green animate-pulse" />
-              <span>Pasa el cursor para pausar</span>
+              <span>{tx('Pasa el cursor para pausar', 'Hover to pause', 'Passe o cursor para pausar')}</span>
             </div>
 
             <Link 
               to="/menciones"
               className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-bio-navy hover:bg-bio-navyDark text-white text-xs font-extrabold transition-colors shadow-sm"
             >
-              <span>Ver todas las menciones</span>
+              <span>{tx('Ver todas las menciones', 'View all mentions', 'Ver todas as menções')}</span>
               <ArrowRight className="w-3.5 h-3.5 text-bio-neon" />
             </Link>
           </div>
@@ -92,8 +123,8 @@ export default function TestimonialsSection() {
           className={`flex gap-6 animate-marquee-left ${isPaused ? '[animation-play-state:paused]' : ''}`}
         >
           {displayItems.map((item, index) => {
-            const config = TYPE_CONFIG[item.mention_type] || TYPE_CONFIG.mention;
-            const text = item.quote || item.summary || item.title || 'Mención oficial';
+            const config = typeConfig[item.mention_type] || typeConfig.mention;
+            const text = item.quote || item.summary || item.title || tx('Mención oficial', 'Official mention', 'Menção oficial');
             const IconComp = config.icon;
 
             return (
@@ -135,9 +166,9 @@ export default function TestimonialsSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center space-x-1 text-[11px] font-extrabold text-bio-green hover:text-bio-greenDark transition-colors flex-shrink-0 bg-bio-paper/60 hover:bg-bio-green/10 px-2.5 py-1 rounded-lg"
-                      title="Ver publicación original"
+                      title={tx('Ver publicación original', 'View original publication', 'Ver publicação original')}
                     >
-                      <span>Fuente</span>
+                      <span>{tx('Fuente', 'Source', 'Fonte')}</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   )}

@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { RFS_ITEMS } from '../data/mockData';
-import { TRANSLATIONS } from '../data/translations';
+import React, { useState, useEffect, useMemo } from 'react';
+import { getLocalizedData } from '../data/mockData';
 import {
   Handshake,
   PlusCircle,
@@ -8,18 +7,18 @@ import {
   Building2,
   EyeOff,
   MapPin,
-  Info,
-  Sparkles
+  Info
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import RfsModal from './RfsModal';
 import RfsChallengeCard from './RfsChallengeCard';
 import SubmitCorporateNeedModal from './SubmitCorporateNeedModal';
 import CorporateNeedDetailModal from './CorporateNeedDetailModal';
-import { getCorporateNeedsDatabase } from '../services/dbService';
+import { getCorporateNeedsDatabase, getLocalizedCorporateNeeds } from '../services/dbService';
+import { useLanguage } from '../context/LanguageContext';
 
-export default function RfsSection({ onOpenApply, currentLang }) {
-  const t = TRANSLATIONS[currentLang] || TRANSLATIONS.ES;
+export default function RfsSection({ onOpenApply }) {
+  const { lang, tx } = useLanguage();
   
   // 'rfs' | 'corporate'
   const [activeTab, setActiveTab] = useState('rfs');
@@ -41,9 +40,32 @@ export default function RfsSection({ onOpenApply, currentLang }) {
     setActiveTab('corporate');
   };
 
+  const localizedRfsItems = useMemo(() => getLocalizedData(lang).RFS_ITEMS, [lang]);
+  const localizedCorporateNeeds = useMemo(
+    () => getLocalizedCorporateNeeds(corporateNeeds, lang),
+    [corporateNeeds, lang]
+  );
+
   // Mostrar exactamente 3 de cada modo
-  const displayedRfs = RFS_ITEMS.slice(0, 3);
-  const displayedCorporate = corporateNeeds.slice(0, 3);
+  const displayedRfs = localizedRfsItems.slice(0, 3);
+  const displayedCorporate = localizedCorporateNeeds.slice(0, 3);
+
+  const activeRfsItem = selectedRfs
+    ? localizedRfsItems.find(item => item.id === selectedRfs.id) || selectedRfs
+    : null;
+
+  const activeCorporateNeedItem = selectedCorporateNeed
+    ? localizedCorporateNeeds.find(item => item.id === selectedCorporateNeed.id) || selectedCorporateNeed
+    : null;
+
+  const formatCollabShort = (c) => {
+    if (c === 'codesarrollo') return tx('🔬 Co-Desarrollo', '🔬 Co-Development', '🔬 Co-Desenvolvimento');
+    if (c === 'piloto') return tx('🌱 Piloto', '🌱 Pilot', '🌱 Piloto');
+    if (c === 'licencia') return tx('📜 Licencia', '📜 License', '📜 Licença');
+    if (c === 'transferencia') return tx('🔄 Transferencia', '🔄 Tech Transfer', '🔄 Transferência');
+    if (c === 'venture_client') return '💼 Venture Client';
+    return c;
+  };
 
   return (
     <section id="rfs" className="py-16 bg-bio-cream border-b border-bio-navy/10 relative overflow-hidden">
@@ -60,7 +82,7 @@ export default function RfsSection({ onOpenApply, currentLang }) {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <span className="px-3.5 py-1 rounded-full bg-bio-neon/20 border border-bio-neon/30 text-bio-neon text-xs font-mono font-black uppercase tracking-wider flex items-center gap-1.5">
                 <Handshake className="w-3.5 h-3.5" />
-                Innovación Abierta
+                {tx('Innovación Abierta', 'Open Innovation', 'Inovação Aberta')}
               </span>
 
               {/* Botón de acción contextual según el modo */}
@@ -70,7 +92,7 @@ export default function RfsSection({ onOpenApply, currentLang }) {
                   onClick={onOpenApply}
                   className="px-5 py-2.5 rounded-xl bg-bio-neon text-bio-navyDark font-black text-xs uppercase tracking-wider hover:bg-white transition-all shadow-md flex items-center gap-1.5"
                 >
-                  <span>Postular Solución</span>
+                  <span>{tx('Postular Solución', 'Submit Solution', 'Submeter Solução')}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               ) : (
@@ -80,17 +102,25 @@ export default function RfsSection({ onOpenApply, currentLang }) {
                   className="px-5 py-2.5 rounded-xl bg-bio-neon text-bio-navyDark font-black text-xs uppercase tracking-wider hover:bg-white transition-all shadow-md flex items-center gap-1.5"
                 >
                   <PlusCircle className="w-3.5 h-3.5" />
-                  <span>Proponer Reto de tu Empresa</span>
+                  <span>{tx('Proponer Reto de tu Empresa', 'Submit Corporate Challenge', 'Propor Desafio da sua Empresa')}</span>
                 </button>
               )}
             </div>
 
             <div className="max-w-3xl space-y-3">
               <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-                Innovación Abierta: Conectamos los retos de la industria con la ciencia abierta
+                {tx(
+                  'Innovación Abierta: Conectamos los retos de la industria con la ciencia abierta',
+                  'Open Innovation: Connecting industry challenges with open science',
+                  'Inovação Aberta: Conectamos os desafios da indústria com a ciência aberta'
+                )}
               </h2>
               <p className="text-sm text-gray-300 leading-relaxed">
-                Descubre los desafíos prioritarios de la Amazonía para crear bionegocios o incorpora las demandas tecnológicas de tu empresa para co-desarrollar soluciones de alto impacto.
+                {tx(
+                  'Descubre los desafíos prioritarios de la Amazonía para crear bionegocios o incorpora las demandas tecnológicas de tu empresa para co-desarrollar soluciones de alto impacto.',
+                  'Discover priority Amazonian challenges to build bio-ventures, or submit your company’s technology needs to co-develop high-impact solutions.',
+                  'Descubra os desafios prioritários da Amazônia para criar bionegócios ou incorpore as demandas tecnológicas da sua empresa para codesenvolver soluções de alto impacto.'
+                )}
               </p>
             </div>
 
@@ -106,7 +136,7 @@ export default function RfsSection({ onOpenApply, currentLang }) {
                       : 'text-gray-300 hover:text-white'
                   }`}
                 >
-                  <span>🌿 Desafíos de la Amazonía</span>
+                  <span>{tx('🌿 Desafíos de la Amazonía', '🌿 Amazonian Challenges', '🌿 Desafios da Amazônia')}</span>
                 </button>
 
                 <button
@@ -118,7 +148,7 @@ export default function RfsSection({ onOpenApply, currentLang }) {
                       : 'text-gray-300 hover:text-white'
                   }`}
                 >
-                  <span>🏢 Retos de Empresas</span>
+                  <span>{tx('🏢 Retos de Empresas', '🏢 Corporate Challenges', '🏢 Desafios Empresariais')}</span>
                 </button>
               </div>
             </div>
@@ -147,7 +177,7 @@ export default function RfsSection({ onOpenApply, currentLang }) {
                 to="/rfs"
                 className="inline-flex items-center justify-center px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-wider text-bio-navy bg-white border-2 border-bio-navy/15 hover:border-bio-green hover:bg-bio-green hover:text-white shadow-sm transition-all group"
               >
-                <span>Ver los 10 Desafíos Esenciales de la Amazonía</span>
+                <span>{tx('Ver los 10 Desafíos Esenciales de la Amazonía', 'View All 10 Essential Amazonian Challenges', 'Ver os 10 Desafios Essenciais da Amazônia')}</span>
                 <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
@@ -176,7 +206,7 @@ export default function RfsSection({ onOpenApply, currentLang }) {
                         {item.isAnonymous ? (
                           <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-bio-navy/90 backdrop-blur-md text-bio-neon border border-bio-neon/30 flex items-center gap-1.5 shadow-sm">
                             <EyeOff className="w-3.5 h-3.5 text-bio-green" />
-                            Demanda Confidencial
+                            {tx('Demanda Confidencial', 'Confidential Challenge', 'Demanda Confidencial')}
                           </span>
                         ) : (
                           <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-bio-green/90 backdrop-blur-md text-white border border-bio-green/30 flex items-center gap-1.5 shadow-sm">
@@ -216,7 +246,7 @@ export default function RfsSection({ onOpenApply, currentLang }) {
                         <div className="pt-1 flex flex-wrap gap-1">
                           {item.collaborationTypes.slice(0, 2).map(c => (
                             <span key={c} className="px-2 py-0.5 rounded-md bg-bio-paper text-bio-navy text-[10px] font-bold border border-bio-navy/10">
-                              {c === 'codesarrollo' ? '🔬 Co-Desarrollo' : c === 'piloto' ? '🌱 Piloto' : c === 'licencia' ? '📜 Licencia' : c === 'venture_client' ? '💼 Venture Client' : c}
+                              {formatCollabShort(c)}
                             </span>
                           ))}
                         </div>
@@ -233,7 +263,7 @@ export default function RfsSection({ onOpenApply, currentLang }) {
                         className="px-3 py-2 rounded-xl text-xs font-bold text-bio-navy hover:bg-bio-cream border border-bio-navy/15 transition-colors flex items-center gap-1"
                       >
                         <Info className="w-3.5 h-3.5 text-bio-green" />
-                        <span>Ficha</span>
+                        <span>{tx('Ficha', 'Brief', 'Ficha')}</span>
                       </button>
 
                       <button
@@ -241,7 +271,7 @@ export default function RfsSection({ onOpenApply, currentLang }) {
                         onClick={onOpenApply}
                         className="inline-flex items-center px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider text-white bg-bio-green hover:bg-bio-greenDark shadow-md transition-all"
                       >
-                        <span>Conectar</span>
+                        <span>{tx('Conectar', 'Connect', 'Conectar')}</span>
                         <ArrowRight className="w-3.5 h-3.5 ml-1" />
                       </button>
                     </div>
@@ -256,7 +286,13 @@ export default function RfsSection({ onOpenApply, currentLang }) {
                 to="/rfs"
                 className="inline-flex items-center justify-center px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-wider text-white bg-bio-navy hover:bg-bio-navyDark shadow-sm transition-all group"
               >
-                <span>Explorar toda la Base de Datos de Necesidades Tecnológicas</span>
+                <span>
+                  {tx(
+                    'Explorar toda la Base de Datos de Necesidades Tecnológicas',
+                    'Explore the Full Technology Needs Database',
+                    'Explorar toda a Base de Dados de Necessidades Tecnológicas'
+                  )}
+                </span>
                 <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform text-bio-neon" />
               </Link>
             </div>
@@ -266,10 +302,10 @@ export default function RfsSection({ onOpenApply, currentLang }) {
         {/* ════════════════════════════════════════════════════════════════
             MODALES
            ════════════════════════════════════════════════════════════════ */}
-        {selectedRfs && (
+        {activeRfsItem && (
           <RfsModal
-            rfs={selectedRfs}
-            items={RFS_ITEMS}
+            rfs={activeRfsItem}
+            items={localizedRfsItems}
             onSelect={setSelectedRfs}
             onClose={() => setSelectedRfs(null)}
             onApply={() => {
@@ -285,9 +321,9 @@ export default function RfsSection({ onOpenApply, currentLang }) {
           onSuccess={handleCorporateCreated}
         />
 
-        {selectedCorporateNeed && (
+        {activeCorporateNeedItem && (
           <CorporateNeedDetailModal
-            need={selectedCorporateNeed}
+            need={activeCorporateNeedItem}
             onClose={() => setSelectedCorporateNeed(null)}
             onApplyMatchmaking={() => {
               setSelectedCorporateNeed(null);

@@ -15,6 +15,7 @@ import {
   TrendingUp,
   Users
 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 const iconMap = {
   1: ShieldCheck,
@@ -29,14 +30,16 @@ const iconMap = {
   10: Landmark
 };
 
-const impactItems = [
-  { key: 'environmental', label: 'Ambiental', Icon: Leaf },
-  { key: 'social', label: 'Social', Icon: Users },
-  { key: 'economic', label: 'Económico', Icon: TrendingUp }
-];
-
 export default function RfsChallengeCard({ rfs, onSelect, compact = false }) {
+  const { tx } = useLanguage();
   const IconComp = iconMap[rfs.id] || Sparkles;
+
+  const impactItems = [
+    { key: 'environmental', label: tx('Ambiental', 'Environmental', 'Ambiental'), Icon: Leaf },
+    { key: 'social', label: tx('Social', 'Social', 'Social'), Icon: Users },
+    { key: 'economic', label: tx('Económico', 'Economic', 'Econômico'), Icon: TrendingUp }
+  ];
+
   const visibleImpacts = impactItems.filter(({ key }) => Boolean(rfs.impact?.[key]));
 
   return (
@@ -59,13 +62,13 @@ export default function RfsChallengeCard({ rfs, onSelect, compact = false }) {
           <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
             <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-bio-navy/90 backdrop-blur-md text-bio-neon border border-bio-neon/30 flex items-center gap-1.5 shadow-sm">
               <IconComp className="w-3.5 h-3.5 text-bio-neon" />
-              <span>Desafío {rfs.number} · {rfs.pillarName}</span>
+              <span>{tx('Desafío', 'Challenge', 'Desafio')} {rfs.number} · {rfs.pillarName}</span>
             </span>
           </div>
 
           <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
             <span className="text-[11px] font-extrabold bg-bio-green/90 backdrop-blur-sm px-2.5 py-0.5 rounded-lg shadow-sm">
-              TAM ref. {rfs.tam}
+              {tx('TAM ref.', 'Ref. TAM', 'TAM ref.')} {rfs.tam}
             </span>
           </div>
         </div>
@@ -82,7 +85,7 @@ export default function RfsChallengeCard({ rfs, onSelect, compact = false }) {
 
           <div className="rounded-xl bg-bio-cream/80 border border-bio-navy/5 p-3">
             <p className="text-[10px] font-black uppercase tracking-wider text-bio-greenDark mb-0.5">
-              Demanda & Señal de Mercado:
+              {tx('Demanda & Señal de Mercado:', 'Demand & Market Signal:', 'Demanda & Sinal de Mercado:')}
             </p>
             <p className="text-xs font-medium text-bio-navy leading-snug line-clamp-2">
               {rfs.marketSignal}
@@ -109,11 +112,11 @@ export default function RfsChallengeCard({ rfs, onSelect, compact = false }) {
       <div className="p-6 pt-0">
         <div className="pt-3 border-t border-bio-navy/10 flex items-center justify-between">
           <span className="text-[11px] font-bold text-bio-textMuted">
-            Cohorte 2026-II
+            {tx('Reto Permanente BHV', 'Permanent BHV Challenge', 'Desafio Permanente BHV')}
           </span>
 
           <span className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider text-bio-green group-hover:translate-x-1 transition-transform">
-            <span>Ver Brief</span>
+            <span>{tx('Ver Brief', 'View Brief', 'Ver Brief')}</span>
             <ArrowRight className="w-4 h-4" />
           </span>
         </div>

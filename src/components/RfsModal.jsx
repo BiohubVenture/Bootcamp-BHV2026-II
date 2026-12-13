@@ -14,15 +14,18 @@ import {
   ChevronLeft,
   ChevronRight
 } from 'lucide-react';
-
-const impactConfig = [
-  { key: 'environmental', label: 'Ambiental', Icon: Leaf },
-  { key: 'social', label: 'Social', Icon: Users },
-  { key: 'economic', label: 'Económico', Icon: LineChart }
-];
+import { useLanguage } from '../context/LanguageContext';
 
 export default function RfsModal({ rfs, items = [], onSelect, onClose, onApply }) {
+  const { tx } = useLanguage();
+
   if (!rfs) return null;
+
+  const impactConfig = [
+    { key: 'environmental', label: tx('Ambiental', 'Environmental', 'Ambiental'), Icon: Leaf },
+    { key: 'social', label: tx('Social', 'Social', 'Social'), Icon: Users },
+    { key: 'economic', label: tx('Económico', 'Economic', 'Econômico'), Icon: LineChart }
+  ];
 
   const currentIndex = items.findIndex((item) => item.id === rfs.id);
   const canNavigate = currentIndex >= 0 && items.length > 1 && onSelect;
@@ -43,7 +46,7 @@ export default function RfsModal({ rfs, items = [], onSelect, onClose, onApply }
             type="button"
             onClick={onClose}
             className="absolute top-4 right-4 p-2 text-gray-300 hover:text-white rounded-lg bg-white/10 hover:bg-white/20 transition-colors z-10"
-            aria-label="Cerrar ficha"
+            aria-label={tx('Cerrar ficha', 'Close brief', 'Fechar ficha')}
           >
             <X className="w-5 h-5" />
           </button>
@@ -68,10 +71,10 @@ export default function RfsModal({ rfs, items = [], onSelect, onClose, onApply }
 
             <div className="mt-5 flex flex-wrap gap-2 text-xs">
               <span className="bg-bio-green text-white font-extrabold px-3 py-1.5 rounded-md">
-                TAM ref. {rfs.tam}
+                {tx('TAM ref.', 'Ref. TAM', 'TAM ref.')} {rfs.tam}
               </span>
               <span className="bg-white/10 text-white font-bold px-3 py-1.5 rounded-md border border-white/10">
-                Convocatoria Biohub Venture 2026-II
+                {tx('Convocatoria Biohub Venture 2026-II', 'Biohub Venture Call 2026-II', 'Chamada Biohub Venture 2026-II')}
               </span>
             </div>
           </div>
@@ -83,7 +86,7 @@ export default function RfsModal({ rfs, items = [], onSelect, onClose, onApply }
               <section className="bg-white rounded-2xl border border-bio-navy/10 p-5">
                 <h4 className="text-xs font-extrabold text-bio-navy uppercase tracking-wider flex items-center gap-2">
                   <ShieldAlert className="w-4 h-4 text-bio-green" />
-                  Antecedente y problema
+                  {tx('Antecedente y problema', 'Background and problem', 'Contexto e problema')}
                 </h4>
                 <p className="mt-3 text-sm text-bio-textMuted leading-relaxed">
                   {rfs.problem}
@@ -93,14 +96,14 @@ export default function RfsModal({ rfs, items = [], onSelect, onClose, onApply }
               <section className="bg-white rounded-2xl border border-bio-navy/10 p-5">
                 <h4 className="text-xs font-extrabold text-bio-navy uppercase tracking-wider flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-bio-neon" />
-                  Demanda de mercado
+                  {tx('Demanda de mercado', 'Market demand', 'Demanda de mercado')}
                 </h4>
                 <p className="mt-3 text-sm text-bio-textMuted leading-relaxed">
                   {rfs.marketDemand || rfs.whyNow}
                 </p>
                 <div className="mt-4 rounded-xl bg-bio-paper/70 border border-bio-navy/5 p-3">
                   <p className="text-[10px] font-black uppercase tracking-wider text-bio-greenDark mb-1">
-                    Por qué ahora
+                    {tx('Por qué ahora', 'Why now', 'Por que agora')}
                   </p>
                   <p className="text-xs text-bio-navy font-semibold leading-relaxed">
                     {rfs.whyNow}
@@ -111,7 +114,7 @@ export default function RfsModal({ rfs, items = [], onSelect, onClose, onApply }
               <section className="bg-white rounded-2xl border border-bio-navy/10 p-5">
                 <h4 className="text-xs font-extrabold text-bio-navy uppercase tracking-wider flex items-center gap-2">
                   <TrendingUp className="w-4 h-4 text-bio-green" />
-                  Impacto potencial
+                  {tx('Impacto potencial', 'Potential impact', 'Impacto potencial')}
                 </h4>
                 <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {impactConfig.map(({ key, label, Icon }) => (
@@ -133,7 +136,7 @@ export default function RfsModal({ rfs, items = [], onSelect, onClose, onApply }
               <section className="bg-white rounded-2xl border border-bio-green/20 p-5">
                 <h4 className="text-xs font-extrabold text-bio-navy uppercase tracking-wider flex items-center gap-2">
                   <Target className="w-4 h-4 text-bio-igbm" />
-                  Perfil buscado
+                  {tx('Perfil buscado', 'Target profile', 'Perfil buscado')}
                 </h4>
                 <p className="mt-3 text-sm text-bio-textMuted leading-relaxed">
                   {rfs.targetProfile}
@@ -143,7 +146,7 @@ export default function RfsModal({ rfs, items = [], onSelect, onClose, onApply }
               <section className="bg-bio-navy text-white rounded-2xl p-5">
                 <h4 className="text-xs font-extrabold uppercase tracking-wider flex items-center gap-2 text-bio-neon">
                   <Lightbulb className="w-4 h-4" />
-                  Prueba BHV en 8 semanas
+                  {tx('Prueba BHV en 8 semanas', '8-week BHV proof plan', 'Validação BHV em 8 semanas')}
                 </h4>
                 <p className="mt-3 text-sm font-bold leading-relaxed">
                   {rfs.successMetrics}
@@ -157,7 +160,7 @@ export default function RfsModal({ rfs, items = [], onSelect, onClose, onApply }
                 <summary className="cursor-pointer list-none text-xs font-extrabold text-bio-navy uppercase tracking-wider flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-bio-accentYellow" />
-                    Consideraciones
+                    {tx('Consideraciones', 'Safeguards & considerations', 'Considerações')}
                   </span>
                   <span className="text-bio-green group-open:rotate-90 transition-transform">›</span>
                 </summary>
@@ -179,14 +182,14 @@ export default function RfsModal({ rfs, items = [], onSelect, onClose, onApply }
                   className="inline-flex items-center gap-1 px-3 py-2 text-xs font-bold text-bio-navy hover:bg-bio-cream rounded-lg transition-colors"
                 >
                   <ChevronLeft className="w-4 h-4" />
-                  RFS anterior
+                  {tx('RFS anterior', 'Previous RFS', 'RFS anterior')}
                 </button>
                 <button
                   type="button"
                   onClick={() => onSelect(nextRfs)}
                   className="inline-flex items-center gap-1 px-3 py-2 text-xs font-bold text-bio-navy hover:bg-bio-cream rounded-lg transition-colors"
                 >
-                  RFS siguiente
+                  {tx('RFS siguiente', 'Next RFS', 'Próximo RFS')}
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </>
@@ -199,7 +202,7 @@ export default function RfsModal({ rfs, items = [], onSelect, onClose, onApply }
               onClick={onClose}
               className="px-5 py-2.5 text-xs font-bold text-bio-navy hover:bg-bio-cream rounded-lg transition-colors"
             >
-              Cerrar
+              {tx('Cerrar', 'Close', 'Fechar')}
             </button>
 
             <button
@@ -207,7 +210,7 @@ export default function RfsModal({ rfs, items = [], onSelect, onClose, onApply }
               onClick={onApply}
               className="inline-flex items-center px-5 sm:px-6 py-3 rounded-xl text-sm font-bold text-white bg-bio-green hover:bg-bio-greenDark shadow-md transition-all"
             >
-              <span>Aplicar a este desafío</span>
+              <span>{tx('Aplicar a este desafío', 'Apply to this challenge', 'Aplicar a este desafio')}</span>
               <ArrowRight className="w-4 h-4 ml-2" />
             </button>
           </div>

@@ -148,7 +148,7 @@ export const MOCK_CORPORATE_NEEDS = [
     isAnonymous: true,
     companyName: 'Empresa Confidencial',
     sector: 'Cosmética & Cuidado Personal',
-    image: 'https://images.unsplash.com/photo-1608248597359-00e99d8b7468?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80',
     title: 'Aceites bio-refinados de Cacay y Majaz con certificación de reparto de beneficios Nagoya',
     category: 'Cosmecéutica & Bioingredientes',
     description: 'Multinacional cosmética busca vinculación con startups o cooperativas amazónicas para suministro escalable de bio-aceites prensados en frío con trazabilidad biotecnológica e impacto social verificado.',
@@ -180,6 +180,147 @@ export const MOCK_CORPORATE_NEEDS = [
 ];
 
 const CORPORATE_STORAGE_KEY = 'bhv_corporate_needs_db';
+
+const CORPORATE_NEEDS_TRANSLATIONS = {
+  EN: {
+    'corp-1': {
+      companyName: 'Confidential Company',
+      sector: 'Agribusiness & Export',
+      title: 'Biological substitute for chemical pesticides in export cocoa crops',
+      category: 'Agricultural Biotechnology & Bio-Inputs',
+      description: 'We are looking to partner with startups or researchers with native microbial strains or formulated biopesticides to control frosty pod rot (moniliasis) and witches’ broom without leaving synthetic residues.',
+      urgency: '3 - 6 months',
+      estimatedBudget: 'USD $20K - $50K (Initial Pilot)',
+      country: 'Peru / Amazonia',
+      ipExpectations: 'Co-ownership of formulation development or exclusive supply agreement'
+    },
+    'corp-2': {
+      sector: 'Chemistry & Biopackaging',
+      title: 'Water-soluble biopolymers derived from Amazonian biomass or fruit waste',
+      category: 'Biomaterials & Biopackaging',
+      description: 'Seeking partnerships to scale home-compostable biodegradable films made from cassava starch or native fruit pectins.',
+      urgency: '6 - 12 months',
+      estimatedBudget: 'USD $50K - $150K',
+      country: 'Colombia & Peru',
+      ipExpectations: 'Exclusive licensing for industrial distribution'
+    },
+    'corp-3': {
+      companyName: 'Confidential Company',
+      sector: 'Beverages & Superfoods',
+      title: 'Microencapsulation of Aguaje polyphenols without organoleptic alteration in beverages',
+      category: 'Future Foods & Superfoods',
+      description: 'Leading CPG corporation seeks to co-develop nano/microencapsulation technology to incorporate active Aguaje and Camu Camu antioxidants into functional beverages without altering flavor or clarity.',
+      urgency: '0 - 3 months (Immediate)',
+      estimatedBudget: 'USD $50K - $150K',
+      country: 'Peru',
+      ipExpectations: 'Patentable co-development agreement with right of first refusal on supply'
+    },
+    'corp-4': {
+      companyName: 'Confidential Company',
+      sector: 'Cosmetics & Personal Care',
+      title: 'Bio-refined Cacay and Majaz oils with Nagoya benefit-sharing certification',
+      category: 'Cosmeceuticals & Bio-Ingredients',
+      description: 'Multinational cosmetics group seeks partnerships with Amazonian startups or cooperatives for scalable supply of cold-pressed bio-oils with biotech traceability and verified social impact.',
+      urgency: '6 - 12 months',
+      estimatedBudget: 'USD $150K+ (Strategic Partnership)',
+      country: 'Brazil / Colombia / Peru',
+      ipExpectations: 'Long-term exclusive commercial supply contract'
+    },
+    'corp-5': {
+      sector: 'Agribusiness & Food',
+      title: 'Microbial bioremediation of salinized soils degraded by intensive farming',
+      category: 'Agricultural Biotechnology & Bio-Inputs',
+      description: 'Agribusiness company seeks fungal or bacterial biofertilizer consortia that accelerate nitrogen fixation and regenerate soil microbiota across high-jungle and coastal farmlands.',
+      urgency: '3 - 6 months',
+      estimatedBudget: 'USD $20K - $50K (Initial Pilot)',
+      country: 'Peru',
+      ipExpectations: 'Agro-industrial use licensing with yield-linked royalties'
+    }
+  },
+  PT: {
+    'corp-1': {
+      companyName: 'Empresa Confidencial',
+      sector: 'Agronegócio & Exportação',
+      title: 'Substituto biológico para pesticidas químicos em lavouras de cacau para exportação',
+      category: 'Biotecnologia Agrícola & Bioinsumos',
+      description: 'Buscamos parceria com startups ou pesquisadores que possuam cepas microbianas nativas ou biopesticidas formulados para controle de monilíase e vassoura-de-bruxa sem deixar resíduos sintéticos.',
+      urgency: '3 - 6 meses',
+      estimatedBudget: 'USD $20K - $50K (Piloto Inicial)',
+      country: 'Peru / Amazônia',
+      ipExpectations: 'Copropriedade no desenvolvimento da formulação ou contrato de fornecimento exclusivo'
+    },
+    'corp-2': {
+      sector: 'Química & Bioembalagens',
+      title: 'Biopolímeros solúveis em água a partir de biomassa ou resíduos de frutas amazônicas',
+      category: 'Biomateriais & Bioembalagens',
+      description: 'Busca de parceria para escalonamento de filmes biodegradáveis compostáveis domésticos a partir de amido de mandioca ou pectinas de frutos nativos.',
+      urgency: '6 - 12 meses',
+      estimatedBudget: 'USD $50K - $150K',
+      country: 'Colômbia & Peru',
+      ipExpectations: 'Licenciamento exclusivo para distribuição industrial'
+    },
+    'corp-3': {
+      companyName: 'Empresa Confidencial',
+      sector: 'Bebidas & Superfoods',
+      title: 'Microencapsulação de polifenóis de Buriti (Aguaje) sem alteração organoléptica em bebidas',
+      category: 'Alimentos do Futuro & Superfoods',
+      description: 'Corporação líder de bens de consumo busca codesenvolver tecnologia de nano/microencapsulação para incorporar antioxidantes ativos de Buriti (Aguaje) e Camu-Camu em bebidas funcionais sem alterar sabor nem transparência.',
+      urgency: '0 - 3 meses (Imediato)',
+      estimatedBudget: 'USD $50K - $150K',
+      country: 'Peru',
+      ipExpectations: 'Acordo de codesenvolvimento patenteável com direito preferencial de fornecimento'
+    },
+    'corp-4': {
+      companyName: 'Empresa Confidencial',
+      sector: 'Cosméticos & Cuidados Pessoais',
+      title: 'Óleos biorrefinados de Cacay e Majaz com certificação de repartição de benefícios de Nagoya',
+      category: 'Cosmecêutica & Bioingredientes',
+      description: 'Multinacional de cosméticos busca parceria com startups ou cooperativas amazônicas para fornecimento escalável de bio-óleos prensados a frio com rastreabilidade biotecnológica e impacto social verificado.',
+      urgency: '6 - 12 meses',
+      estimatedBudget: 'USD $150K+ (Aliança Estratégica)',
+      country: 'Brasil / Colômbia / Peru',
+      ipExpectations: 'Contrato de fornecimento comercial exclusivo de longo prazo'
+    },
+    'corp-5': {
+      sector: 'Agronegócio & Alimentos',
+      title: 'Biorremediação microbiana de solos salinizados e degradados por cultivo intensivo',
+      category: 'Biotecnologia Agrícola & Bioinsumos',
+      description: 'Empresa agroindustrial busca consórcios de biofertilizantes fúngicos ou bacterianos que acelerem a fixação de nitrogênio e regenerem a microbiota em solos agrícolas de selva alta e litoral.',
+      urgency: '3 - 6 meses',
+      estimatedBudget: 'USD $20K - $50K (Piloto Inicial)',
+      country: 'Peru',
+      ipExpectations: 'Licenciamento de uso agroindustrial com royalties sobre produtividade'
+    }
+  }
+};
+
+export function localizeCorporateNeed(need, lang = 'ES') {
+  if (!need || (lang !== 'EN' && lang !== 'PT')) return need;
+  const dict = CORPORATE_NEEDS_TRANSLATIONS[lang];
+  const t = dict && dict[String(need.id)];
+  if (!t) return need;
+
+  return {
+    ...need,
+    companyName:
+      need.companyName === 'Empresa Confidencial' && t.companyName
+        ? t.companyName
+        : need.companyName,
+    sector: t.sector,
+    title: t.title,
+    category: t.category,
+    description: t.description,
+    urgency: t.urgency,
+    estimatedBudget: t.estimatedBudget,
+    country: t.country,
+    ipExpectations: t.ipExpectations
+  };
+}
+
+export function getLocalizedCorporateNeeds(list = MOCK_CORPORATE_NEEDS, lang = 'ES') {
+  if (!Array.isArray(list)) return [];
+  return list.map((need) => localizeCorporateNeed(need, lang));
+}
 
 export const getCorporateNeedsDatabase = async () => {
   if (isSupabaseEnabled) {
@@ -333,16 +474,21 @@ const saveToLocalStorage = async (technologyData, existingStartupId) => {
         if (item.id === existingStartupId) {
           return {
             ...item,
-            name:        technologyData.ownerName    || item.name,
-            category:    technologyData.category     || item.category,
-            tagline:     technologyData.title        || item.tagline,
-            description: technologyData.shortSummary || item.description,
-            country:     technologyData.developedIn  || item.country,
-            founders:    technologyData.contactPerson ? [technologyData.contactPerson] : item.founders,
-            srlLevel:    technologyData.trlLevel     || item.srlLevel,
-            website:     technologyData.website      || item.website,
-            whatsapp:    technologyData.whatsapp     || item.whatsapp,
-            updatedAt:   new Date().toISOString(),
+            name:         technologyData.ownerName         || item.name,
+            category:     technologyData.category          || item.category,
+            tagline:      technologyData.title             || item.tagline,
+            description:  technologyData.shortSummary      || technologyData.description || item.description,
+            country:      technologyData.developedIn       || item.country,
+            founders:     technologyData.contactPerson     ? [technologyData.contactPerson] : item.founders,
+            srlLevel:     technologyData.trlLevel          || item.srlLevel,
+            stage:        technologyData.stage             || item.stage,
+            metrics:      technologyData.summaryOfBenefits || item.metrics,
+            achievements: technologyData.achievements?.length ? technologyData.achievements : item.achievements,
+            website:      technologyData.website           || item.website,
+            whatsapp:     technologyData.whatsapp          || item.whatsapp,
+            image:        technologyData.image             || item.image,
+            marketplaceMeta: technologyData.marketplaceMeta || item.marketplaceMeta,
+            updatedAt:    new Date().toISOString(),
             isVerifiedByFounder: true,
           };
         }
@@ -352,18 +498,24 @@ const saveToLocalStorage = async (technologyData, existingStartupId) => {
       return { success: true, entry: updatedList.find(i => i.id === existingStartupId), isUpdate: true };
     } else {
       const newEntry = {
-        id:          `local-${Date.now()}`,
-        name:        technologyData.ownerName || 'Nueva BioStartup',
-        category:    technologyData.category  || 'FoodTech & Bioinsumos',
-        tagline:     technologyData.title     || 'Solución en Validación',
-        description: technologyData.shortSummary,
-        country:     technologyData.developedIn || 'Perú',
-        stage:       'Validación MVP',
-        badge:       'En Validación BHV',
-        srlLevel:    technologyData.trlLevel,
-        website:     technologyData.website,
-        whatsapp:    technologyData.whatsapp,
-        createdAt:   new Date().toISOString(),
+        id:           `local-${Date.now()}`,
+        rank:         `#${currentList.length + 1}`,
+        name:         technologyData.ownerName         || 'Nueva BioStartup',
+        category:     technologyData.category          || 'Bioinsumos & Agricultura Regenerativa',
+        tagline:      technologyData.title             || 'Solución en Validación',
+        description:  technologyData.shortSummary      || technologyData.description || '',
+        country:      technologyData.developedIn       || 'Perú',
+        founders:     technologyData.contactPerson     ? [technologyData.contactPerson] : ['Equipo Founder BHV'],
+        stage:        technologyData.stage             || (technologyData.investmentSought === 'Yes' ? `Buscando Inversión (${technologyData.investmentAmount || 'Pre-Seed'})` : 'Validación MVP'),
+        badge:        'Marketplace BHV',
+        srlLevel:     technologyData.trlLevel          || 'TRL 4 (Validación en Laboratorio)',
+        metrics:      technologyData.summaryOfBenefits || 'Impacto sostenible en validación regional.',
+        achievements: technologyData.achievements      || [],
+        website:      technologyData.website           || '',
+        whatsapp:     technologyData.whatsapp          || '',
+        image:        technologyData.image             || 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80',
+        marketplaceMeta: technologyData.marketplaceMeta || null,
+        createdAt:    new Date().toISOString(),
         isVerifiedByFounder: true,
       };
       const updatedList = [newEntry, ...currentList];

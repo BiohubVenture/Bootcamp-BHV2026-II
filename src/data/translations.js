@@ -3,10 +3,10 @@
 export const TRANSLATIONS = {
   ES: {
     announcement: {
-      status: 'CONVOCATORIA COHORTE 2026-II ABIERTA',
-      deadline: 'Cierre: 15 de Septiembre',
+      status: 'CONVOCATORIA 2026-II CERRADA',
+      deadline: 'Lista de espera Cohorte 2027-I abierta',
       spots: '15 Cupos Limitados',
-      applyLink: 'Postular ahora →'
+      applyLink: 'Lista de espera →'
     },
     nav: {
       inicio: 'Inicio',
@@ -16,8 +16,11 @@ export const TRANSLATIONS = {
       servicios: 'Servicios',
       sobre: 'Sobre BHV',
       blog: 'Blog',
-      applyBtn: 'Aplicar ahora'
+      evalSrl: 'Evaluar Madurez SRL',
+      evalSrlShort: 'Evaluar SRL',
+      applyBtn: 'Lista de Espera'
     },
+    floatingCta: 'Lista de Espera 2027-I',
     hero: {
       badge: 'Bioeconomía Amazónica LATAM',
       title1: 'Transformamos',
@@ -25,7 +28,7 @@ export const TRANSLATIONS = {
       title3: 'en bionegocios de impacto en',
       title4: '8 semanas',
       subtitle: 'El primer bootcamp para startups verdes de alto impacto en LATAM. Impulsado por el consorcio IGBM, BioGenia y Scale Incubadora.',
-      applyStartup: 'Aplicar como startup',
+      applyStartup: 'Unirme a Lista de Espera 2027-I',
       discoverRfs: 'Descubre los Retos'
     },
     metrics: {
@@ -65,7 +68,7 @@ export const TRANSLATIONS = {
       viewDetails: 'Ver detalles del servicio'
     },
     rfsSection: {
-      badge: 'Convocatoria Abierta',
+      badge: 'Retos Permanentes BHV',
       title: '10 Desafíos para builders disruptivos',
       subtitle: 'Requests for Startups que mueven la bioeconomía amazónica hacia el futuro.',
       viewAll: 'Ver todos los 10 Desafíos →'
@@ -89,12 +92,13 @@ export const TRANSLATIONS = {
       viewAll: 'Ver todos los testimonios →'
     },
     nextCohort: {
-      badge: 'Convocatoria 2026-II',
+      badge: 'Cohorte 2027-I • Lista de Espera',
       title1: 'Próxima cohorte',
-      title2: 'Setiembre – Noviembre 2026',
-      dates: 'Aplicaciones abiertas hasta el 15 de septiembre',
+      title2: 'Primer Semestre 2027',
+      dates: 'Convocatoria 2026-II cerrada · Pre-registro 2027-I abierto',
       spots: 'Cupos limitados: 15 startups',
-      applyNow: 'Revisa las Bases'
+      applyNow: 'Unirme a Lista de Espera',
+      reviewRules: 'Ver Bases de Referencia'
     },
     footer: {
       tagline: 'El hub de aceleración y financiamiento para startups de bioeconomía amazónica en LATAM. Impulsado por IGBM, BioGenia y Scale Incubadora.',
@@ -135,10 +139,10 @@ export const TRANSLATIONS = {
   },
   EN: {
     announcement: {
-      status: 'COHORT 2026-II CALL IS OPEN',
-      deadline: 'Deadline: September 15',
+      status: 'COHORT 2026-II CALL CLOSED',
+      deadline: 'Cohort 2027-I Waitlist Now Open',
       spots: '15 Limited Spots',
-      applyLink: 'Apply Now →'
+      applyLink: 'Join Waitlist →'
     },
     nav: {
       inicio: 'Home',
@@ -148,8 +152,11 @@ export const TRANSLATIONS = {
       servicios: 'Services',
       sobre: 'About BHV',
       blog: 'Blog',
-      applyBtn: 'Apply Now'
+      evalSrl: 'Assess SRL Readiness',
+      evalSrlShort: 'Assess SRL',
+      applyBtn: 'Join Waitlist'
     },
+    floatingCta: '2027-I Waitlist',
     hero: {
       badge: 'Amazonian Bioeconomy LATAM',
       title1: 'We transform',
@@ -157,7 +164,7 @@ export const TRANSLATIONS = {
       title3: 'into high-impact bio-businesses in',
       title4: '8 weeks',
       subtitle: 'The first green startup bootcamp of high impact in LATAM. Powered by the consortium of IGBM, BioGenia, and Scale Incubator.',
-      applyStartup: 'Apply as a Startup',
+      applyStartup: 'Join 2027-I Waitlist',
       discoverRfs: 'Discover the Challenges'
     },
     metrics: {
@@ -197,7 +204,7 @@ export const TRANSLATIONS = {
       viewDetails: 'View service details'
     },
     rfsSection: {
-      badge: 'Open Call',
+      badge: 'Ongoing BHV Challenges',
       title: '10 Challenges for Disruptive Builders',
       subtitle: 'Requests for Startups driving the Amazonian bioeconomy into the future.',
       viewAll: 'View all 10 Challenges →'
@@ -221,12 +228,13 @@ export const TRANSLATIONS = {
       viewAll: 'View all testimonials →'
     },
     nextCohort: {
-      badge: 'Cohort 2026-II Call',
+      badge: 'Cohort 2027-I • Waitlist Open',
       title1: 'Next Cohort',
-      title2: 'September – November 2026',
-      dates: 'Applications open until September 15',
+      title2: 'First Half of 2027',
+      dates: '2026-II call closed · Priority pre-registration open',
       spots: 'Limited spots: 15 startups',
-      applyNow: 'Review Official Rules'
+      applyNow: 'Join 2027-I Waitlist',
+      reviewRules: 'Review Reference Guidelines'
     },
     footer: {
       tagline: 'The acceleration and funding hub for Amazonian bioeconomy startups in LATAM. Powered by IGBM, BioGenia, and Scale Incubator.',
@@ -267,10 +275,10 @@ export const TRANSLATIONS = {
   },
   PT: {
     announcement: {
-      status: 'INSCRIÇÕES COORTE 2026-II ABERTAS',
-      deadline: 'Encerramento: 15 de Setembro',
+      status: 'COORTE 2026-II ENCERRADA',
+      deadline: 'Lista de espera Coorte 2027-I aberta',
       spots: '15 Vagas Limitadas',
-      applyLink: 'Inscrever-se já →'
+      applyLink: 'Lista de espera →'
     },
     nav: {
       inicio: 'Início',
@@ -280,8 +288,11 @@ export const TRANSLATIONS = {
       servicios: 'Serviços',
       sobre: 'Sobre a BHV',
       blog: 'Blog',
-      applyBtn: 'Inscreva-se já'
+      evalSrl: 'Avaliar Maturidade SRL',
+      evalSrlShort: 'Avaliar SRL',
+      applyBtn: 'Lista de Espera'
     },
+    floatingCta: 'Lista de Espera 2027-I',
     hero: {
       badge: 'Bioeconomia Amazônica LATAM',
       title1: 'Transformamos',
@@ -289,7 +300,7 @@ export const TRANSLATIONS = {
       title3: 'em bionegócios de impacto em',
       title4: '8 semanas',
       subtitle: 'O primeiro bootcamp para startups verdes de alto impacto na LATAM. Movido pelo consórcio IGBM, BioGenia e Incubadora Scale.',
-      applyStartup: 'Inscrever startup',
+      applyStartup: 'Entrar na Lista de Espera 2027-I',
       discoverRfs: 'Descubra os Desafios'
     },
     metrics: {
@@ -301,7 +312,7 @@ export const TRANSLATIONS = {
       m6: 'Mentores Ativos'
     },
     consorcio: {
-      badge: 'O Ecossistema Atrás de BHV',
+      badge: 'O Ecossistema por Trás da BHV',
       title: 'Três capacidades. Uma única rota para o mercado.',
       desc: 'BioHubVenture articula capacidades científicas, tecnológicas e empresariais para acelerar soluções verdes de alto impacto: IGBM fortalece a validação científica; BioGenia estrutura a transferência tecnológica e propriedade intelectual; e Scale acompanha o desenvolvimento empresarial e o escalamento de mercado.',
       learnMore: 'Saiba mais sobre o consórcio →'
@@ -324,12 +335,12 @@ export const TRANSLATIONS = {
     },
     serviciosSection: {
       badge: 'Toolkit Integral BHV',
-      title: 'Nossos Serviços para Founders',
-      subtitle: 'Oferecemos um ecossistema completo de apoio para transformar pesquisas e bioideias em empresas globais sustentáveis.',
+      title: 'Nossos Serviços para Fundadores',
+      subtitle: 'Oferecemos um ecossistema completo de apoio para transformar pesquisas e bioideias em empresas globais sustentáveis e bancáveis.',
       viewDetails: 'Ver detalhes do serviço'
     },
     rfsSection: {
-      badge: 'Inscrições Abertas',
+      badge: 'Desafios Permanentes BHV',
       title: '10 Desafios para Construtores Disruptivos',
       subtitle: 'Requests for Startups impulsionando a bioeconomia amazônica rumo ao futuro.',
       viewAll: 'Ver todos os 10 Desafios →'
@@ -341,7 +352,7 @@ export const TRANSLATIONS = {
       viewSheet: 'Ver detalhes →'
     },
     bootcampSection: {
-      badge: 'Metodología de Aceleración',
+      badge: 'Metodologia de Aceleração',
       title: 'Bootcamp: 8 Semanas de Transformação',
       subtitle: 'Conheça nosso programa intensivo passo a passo.',
       viewFull: 'Ver programa completo',
@@ -353,12 +364,13 @@ export const TRANSLATIONS = {
       viewAll: 'Ver todos os depoimentos →'
     },
     nextCohort: {
-      badge: 'Convocatória 2026-II',
+      badge: 'Coorte 2027-I • Lista de Espera',
       title1: 'Próxima coorte',
-      title2: 'Setembro – Novembro 2026',
-      dates: 'Inscrições abertas até 15 de setembro',
+      title2: 'Primeiro Semestre de 2027',
+      dates: 'Coorte 2026-II encerrada · Pré-registro 2027-I aberto',
       spots: 'Vagas limitadas: 15 startups',
-      applyNow: 'Revise o Regulamento'
+      applyNow: 'Entrar na Lista de Espera',
+      reviewRules: 'Ver Regulamento de Referência'
     },
     footer: {
       tagline: 'O hub de aceleração e financiamento para startups de bioeconomia amazônica na LATAM. Movido por IGBM, BioGenia e Incubadora Scale.',

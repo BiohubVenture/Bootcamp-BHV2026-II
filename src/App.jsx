@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
@@ -7,6 +7,7 @@ import ApplyModal from './components/ApplyModal';
 import SrlAssessmentModal from './components/SrlAssessmentModal';
 import FloatingCta from './components/FloatingCta';
 import ErrorBoundary from './components/ErrorBoundary';
+import { LanguageProvider } from './context/LanguageContext';
 
 import HomePage from './pages/HomePage';
 import RfsPage from './pages/RfsPage';
@@ -20,6 +21,8 @@ import AuthCallbackPage from './pages/AuthCallbackPage';
 import MentionsPage from './pages/MentionsPage';
 import MentionsReviewPage from './pages/MentionsReviewPage';
 import StartupPortalPage from './pages/StartupPortalPage';
+import LegalPage from './pages/LegalPage';
+import NotFoundPage from './pages/NotFoundPage';
 import { onAuthStateChange, getSession } from './services/authService';
 
 export default function App() {
@@ -33,6 +36,18 @@ export default function App() {
     setCurrentLang(lang);
     localStorage.setItem('bhv_lang', lang);
   }, []);
+
+  useEffect(() => {
+    const htmlLang = currentLang === 'EN' ? 'en' : currentLang === 'PT' ? 'pt' : 'es';
+    document.documentElement.lang = htmlLang;
+    if (currentLang === 'EN') {
+      document.title = 'Biohub Venture | Transforming bio-ideas into high-impact bio-businesses in 8 weeks';
+    } else if (currentLang === 'PT') {
+      document.title = 'Biohub Venture | Transformamos bioideias em bionegócios de impacto em 8 semanas';
+    } else {
+      document.title = 'Biohub Venture | Transformamos bioideas en bionegocios de impacto en 8 semanas';
+    }
+  }, [currentLang]);
 
   // ── Sesión de autenticación (Google OAuth) ──────────────────────────────────
   const [session, setSession] = useState(null);
@@ -54,6 +69,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
+    <LanguageProvider lang={currentLang} setLang={handleSelectLang}>
     <Router>
       <ScrollToTop />
       <div className="min-h-screen bg-bio-cream flex flex-col font-sans selection:bg-bio-neon selection:text-bio-navyDark">
@@ -126,7 +142,19 @@ export default function App() {
               path="/blog" 
               element={
                 <BlogPage 
-                  currentLang={currentLang} 
+                  currentLang={currentLang}
+                  onOpenSrl={() => setSrlModalOpen(true)}
+                  onOpenApply={() => setApplyModalOpen(true)}
+                />
+              } 
+            />
+            <Route 
+              path="/blog/:slug" 
+              element={
+                <BlogPage 
+                  currentLang={currentLang}
+                  onOpenSrl={() => setSrlModalOpen(true)}
+                  onOpenApply={() => setApplyModalOpen(true)}
                 />
               } 
             />
@@ -139,10 +167,23 @@ export default function App() {
                 />
               } 
             />
-            <Route path="/auth/callback" element={<AuthCallbackPage />} />
-            <Route path="/menciones" element={<MentionsPage />} />
-            <Route path="/admin/menciones" element={<MentionsReviewPage />} />
-            <Route path="/portal-startup" element={<StartupPortalPage />} />
+            <Route path="/auth/callback" element={<AuthCallbackPage currentLang={currentLang} />} />
+            <Route path="/menciones" element={<MentionsPage currentLang={currentLang} />} />
+            <Route path="/admin/menciones" element={<MentionsReviewPage authUser={authUser} currentLang={currentLang} />} />
+            <Route path="/portal-startup" element={<StartupPortalPage currentLang={currentLang} />} />
+            <Route path="/privacidad" element={<LegalPage type="privacy" currentLang={currentLang} />} />
+            <Route path="/terminos" element={<LegalPage type="terms" currentLang={currentLang} />} />
+
+            {/* ── Route Aliases & Redirects ── */}
+            <Route path="/desafios" element={<Navigate to="/rfs" replace />} />
+            <Route path="/desafios-amazonicos" element={<Navigate to="/rfs" replace />} />
+            <Route path="/postular" element={<Navigate to="/apply" replace />} />
+            <Route path="/postulacion" element={<Navigate to="/apply" replace />} />
+            <Route path="/portal" element={<Navigate to="/portal-startup" replace />} />
+            <Route path="/publicar-tecnologia" element={<Navigate to="/portal-startup" replace />} />
+
+            {/* ── 404 Fallback Route ── */}
+            <Route path="*" element={<NotFoundPage currentLang={currentLang} />} />
           </Routes>
         </main>
 
@@ -164,10 +205,12 @@ export default function App() {
           isOpen={srlModalOpen}
           onClose={() => setSrlModalOpen(false)}
           onOpenApply={() => setApplyModalOpen(true)}
+          currentLang={currentLang}
         />
 
       </div>
     </Router>
+    </LanguageProvider>
     </ErrorBoundary>
   );
 }

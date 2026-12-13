@@ -1,0 +1,80 @@
+name: Monthly Autonomous Blog Draft PR
+
+on:
+  schedule:
+    # Ejecuta el día 1 de cada mes a las 14:00 UTC (09:00 a.m. hora Perú / Colombia)
+    - cron: '0 14 1 * *'
+  workflow_dispatch:
+    inputs:
+      topic_hint:
+        description: 'Tema opcional sugerido para este mes (déjalo vacío para detección automática)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  propose-monthly-article:
+    runs-on: ubuntu-latest
+    environment: GEMINI_API_KEY
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Discover LATAM topic and generate ES/EN/PT article
+        id: generate
+        run: node scripts/generate-monthly-blog.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TOPIC_HINT: ${{ inputs.topic_hint }}
+
+      - name: Verify production build before opening PR
+        run: npm run build
+
+      - name: Create Branch and Open Ready-to-Merge Pull Request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SLUG: ${{ steps.generate.outputs.slug }}
+          YEAR_MONTH: ${{ steps.generate.outputs.year_month }}
+          TITLE_ES: ${{ steps.generate.outputs.title_es }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          BRANCH="chore/monthly-blog-${YEAR_MONTH}-${SLUG}"
+          PR_BODY_FILE="$(mktemp)"
+          cp .blog-pr-summary.md "$PR_BODY_FILE"
+          rm -f .blog-pr-summary.md
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$BRANCH"
+          git add src/data/blogArticles.json
+          git commit -m "content(blog): propuesta mensual ${YEAR_MONTH} (${SLUG})"
+          git push -u origin "$BRANCH" --force
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --title "🌿 [Blog ${YEAR_MONTH}] ${TITLE_ES}" --body-file "$PR_BODY_FILE"
+          else
+            gh pr create \
+              --base "${{ github.event.repository.default_branch }}" \
+              --head "$BRANCH" \
+              --title "🌿 [Blog ${YEAR_MONTH}] ${TITLE_ES}" \
+              --body-file "$PR_BODY_FILE" || \
+            gh issue create \
+              --title "🌿 [Blog ${YEAR_MONTH}] Listo para publicar: ${TITLE_ES}" \
+              --body "$(printf 'Se generó la rama `%s` con el artículo del mes.\n\n👉 **[Abrir y hacer Merge del Pull Request en 1 clic](https://github.com/%s/compare/%s...%s?expand=1)**\n\n---\n\n' "$BRANCH" "${{ github.repository }}" "${{ github.event.repository.default_branch }}" "$BRANCH"; cat "$PR_BODY_FILE")"
+          fi

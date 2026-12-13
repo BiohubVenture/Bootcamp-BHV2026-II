@@ -1,9 +1,12 @@
 import React from 'react';
-import { ArrowRight, Sparkles, Leaf, Compass, BarChart3 } from 'lucide-react';
+import { ArrowRight, Leaf, BarChart3 } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function HeroSection({ onOpenApply, onOpenSrl, onScrollToRfs, currentLang }) {
-  const t = TRANSLATIONS[currentLang] || TRANSLATIONS.ES;
+  const { lang, tx } = useLanguage();
+  const activeLang = currentLang || lang;
+  const t = TRANSLATIONS[activeLang] || TRANSLATIONS.ES;
 
   return (
     <section id="hero" className="relative min-h-[680px] lg:min-h-[740px] flex items-center overflow-hidden border-b border-bio-navy/10 bg-bio-cream pt-6 pb-12">
@@ -12,7 +15,7 @@ export default function HeroSection({ onOpenApply, onOpenSrl, onScrollToRfs, cur
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img 
           src="/hero_anime_biodome.png" 
-          alt="Biohub Venture Anime Biodome" 
+          alt={tx('Biodomo amazónico de Biohub Venture', 'Biohub Venture Amazonian Biodome', 'Biodomo amazônico da Biohub Venture')}
           className="w-full h-full object-cover object-top lg:object-[right_top] opacity-100 filter brightness-105 contrast-[1.03] saturate-[1.08] transition-all duration-700"
           style={{
             objectPosition: '85% top'
@@ -42,14 +45,14 @@ export default function HeroSection({ onOpenApply, onOpenSrl, onScrollToRfs, cur
 
             {/* Subtitle */}
             <p className="text-sm sm:text-base text-bio-textDark font-medium leading-relaxed">
-              El primer bootcamp para startups verdes de alto impacto en LATAM. Impulsado por el consorcio <strong className="text-bio-navy font-black">BioGenia</strong>, <strong className="text-bio-navy font-black">IGBM</strong> y <strong className="text-bio-navy font-black">Scale UP</strong>.
+              {t.hero.subtitle}
             </p>
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-3 pt-2">
               <button
                 onClick={onOpenApply}
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-extrabold text-white bg-bio-green hover:bg-bio-greenDark shadow-lg shadow-bio-green/30 hover:shadow-neon-glow transform hover:-translate-y-0.5 transition-all duration-200"
+                className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-extrabold text-white bg-bio-green hover:bg-bio-greenDark shadow-lg shadow-bio-green/30 hover:shadow-neon-glow transform hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
               >
                 <span>{t.hero.applyStartup}</span>
                 <ArrowRight className="w-4 h-4 ml-2" />
@@ -57,10 +60,10 @@ export default function HeroSection({ onOpenApply, onOpenSrl, onScrollToRfs, cur
 
               <button
                 onClick={onOpenSrl}
-                className="inline-flex items-center justify-center px-5 py-3.5 rounded-xl text-xs font-extrabold text-bio-navy bg-white hover:bg-bio-cream border-2 border-bio-navy/20 hover:border-bio-green shadow-xs transition-all duration-200"
+                className="inline-flex items-center justify-center px-5 py-3.5 rounded-xl text-xs font-extrabold text-bio-navy bg-white hover:bg-bio-cream border-2 border-bio-navy/20 hover:border-bio-green shadow-xs transition-all duration-200 cursor-pointer"
               >
                 <BarChart3 className="w-4 h-4 mr-1.5 text-bio-green" />
-                <span>Evaluar Madurez SRL</span>
+                <span>{t.nav.evalSrl}</span>
               </button>
             </div>
 

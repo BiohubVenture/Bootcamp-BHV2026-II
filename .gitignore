@@ -38,6 +38,7 @@ lerna-debug.log*
 .vite/
 .cache/
 .eslintcache
+.blog-pr-summary.md
 
 # Exclude raw local heavy videos
 BiohubVenture Evento.mp4

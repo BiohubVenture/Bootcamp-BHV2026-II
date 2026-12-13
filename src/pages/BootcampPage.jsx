@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
-import { BOOTCAMP_SYLLABUS, BOOTCAMP_PHASES } from '../data/bootcampSyllabus';
-import { TRANSLATIONS } from '../data/translations';
+import React, { useState, useMemo } from 'react';
+import { getBootcampData } from '../data/bootcampSyllabus';
 import { 
   CheckCircle2, 
   ArrowRight, 
@@ -12,20 +11,18 @@ import {
   Layers, 
   ChevronRight,
   Compass,
-  GraduationCap,
-  Calendar,
-  Check,
-  Flame,
-  Award
+  GraduationCap
 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
-export default function BootcampPage({ onOpenApply, currentLang }) {
-  const t = TRANSLATIONS[currentLang] || TRANSLATIONS.ES;
+export default function BootcampPage({ onOpenApply }) {
+  const { lang, tx } = useLanguage();
   const [activeWeekIndex, setActiveWeekIndex] = useState(0);
   const [activeTab, setActiveTab] = useState('all'); // 'all', 'topics', 'practice', 'deliverable'
 
-  const activeWeek = BOOTCAMP_SYLLABUS[activeWeekIndex];
-  const activePhase = BOOTCAMP_PHASES.find(p => p.id === activeWeek.phaseId);
+  const { BOOTCAMP_PHASES, BOOTCAMP_SYLLABUS } = useMemo(() => getBootcampData(lang), [lang]);
+
+  const activeWeek = BOOTCAMP_SYLLABUS[activeWeekIndex] || BOOTCAMP_SYLLABUS[0];
 
   const handlePhaseClick = (phase) => {
     // Jump to the first week of this phase (e.g. week 1, 4, or 7)
@@ -59,15 +56,19 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
         <div className="text-center max-w-3xl mx-auto space-y-3 pt-2">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-bio-green/15 border border-bio-green/30 text-bio-greenDark text-xs font-mono font-black uppercase tracking-wider">
             <GraduationCap className="w-4 h-4 text-bio-green" />
-            <span>Metodología de Aceleración BHV</span>
+            <span>{tx('Metodología de Aceleración BHV', 'BHV Acceleration Methodology', 'Metodologia de Aceleração BHV')}</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-bio-navy tracking-tight">
-            Bootcamp: 8 semanas de transformación
+            {tx('Bootcamp: 8 semanas de transformación', 'Bootcamp: 8 weeks of transformation', 'Bootcamp: 8 semanas de transformação')}
           </h1>
 
           <p className="text-bio-textMuted text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            Explora el syllabus interactivo paso a paso. Descubre qué aprenderás, qué aplicarás y qué evidencia entregará tu equipo en cada etapa.
+            {tx(
+              'Explora el syllabus interactivo paso a paso. Descubre qué aprenderás, qué aplicarás y qué evidencia entregará tu equipo en cada etapa.',
+              'Explore the interactive syllabus step by step. Discover what you will learn, apply in practice, and deliver as verified evidence at each stage.',
+              'Explore o syllabus interativo passo a passo. Descubra o que você aprenderá, aplicará e qual evidência sua equipe entregará em cada etapa.'
+            )}
           </p>
         </div>
 
@@ -99,7 +100,7 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
                       <span className={`text-[10px] font-mono font-bold uppercase tracking-wider block ${
                         isCurrentPhase ? 'text-bio-neon' : 'text-bio-greenDark'
                       }`}>
-                        Semanas {phase.weeks.join(', ')}
+                        {tx('Semanas', 'Weeks', 'Semanas')} {phase.weeks.join(', ')}
                       </span>
                       <h3 className="text-xs sm:text-sm font-extrabold leading-tight">
                         {phase.name.split(':')[0]}
@@ -109,7 +110,7 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
 
                   {isCurrentPhase && (
                     <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-bio-green text-white text-[10px] font-black uppercase">
-                      Activa
+                      {tx('Activa', 'Active', 'Ativa')}
                     </span>
                   )}
                 </button>
@@ -127,10 +128,14 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
           <div className="lg:col-span-4 space-y-3">
             <div className="flex items-center justify-between px-2 text-xs">
               <span className="font-mono font-black text-bio-navy uppercase tracking-wider">
-                Ruta Formativa
+                {tx('Ruta Formativa', 'Learning Path', 'Trilha Formativa')}
               </span>
               <span className="text-bio-textMuted font-bold">
-                Semana {activeWeekIndex + 1} de {BOOTCAMP_SYLLABUS.length}
+                {tx(
+                  `Semana ${activeWeekIndex + 1} de ${BOOTCAMP_SYLLABUS.length}`,
+                  `Week ${activeWeekIndex + 1} of ${BOOTCAMP_SYLLABUS.length}`,
+                  `Semana ${activeWeekIndex + 1} de ${BOOTCAMP_SYLLABUS.length}`
+                )}
               </span>
             </div>
 
@@ -165,7 +170,7 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
                           <span className={`text-[10px] font-mono font-black uppercase ${
                             isActive ? 'text-bio-greenDark' : 'text-bio-navy/50'
                           }`}>
-                            Semana 0{w.week}
+                            {tx('Semana', 'Week', 'Semana')} 0{w.week}
                           </span>
                           <span className="text-[9px] text-gray-400">•</span>
                           <span className="text-[10px] text-bio-textMuted truncate font-bold">
@@ -201,7 +206,7 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center space-x-2">
                     <span className="px-3 py-1 rounded-full bg-bio-green text-white text-xs font-mono font-black uppercase tracking-wider shadow-sm">
-                      Semana 0{activeWeek.week}
+                      {tx('Semana', 'Week', 'Semana')} 0{activeWeek.week}
                     </span>
                     <span className="px-3 py-1 rounded-full bg-white/10 text-bio-neon text-xs font-bold border border-white/15">
                       {activeWeek.phaseName}
@@ -209,7 +214,7 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
                   </div>
 
                   <span className="text-xs font-mono text-gray-300">
-                    Módulo Oficial BHV 2026
+                    {tx('Módulo Oficial BHV 2026', 'Official BHV Module 2026', 'Módulo Oficial BHV 2026')}
                   </span>
                 </div>
 
@@ -225,7 +230,7 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
                   </div>
                   <div>
                     <span className="text-[10px] uppercase font-mono font-black text-bio-neon tracking-wider block">
-                      Objetivo de la Semana:
+                      {tx('Objetivo de la Semana:', 'Weekly Objective:', 'Objetivo da Semana:')}
                     </span>
                     <p className="text-xs sm:text-sm font-bold text-gray-100 leading-snug">
                       {activeWeek.objective}
@@ -236,10 +241,10 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
                 {/* Interactive Sub-tabs for clean digestion */}
                 <div className="pt-2 flex flex-wrap gap-2">
                   {[
-                    { id: 'all', label: '🌟 Vista Integral' },
-                    { id: 'topics', label: '📘 Temario (Qué se trabajará)' },
-                    { id: 'practice', label: '🛠️ Taller Práctico' },
-                    { id: 'deliverable', label: '🏆 Entregable & Herramientas' }
+                    { id: 'all', label: tx('🌟 Vista Integral', '🌟 Full Overview', '🌟 Visão Integral') },
+                    { id: 'topics', label: tx('📘 Temario (Qué se trabajará)', '📘 Syllabus (Topics Covered)', '📘 Conteúdo (O que será trabalhado)') },
+                    { id: 'practice', label: tx('🛠️ Taller Práctico', '🛠️ Practical Workshop', '🛠️ Oficina Prática') },
+                    { id: 'deliverable', label: tx('🏆 Entregable & Herramientas', '🏆 Deliverable & Tools', '🏆 Entregável & Ferramentas') }
                   ].map((tab) => (
                     <button
                       key={tab.id}
@@ -266,7 +271,7 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
                     <div className="flex items-center space-x-2 text-bio-navy">
                       <BookOpen className="w-4 h-4 text-bio-green" />
                       <h3 className="text-sm sm:text-base font-extrabold">
-                        Qué se trabajará en la semana:
+                        {tx('Qué se trabajará en la semana:', 'Topics covered during the week:', 'O que será trabalhado na semana:')}
                       </h3>
                     </div>
 
@@ -290,7 +295,7 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
                     <div className="flex items-center space-x-2 text-bio-navy">
                       <Layers className="w-4 h-4 text-bio-green" />
                       <h3 className="text-sm sm:text-base font-extrabold">
-                        Aplicación práctica y ejercicios de campo:
+                        {tx('Aplicación práctica y ejercicios de campo:', 'Practical application and field exercises:', 'Aplicação prática e exercícios de campo:')}
                       </h3>
                     </div>
 
@@ -301,7 +306,7 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
                           className="p-3.5 rounded-2xl bg-bio-cream/60 border border-bio-navy/10 flex items-start space-x-3 text-xs sm:text-sm"
                         >
                           <span className="px-2 py-0.5 rounded-md bg-bio-navy text-bio-neon font-mono font-black text-xs flex-shrink-0 mt-0.5">
-                            Paso 0{i + 1}
+                            {tx('Paso', 'Step', 'Passo')} 0{i + 1}
                           </span>
                           <span className="text-bio-textDark font-semibold leading-relaxed">
                             {action}
@@ -321,7 +326,7 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
                       <div className="flex items-center space-x-2 text-bio-greenDark">
                         <CheckCircle2 className="w-5 h-5 text-bio-green flex-shrink-0" />
                         <span className="text-xs font-mono font-black uppercase tracking-wider">
-                          Entregable Clave Oficial
+                          {tx('Entregable Clave Oficial', 'Official Key Deliverable', 'Entregável-Chave Oficial')}
                         </span>
                       </div>
 
@@ -331,7 +336,13 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
 
                       <p className="text-[11px] text-bio-textMuted flex items-center space-x-1 pt-1">
                         <Sparkles className="w-3.5 h-3.5 text-bio-green" />
-                        <span>Requisito evaluado para la sesión de mentoría semanal.</span>
+                        <span>
+                          {tx(
+                            'Requisito evaluado para la sesión de mentoría semanal.',
+                            'Evaluated requirement for the weekly mentorship session.',
+                            'Requisito avaliado para a sessão semanal de mentoria.'
+                          )}
+                        </span>
                       </p>
                     </div>
 
@@ -340,7 +351,7 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
                       <div className="flex items-center space-x-1.5 text-bio-navy">
                         <Wrench className="w-4 h-4 text-bio-green" />
                         <h4 className="text-[11px] font-black uppercase tracking-wider">
-                          Herramientas:
+                          {tx('Herramientas:', 'Tools:', 'Ferramentas:')}
                         </h4>
                       </div>
 
@@ -369,7 +380,7 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
                   <Compass className="w-4 h-4 text-bio-green flex-shrink-0 mt-0.5 sm:mt-0" />
                   <div>
                     <span className="font-extrabold uppercase font-mono text-[10px] text-bio-greenDark mr-1">
-                      Conexión con el siguiente hito:
+                      {tx('Conexión con el siguiente hito:', 'Connection to the next milestone:', 'Conexão com o próximo marco:')}
                     </span>
                     <span>{activeWeek.connection}</span>
                   </div>
@@ -390,8 +401,8 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
                     }`}
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">Semana Anterior</span>
-                    <span className="sm:hidden">Anterior</span>
+                    <span className="hidden sm:inline">{tx('Semana Anterior', 'Previous Week', 'Semana Anterior')}</span>
+                    <span className="sm:hidden">{tx('Anterior', 'Prev', 'Anterior')}</span>
                   </button>
 
                   {/* Direct Apply CTA */}
@@ -401,7 +412,7 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
                     className="inline-flex items-center space-x-1.5 px-5 py-2.5 rounded-xl bg-bio-navy hover:bg-bio-navyDark text-white text-xs font-black shadow-md cursor-pointer transition-colors"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-bio-neon" />
-                    <span>Postular al Bootcamp</span>
+                    <span>{tx('Unirme a Lista de Espera', 'Join Waitlist', 'Entrar na Lista de Espera')}</span>
                   </button>
 
                   {/* Next button */}
@@ -411,9 +422,11 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
                     className="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-xl bg-bio-green hover:bg-bio-greenDark text-white text-xs font-extrabold shadow-sm transition-colors cursor-pointer"
                   >
                     <span className="hidden sm:inline">
-                      {activeWeekIndex === BOOTCAMP_SYLLABUS.length - 1 ? 'Finalizar Recorrido' : 'Siguiente Semana'}
+                      {activeWeekIndex === BOOTCAMP_SYLLABUS.length - 1
+                        ? tx('Finalizar Recorrido', 'Finish Tour', 'Finalizar Roteiro')
+                        : tx('Siguiente Semana', 'Next Week', 'Próxima Semana')}
                     </span>
-                    <span className="sm:hidden">Siguiente</span>
+                    <span className="sm:hidden">{tx('Siguiente', 'Next', 'Próxima')}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
 
@@ -431,15 +444,19 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
         {/* ========================================================================= */}
         <div className="bg-gradient-to-r from-bio-navy via-bio-navyDeep to-bio-greenDark text-white p-8 sm:p-12 rounded-3xl shadow-2xl space-y-6 text-center max-w-5xl mx-auto border border-bio-green/30">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-bio-neon/20 border border-bio-neon/30 text-bio-neon text-xs font-mono font-black uppercase">
-            <span>Convocatoria Oficial 2026-II</span>
+            <span>{tx('Próxima Edición · Cohorte 2027-I', 'Next Edition · Cohort 2027-I', 'Próxima Edição · Coorte 2027-I')}</span>
           </div>
 
           <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
-            ¿Listo para acelerar tu startup biotecnológica?
+            {tx('¿Listo para acelerar tu startup biotecnológica?', 'Ready to accelerate your biotech startup?', 'Pronto para acelerar sua startup biotecnológica?')}
           </h3>
 
           <p className="text-gray-200 text-xs sm:text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            Accede a validación en laboratorios biológicos de punta, mentoría especializada en bioeconomía y conexión directa con fondos de inversión.
+            {tx(
+              'Accede a validación en laboratorios biológicos de punta, mentoría especializada en bioeconomía y conexión directa con fondos de inversión.',
+              'Access validation in cutting-edge biology laboratories, specialized bioeconomy mentorship, and direct connections to investment funds.',
+              'Acesse validação em laboratórios biológicos de ponta, mentoria especializada em bioeconomia e conexão direta com fundos de investimento.'
+            )}
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -448,7 +465,7 @@ export default function BootcampPage({ onOpenApply, currentLang }) {
               className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-bio-green hover:bg-bio-greenDark text-white font-extrabold text-sm transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 mr-2 text-bio-neon" />
-              <span>Postular al Bootcamp 2026-II</span>
+              <span>{tx('Unirme a la Lista de Espera 2027-I', 'Join Waitlist 2027-I', 'Entrar na Lista de Espera 2027-I')}</span>
               <ArrowRight className="w-4 h-4 ml-2" />
             </button>
           </div>

@@ -1,21 +1,28 @@
 import React, { useState } from 'react';
 import { TRANSLATIONS } from '../data/translations';
-import { Play, Dna, Microscope, Sprout, TrendingUp, Users, Sparkles, CheckCircle2, Film, Smartphone, ArrowRight, ShieldCheck, Bot, Leaf, Award, UtensilsCrossed } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { Play, Dna, Sprout, TrendingUp, Users, Film, Smartphone, ArrowRight, Bot, Leaf, Award, UtensilsCrossed } from 'lucide-react';
 import VideoModal from './VideoModal';
 
 export default function InsideBHVSection({ onOpenApply, currentLang }) {
-  const t = TRANSLATIONS[currentLang] || TRANSLATIONS.ES;
-  const [selectedVideo, setSelectedVideo] = useState(null);
+  const { lang, tx } = useLanguage();
+  const activeLang = currentLang || lang;
+  const t = TRANSLATIONS[activeLang] || TRANSLATIONS.ES;
+  const [selectedVideoKey, setSelectedVideoKey] = useState(null);
   const [hoveredVideoId, setHoveredVideoId] = useState(null);
 
   const explainerVideoData = {
-    title: 'Biohub Venture — Video Institucional',
+    title: tx('Biohub Venture — Video Institucional', 'Biohub Venture — Institutional Video', 'Biohub Venture — Vídeo Institucional'),
     author: 'Biohub Venture',
-    role: 'Ecosistema de Aceleración Biotecnológica',
-    company: 'Consorcio BioGenia • IGBM • Scale UP',
-    tag: 'Vídeo Institucional',
-    quote: 'Impulsamos y conectamos la investigación científica de laboratorio con fondos de inversión, corporaciones y bioemprendimientos de alto impacto en la Amazonía.',
-    highlight: 'BioGenia • IGBM • Scale UP',
+    role: tx('Ecosistema de Aceleración Biotecnológica', 'Biotech Acceleration Ecosystem', 'Ecossistema de Aceleração Biotecnológica'),
+    company: tx('Consorcio BioGenia • IGBM • Incubadora Scale', 'BioGenia • IGBM • Scale Incubator Consortium', 'Consórcio BioGenia • IGBM • Incubadora Scale'),
+    tag: tx('Vídeo Institucional', 'Institutional Video', 'Vídeo Institucional'),
+    quote: tx(
+      'Impulsamos y conectamos la investigación científica de laboratorio con fondos de inversión, corporaciones y bioemprendimientos de alto impacto en la Amazonía.',
+      'We drive and connect laboratory scientific research with investment funds, corporations, and high-impact bio-ventures in the Amazon.',
+      'Impulsionamos e conectamos a pesquisa científica de laboratório com fundos de investimento, corporações e bioempreendimentos de alto impacto na Amazônia.'
+    ),
+    highlight: tx('BioGenia • IGBM • Incubadora Scale', 'BioGenia • IGBM • Scale Incubator', 'BioGenia • IGBM • Incubadora Scale'),
     videoUrl: '/videos/biohub_institucional.mp4',
     icon: Dna,
     iconBg: '#2D9B4C',
@@ -29,7 +36,7 @@ export default function InsideBHVSection({ onOpenApply, currentLang }) {
       desc: t.inside.step1Desc,
       icon: Sprout,
       color: '#2D9B4C',
-      metric: '100+ bioideas evaluadas'
+      metric: tx('100+ bioideas evaluadas', '100+ bio-ideas evaluated', '100+ bioideias avaliadas')
     },
     {
       num: '02',
@@ -37,7 +44,7 @@ export default function InsideBHVSection({ onOpenApply, currentLang }) {
       desc: t.inside.step2Desc,
       icon: Dna,
       color: '#5BB8D6',
-      metric: '80+ hrs laboratorios IGBM'
+      metric: tx('80+ hrs laboratorios IGBM', '80+ hrs IGBM labs', '80+ h laboratórios IGBM')
     },
     {
       num: '03',
@@ -45,7 +52,7 @@ export default function InsideBHVSection({ onOpenApply, currentLang }) {
       desc: t.inside.step3Desc,
       icon: Users,
       color: '#6B4DD6',
-      metric: '12+ corporativos aliados'
+      metric: tx('12+ corporativos aliados', '12+ corporate partners', '12+ parceiros corporativos')
     },
     {
       num: '04',
@@ -53,7 +60,7 @@ export default function InsideBHVSection({ onOpenApply, currentLang }) {
       desc: t.inside.step4Desc,
       icon: TrendingUp,
       color: '#22B878',
-      metric: '80%+ tasa de financiamiento'
+      metric: tx('80%+ tasa de financiamiento', '80%+ funding rate', '80%+ taxa de financiamento')
     }
   ];
 
@@ -62,13 +69,17 @@ export default function InsideBHVSection({ onOpenApply, currentLang }) {
     {
       id: 1,
       author: 'Arlet Hernández',
-      role: 'Fundadora',
+      role: tx('Fundadora', 'Founder', 'Fundadora'),
       company: 'BioSafe Me',
       country: 'El Salvador 🇸🇻',
       duration: '0:48',
-      tag: 'Biotecnología Alimentaria',
-      quote: 'Fortalecimos nuestro modelo de negocio, propiedad intelectual y postulamos a financiamiento internacional.',
-      highlight: 'Biotecnología Alimentaria',
+      tag: tx('Biotecnología Alimentaria', 'Food Biotechnology', 'Biotecnologia Alimentar'),
+      quote: tx(
+        'Fortalecimos nuestro modelo de negocio, propiedad intelectual y postulamos a financiamiento internacional.',
+        'We strengthened our business model and intellectual property, and applied for international funding.',
+        'Fortalecemos nosso modelo de negócio e propriedade intelectual, e nos candidatamos a financiamento internacional.'
+      ),
+      highlight: tx('Biotecnología Alimentaria', 'Food Biotechnology', 'Biotecnologia Alimentar'),
       videoUrl: '/videos/testimonial1.mp4',
       icon: UtensilsCrossed,
       iconBg: '#2D9B4C'
@@ -76,13 +87,17 @@ export default function InsideBHVSection({ onOpenApply, currentLang }) {
     {
       id: 2,
       author: 'Javier David Uzcátegui',
-      role: 'Biólogo & CEO',
+      role: tx('Biólogo & CEO', 'Biologist & CEO', 'Biólogo e CEO'),
       company: 'VETPHARMA',
       country: 'Venezuela / LATAM 🇻🇪',
       duration: '0:55',
-      tag: 'Diseño de Vacunas',
-      quote: 'Es la primera incubadora abierta a aceptar emprendimientos biotecnológicos disruptivos con asesoría 1:1.',
-      highlight: 'Biotecnología Médica & Vacunas',
+      tag: tx('Diseño de Vacunas', 'Vaccine Design', 'Design de Vacinas'),
+      quote: tx(
+        'Es la primera incubadora abierta a aceptar emprendimientos biotecnológicos disruptivos con asesoría 1:1.',
+        'It is the first incubator open to accepting disruptive biotech ventures with 1:1 advisory.',
+        'É a primeira incubadora aberta a aceitar empreendimentos biotecnológicos disruptivos com assessoria 1:1.'
+      ),
+      highlight: tx('Biotecnología Médica & Vacunas', 'Medical Biotech & Vaccines', 'Biotecnologia Médica e Vacinas'),
       videoUrl: '/videos/testimonial2.mp4',
       icon: Dna,
       iconBg: '#5BB8D6'
@@ -90,13 +105,17 @@ export default function InsideBHVSection({ onOpenApply, currentLang }) {
     {
       id: 3,
       author: 'María Arana',
-      role: 'Co-founder',
+      role: tx('Cofundadora', 'Co-founder', 'Cofundadora'),
       company: 'ApiRobotics',
-      country: 'Perú 🇵🇪',
+      country: tx('Perú 🇵🇪', 'Peru 🇵🇪', 'Peru 🇵🇪'),
       duration: '0:42',
-      tag: 'AgroTech & IA',
-      quote: 'Desarrollamos colmenas inteligentes con IA para optimizar la polinización de cultivos amazónicos.',
-      highlight: 'Polinización de Precisión e IA',
+      tag: tx('AgroTech & IA', 'AgroTech & AI', 'AgroTech e IA'),
+      quote: tx(
+        'Desarrollamos colmenas inteligentes con IA para optimizar la polinización de cultivos amazónicos.',
+        'We develop AI-powered smart beehives to optimize pollination for Amazonian crops.',
+        'Desenvolvemos colmeias inteligentes com IA para otimizar a polinização de cultivos amazônicos.'
+      ),
+      highlight: tx('Polinización de Precisión e IA', 'Precision Pollination & AI', 'Polinização de Precisão e IA'),
       videoUrl: '/videos/testimonial3.mp4',
       icon: Bot,
       iconBg: '#22B878'
@@ -104,13 +123,17 @@ export default function InsideBHVSection({ onOpenApply, currentLang }) {
     {
       id: 4,
       author: 'Frank Sarnaqué',
-      role: 'Cofundador',
+      role: tx('Cofundador', 'Co-founder', 'Cofundador'),
       company: 'MIZETA',
-      country: 'Perú 🇵🇪',
+      country: tx('Perú 🇵🇪', 'Peru 🇵🇪', 'Peru 🇵🇪'),
       duration: '1:05',
-      tag: 'FoodTech & Circular',
-      quote: 'Transformamos residuos agroindustriales de café y cacao en el primer snack sostenible de setas ostras.',
-      highlight: 'Snacks Sostenibles de Setas',
+      tag: tx('FoodTech & Circular', 'FoodTech & Circular', 'FoodTech e Circular'),
+      quote: tx(
+        'Transformamos residuos agroindustriales de café y cacao en el primer snack sostenible de setas ostras.',
+        'We transform coffee and cacao agro-industrial waste into the first sustainable oyster mushroom snack.',
+        'Transformamos resíduos agroindustriais de café e cacau no primeiro snack sustentável de cogumelos shimeji.'
+      ),
+      highlight: tx('Snacks Sostenibles de Setas', 'Sustainable Mushroom Snacks', 'Snacks Sustentáveis de Cogumelos'),
       videoUrl: '/videos/testimonial4.mp4',
       icon: Leaf,
       iconBg: '#7ACD42'
@@ -118,18 +141,27 @@ export default function InsideBHVSection({ onOpenApply, currentLang }) {
     {
       id: 5,
       author: 'Carlos Rivera',
-      role: 'CEO (1er Puesto Cohorte)',
+      role: tx('CEO (1er Puesto Cohorte)', 'CEO (1st Place Cohort)', 'CEO (1º Lugar Coorte)'),
       company: 'CRYBS',
-      country: 'Perú 🇵🇪',
+      country: tx('Perú 🇵🇪', 'Peru 🇵🇪', 'Peru 🇵🇪'),
       duration: '0:50',
-      tag: 'HealthTech & Control Plagas',
-      quote: 'Creamos soluciones biotecnológicas contra el mosquito del Dengue. Logramos el 1er puesto como la startup más invertible.',
-      highlight: '🏆 1er Puesto Startup Más Invertible',
+      tag: tx('HealthTech & Control Plagas', 'HealthTech & Vector Control', 'HealthTech e Controle de Vetores'),
+      quote: tx(
+        'Creamos soluciones biotecnológicas contra el mosquito del Dengue. Logramos el 1er puesto como la startup más invertible.',
+        'We build biotech solutions against the Dengue mosquito. We won 1st place as the most investable startup.',
+        'Criamos soluções biotecnológicas contra o mosquito da Dengue. Conquistamos o 1º lugar como a startup mais investível.'
+      ),
+      highlight: tx('🏆 1er Puesto Startup Más Invertible', '🏆 1st Place Most Investable Startup', '🏆 1º Lugar Startup Mais Investível'),
       videoUrl: '/videos/testimonial5.mp4',
       icon: Award,
       iconBg: '#6B4DD6'
     }
   ];
+
+  const selectedVideo =
+    selectedVideoKey === 'explainer'
+      ? explainerVideoData
+      : verticalVideos.find((v) => v.id === selectedVideoKey) || null;
 
   return (
     <section id="inside" className="py-20 bg-bio-cream border-b border-bio-navy/10 relative overflow-hidden">
@@ -158,7 +190,7 @@ export default function InsideBHVSection({ onOpenApply, currentLang }) {
 
           <div className="lg:col-span-4 lg:text-right">
             <button
-              onClick={() => setSelectedVideo(explainerVideoData)}
+              onClick={() => setSelectedVideoKey('explainer')}
               className="inline-flex items-center px-6 py-3.5 rounded-xl bg-bio-navy text-white font-extrabold text-xs uppercase tracking-wider hover:bg-bio-green transition-all duration-300 shadow-lg hover:shadow-xl group"
             >
               <span>{t.inside.watchVideo}</span>
@@ -210,7 +242,9 @@ export default function InsideBHVSection({ onOpenApply, currentLang }) {
 
                   <div className="pt-4 mt-6 border-t border-bio-navy/8 space-y-2">
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-extrabold text-bio-navy">Paso {step.num} de 04</span>
+                      <span className="font-extrabold text-bio-navy">
+                        {tx(`Paso ${step.num} de 04`, `Step ${step.num} of 04`, `Passo ${step.num} de 04`)}
+                      </span>
                       <span 
                         className="font-bold px-2.5 py-0.5 rounded-md text-[10px]"
                         style={{ color: step.color, backgroundColor: `${step.color}15` }}
@@ -232,33 +266,62 @@ export default function InsideBHVSection({ onOpenApply, currentLang }) {
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-bio-green/15 text-bio-greenDark text-xs font-black uppercase tracking-wider">
                 <Film className="w-3.5 h-3.5 text-bio-green" />
-                <span>Testimonios Reales en Vídeo Vertical (Shorts 9:16)</span>
+                <span>
+                  {tx(
+                    'Testimonios Reales en Vídeo Vertical (Shorts 9:16)',
+                    'Real Vertical Video Testimonials (9:16 Shorts)',
+                    'Depoimentos Reais em Vídeo Vertical (Shorts 9:16)'
+                  )}
+                </span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-bio-navy tracking-tight">
-                Escucha a los Founders que pasaron por Biohub Venture
+                {tx(
+                  'Escucha a los Founders que pasaron por Biohub Venture',
+                  'Hear from the Founders Who Graduated from Biohub Venture',
+                  'Ouça os Fundadores que Passaram pela Biohub Venture'
+                )}
               </h3>
               <p className="text-xs sm:text-sm text-bio-textMuted leading-relaxed">
-                Vídeos reales avanzando desde el segundo 4. Pasa el cursor sobre cualquiera de ellos para reproducir con movimiento.
+                {tx(
+                  'Vídeos reales avanzando desde el segundo 4. Pasa el cursor sobre cualquiera de ellos para reproducir con movimiento.',
+                  'Real founder videos starting at second 4. Hover over any card to preview in motion, or click to watch with audio.',
+                  'Vídeos reais iniciando no segundo 4. Passe o cursor sobre qualquer cartão para reproduzir em movimento.'
+                )}
               </p>
             </div>
 
             <div className="flex items-center space-x-2 text-xs font-extrabold text-bio-navy bg-white px-4 py-2 rounded-xl border border-bio-navy/10 shadow-xs">
               <Smartphone className="w-4 h-4 text-bio-green" />
-              <span>5 Founders Graduados</span>
+              <span>{tx('5 Founders Graduados', '5 Alumni Founders', '5 Fundadores Graduados')}</span>
             </div>
           </div>
 
           {/* 5 Vertical Video Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-            {verticalVideos.map((video) => (
+            {verticalVideos.map((video) => {
+              const IconComp = video.icon || Play;
+              return (
               <div
                 key={video.id}
-                onMouseEnter={() => setHoveredVideoId(video.id)}
-                onMouseLeave={() => setHoveredVideoId(null)}
-                onClick={() => setSelectedVideo(video)}
-                className="group relative aspect-[9/16] w-full rounded-3xl overflow-hidden bg-black shadow-xl border-2 border-bio-navy/20 cursor-pointer hover:border-bio-green hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between"
+                onMouseEnter={(e) => {
+                  setHoveredVideoId(video.id);
+                  const vid = e.currentTarget.querySelector('video');
+                  if (vid) vid.play().catch(() => {});
+                }}
+                onMouseLeave={(e) => {
+                  setHoveredVideoId(null);
+                  const vid = e.currentTarget.querySelector('video');
+                  if (vid) vid.pause();
+                }}
+                onClick={() => setSelectedVideoKey(video.id)}
+                className="group relative aspect-[9/16] w-full rounded-3xl overflow-hidden bg-gradient-to-br from-bio-navyDark via-bio-navy to-bio-greenDark shadow-xl border-2 border-bio-navy/20 cursor-pointer hover:border-bio-green hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between"
               >
-                {/* Native Real Video Tag at timestamp = 4.0s */}
+                {/* Decorative Fallback Backdrop if video metadata is loading */}
+                <div className="absolute inset-0 flex items-center justify-center opacity-15 pointer-events-none">
+                  <IconComp className="w-28 h-28 text-bio-neon" />
+                </div>
+
+                {/* Native Real Video Tag */}
                 <video
                   src={`${video.videoUrl}#t=4`}
                   muted
@@ -266,18 +329,6 @@ export default function InsideBHVSection({ onOpenApply, currentLang }) {
                   playsInline
                   preload="metadata"
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-95"
-                  ref={(el) => {
-                    if (el) {
-                      if (hoveredVideoId === video.id) {
-                        el.play().catch(() => {});
-                      } else {
-                        el.pause();
-                        if (el.currentTime === 0 || el.paused) {
-                          el.currentTime = 4;
-                        }
-                      }
-                    }
-                  }}
                 />
 
                 {/* Dark Vignette Overlay for Readability */}
@@ -324,13 +375,14 @@ export default function InsideBHVSection({ onOpenApply, currentLang }) {
                       <p className="text-[9px] text-bio-green font-semibold leading-tight">{video.role}</p>
                     </div>
                     <span className="text-bio-green font-extrabold uppercase flex items-center text-[10px] bg-white/10 px-2 py-1 rounded-md border border-white/10">
-                      <span>Ver</span>
+                      <span>{tx('Ver', 'Watch', 'Ver')}</span>
                       <ArrowRight className="w-3 h-3 ml-0.5" />
                     </span>
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
 
         </div>
@@ -340,8 +392,9 @@ export default function InsideBHVSection({ onOpenApply, currentLang }) {
       {/* Interactive Video Modal Player */}
       <VideoModal
         isOpen={!!selectedVideo}
-        onClose={() => setSelectedVideo(null)}
+        onClose={() => setSelectedVideoKey(null)}
         videoData={selectedVideo}
+        currentLang={activeLang}
       />
     </section>
   );

@@ -1,0 +1,461 @@
+{
+  "ES": [
+    {
+      "slug": "propiedad-intelectual-nagoya-latam",
+      "type": "guide",
+      "category": "Propiedad Intelectual",
+      "title": "Propiedad Intelectual y Protocolo de Nagoya antes de publicar tu biotecnología",
+      "excerpt": "Qué puedes mostrar a inversionistas y corporativos en un marketplace tecnológico sin comprometer el requisito de novedad ante INDECOPI, SIC o PCT.",
+      "author": "Equipo Científico & Transferencia",
+      "entity": "IGBM · BioGenia",
+      "readTime": "5 min",
+      "date": "Cohorte 2027-I",
+      "image": "/image_igbm.png",
+      "featured": true,
+      "ctaType": "marketplace",
+      "sections": [
+        {
+          "heading": "1. La regla de oro antes de divulgar en línea",
+          "body": "Publicar resultados en un catálogo web, pitch público o artículo académico antes de ingresar una solicitud de patente constituye una divulgación pública. Aunque algunas oficinas latinoamericanas contemplan un periodo de gracia de 12 meses (como INDECOPI en Perú o SIC en Colombia), en jurisdicciones europeas esa divulgación puede invalidar la novedad de inmediato."
+        },
+        {
+          "heading": "2. Qué sí mostrar en tu Ficha Tecnológica (y qué reservar)",
+          "body": "En el Marketplace de Biohub Venture debes comunicar el desempeño validado y el problema que resuelves (por ejemplo: reducción del 50 % de agroquímicos o tiempo de diagnóstico en 20 minutos), reservando como secreto industrial la secuencia específica, concentración exacta, cepa no depositada o parámetros críticos de fermentación."
+        },
+        {
+          "heading": "3. Biodiversidad y Acceso a Recursos Genéticos (Decisión Andina 391 / Nagoya)",
+          "body": "Si tu desarrollo utiliza microorganismos nativos, extractos botánicos silvestres o derivados de biodiversidad amazónica/andina, las oficinas de patentes exigen acreditar el origen legal del recurso (contrato de acceso ante SERFOR, MINAM u organismo competente). Tener esta ruta clara acelera acuerdos de co-desarrollo con empresas globales."
+        }
+      ],
+      "takeaways": [
+        "Describe métricas y beneficios validados, nunca la receta o protocolo replicable.",
+        "Verifica si tu insumo biológico requiere contrato de acceso o si opera sobre biomasa comercial.",
+        "Usa acuerdos de confidencialidad (NDA) antes de compartir dossiers técnicos profundos en reuniones 1:1."
+      ]
+    },
+    {
+      "slug": "de-trl3-a-piloto-comercial-bioeconomia",
+      "type": "guide",
+      "category": "Escalamiento & TRL",
+      "title": "De TRL 3 a Piloto Comercial: cómo validar tu MVP biotecnológico sin quemar capital",
+      "excerpt": "Cómo estructurar ensayos en entorno relevante, alianzas con CITEs o universidades y primeros acuerdos B2B en Latinoamérica.",
+      "author": "Dirección de Bioprocesos",
+      "entity": "BioGenia Venture Studio",
+      "readTime": "6 min",
+      "date": "Guía Técnica",
+      "image": "/image_biogenia.png",
+      "ctaType": "srl",
+      "sections": [
+        {
+          "heading": "1. El valle de la muerte entre el matraz (TRL 3) y la planta piloto (TRL 6)",
+          "body": "El error más frecuente en startups deep-tech de la región es intentar construir infraestructura propia antes de validar la economía unitaria del bioproceso. Entre TRL 3 y TRL 5 la prioridad es demostrar reproducibilidad fuera de condiciones ideales apoyándose en laboratorios aliados o plantas piloto existentes."
+        },
+        {
+          "heading": "2. Equilibrar madurez tecnológica (TRL) con madurez comercial (CRL)",
+          "body": "Un TRL 6 sin conversaciones reales con clientes industriales sigue siendo un proyecto académico. Antes de escalar volumen, define con un cliente ancla las especificaciones técnicas mínimas (pureza, estabilidad, costo por kilo/hectárea y regulación aplicable como SENASA, DIGESA o INVIMA)."
+        },
+        {
+          "heading": "3. Diseñar un piloto pagado o co-financiado",
+          "body": "Establece pilotos acotados de 60 a 90 días con indicadores de éxito binarios acordados por escrito. Un piloto con métricas claras se convierte en tu mejor carta de presentación para levantar capital o cerrar contratos de suministro."
+        }
+      ],
+      "takeaways": [
+        "Mide tu nivel SRL combinando avance científico, regulatorio y tracción comercial.",
+        "Apalanca infraestructura de consorcios y CITEs antes de invertir en CAPEX propio.",
+        "Pacta métricas de éxito concretas con tu primer aliado corporativo."
+      ]
+    },
+    {
+      "slug": "fondos-no-reembolsables-vs-rondas-safe-latam",
+      "type": "guide",
+      "category": "Capital & Grants",
+      "title": "Fondos no reembolsables vs. Rondas Pre-Seed SAFE para bio-startups en LATAM",
+      "excerpt": "Cuándo financiar tu validación con grants públicos (ProInnóvate, CONCYTEC, CORFO) y cuándo abrir tu cap table a inversión ángel o venture capital.",
+      "author": "Equipo de Inversión",
+      "entity": "Incubadora Scale",
+      "readTime": "5 min",
+      "date": "Inversión",
+      "image": "/image_scale.png",
+      "ctaType": "apply",
+      "sections": [
+        {
+          "heading": "1. Capital no dilutivo para reducir riesgo científico",
+          "body": "En etapas TRL 3–4, el riesgo técnico aún es alto para fondos tradicionales. Los instrumentos públicos de innovación (ProInnóvate, Fondecyt/CONCYTEC, CORFO, FAPESP) permiten financiar validación experimental y prototipado sin ceder participación accionaria prematuramente."
+        },
+        {
+          "heading": "2. Cuándo activar una ronda Pre-Seed mediante SAFE",
+          "body": "Cuando ya cuentas con prueba funcional, propiedad intelectual encaminada y validación de mercado inicial, el capital privado acelera lo que los subsidios no suelen cubrir con agilidad: equipo comercial, expansión regional y cierre de primeros contratos B2B."
+        },
+        {
+          "heading": "3. Qué evalúa un comité de inversión en bioeconomía",
+          "body": "Claridad sobre barreras de entrada (PI o acceso exclusivo a insumos), equipo complementario (ciencia + negocio), ruta regulatoria realista y un uso de fondos que lleve a la startup al siguiente hito verificable en 12 a 18 meses."
+        }
+      ],
+      "takeaways": [
+        "Combina subsidios para I+D con capital privado para tracción comercial (blended finance).",
+        "Mantén un cap table limpio donde el equipo fundador operativo conserve incentivos claros.",
+        "Prepara un data room ligero con ficha tecnológica, hoja de ruta regulatoria y unit economics."
+      ]
+    },
+    {
+      "slug": "caso-crybs-diagnostico-biotecnologico",
+      "type": "case",
+      "category": "Caso del Portafolio",
+      "title": "Caso CRYBS: llevando biotecnología aplicada de laboratorio a validación con sello BHV",
+      "excerpt": "Cómo estructurar evidencia técnica, propuesta de valor B2B y preparación para inversión durante las 8 semanas de aceleración.",
+      "author": "Portafolio Alumni BHV",
+      "entity": "Cohorte Graduada",
+      "readTime": "3 min",
+      "date": "Caso Real",
+      "image": "/startups/crybs.png",
+      "ctaType": "marketplace",
+      "sections": [
+        {
+          "heading": "El reto inicial: traducir ciencia compleja a una oferta comercial clara",
+          "body": "Como ocurre en gran parte de spin-offs científicas latinoamericanas, el principal desafío al iniciar el programa no era la calidad técnica en laboratorio, sino empaquetar la tecnología en un producto comprensible para compradores institucionales e inversionistas."
+        },
+        {
+          "heading": "La intervención de las 3 capacidades del consorcio",
+          "body": "Durante las 8 semanas del Bootcamp se trabajó en paralelo la revisión de validación experimental (IGBM), la estrategia de resguardo tecnológico (BioGenia) y el modelo financiero junto al pitch de inversión (Scale), logrando destacar en el Demo Day de su cohorte."
+        }
+      ],
+      "takeaways": [
+        "Una ficha tecnológica clara abre puertas con corporativos mucho más rápido que un paper extenso.",
+        "La combinación de validación científica y narrativa comercial reduce los ciclos de venta B2B."
+      ]
+    },
+    {
+      "slug": "caso-apirobotics-biosafeme-agro-alimentos",
+      "type": "case",
+      "category": "Caso del Portafolio",
+      "title": "Biotecnología e ingeniería en campo: aprendizajes de BioSafe Me y ApiRobotics",
+      "excerpt": "Soluciones desarrolladas en la región que conectan productividad agrícola, inocuidad alimentaria y sostenibilidad medible.",
+      "author": "Portafolio Alumni BHV",
+      "entity": "Casos LATAM",
+      "readTime": "4 min",
+      "date": "Caso Real",
+      "image": "/startups/apirobotics.png",
+      "ctaType": "marketplace",
+      "sections": [
+        {
+          "heading": "Resolver dolores concretos de cadenas agroalimentarias",
+          "body": "Las tecnologías que logran adopción temprana en Latinoamérica comparten un rasgo común: se integran en procesos existentes del productor o agroexportador sin exigirle cambiar toda su operación, demostrando ahorro o incremento de rendimiento desde el primer piloto."
+        },
+        {
+          "heading": "Visibilidad regional a través del Marketplace BHV",
+          "body": "Al estandarizar sus fichas con métricas verificables de impacto ambiental, nivel TRL y tipo de alianza buscada, las startups facilitan que empresas con retos de innovación abierta identifiquen rápidamente oportunidades de piloto o suministro."
+        }
+      ],
+      "takeaways": [
+        "Enfoca tu propuesta en retorno económico directo además del beneficio ambiental.",
+        "Mantén actualizada tu ficha en el Marketplace para conectar con retos corporativos."
+      ]
+    }
+  ],
+  "EN": [
+    {
+      "slug": "propiedad-intelectual-nagoya-latam",
+      "type": "guide",
+      "category": "Intellectual Property",
+      "title": "Intellectual Property and the Nagoya Protocol before publishing your biotechnology",
+      "excerpt": "What you can safely showcase to investors and corporates in a tech marketplace without compromising novelty requirements before INDECOPI, SIC, or PCT.",
+      "author": "Scientific & Tech Transfer Team",
+      "entity": "IGBM · BioGenia",
+      "readTime": "5 min",
+      "date": "Cohort 2027-I",
+      "image": "/image_igbm.png",
+      "featured": true,
+      "ctaType": "marketplace",
+      "sections": [
+        {
+          "heading": "1. The golden rule before disclosing online",
+          "body": "Publishing experimental results in a web catalog, public pitch, or academic paper prior to filing a patent application constitutes public disclosure. While some Latin American patent offices offer a 12-month grace period (such as INDECOPI in Peru or SIC in Colombia), in European jurisdictions such disclosure can immediately destroy novelty."
+        },
+        {
+          "heading": "2. What to highlight in your Technology Profile (and what to keep confidential)",
+          "body": "On the Biohub Venture Marketplace, communicate your validated performance and the problem you solve (for example: a 50% reduction in agrochemicals or a 20-minute diagnostic turnaround), while keeping the specific sequence, exact concentration, undeposited strain, or critical fermentation parameters as trade secrets."
+        },
+        {
+          "heading": "3. Biodiversity and Genetic Resource Access (Andean Decision 391 / Nagoya)",
+          "body": "If your technology relies on native microorganisms, wild botanical extracts, or Amazonian/Andean biodiversity derivatives, patent offices require proof of legal access to the genetic resource (an access contract with SERFOR, MINAM, or the competent authority). Having a clear compliance pathway accelerates co-development deals with global corporations."
+        }
+      ],
+      "takeaways": [
+        "Share validated metrics and benefits—never the replicable recipe or protocol.",
+        "Verify whether your biological input requires a genetic access contract or operates on commercial biomass.",
+        "Use Non-Disclosure Agreements (NDAs) before sharing deep technical dossiers in 1:1 meetings."
+      ]
+    },
+    {
+      "slug": "de-trl3-a-piloto-comercial-bioeconomia",
+      "type": "guide",
+      "category": "Scale-Up & TRL",
+      "title": "From TRL 3 to Commercial Pilot: validating your biotech MVP without burning capital",
+      "excerpt": "How to structure trials in relevant environments, leverage university or CITE facilities, and close your first B2B agreements in Latin America.",
+      "author": "Bioprocess Directorate",
+      "entity": "BioGenia Venture Studio",
+      "readTime": "6 min",
+      "date": "Technical Guide",
+      "image": "/image_biogenia.png",
+      "ctaType": "srl",
+      "sections": [
+        {
+          "heading": "1. Bridging the Valley of Death between flask (TRL 3) and pilot plant (TRL 6)",
+          "body": "The most common mistake among regional deep-tech startups is trying to build proprietary infrastructure before validating bioprocess unit economics. Between TRL 3 and TRL 5, the priority is demonstrating reproducibility outside ideal lab conditions by leveraging partner laboratories or existing pilot plants."
+        },
+        {
+          "heading": "2. Balancing technology readiness (TRL) with commercial readiness (CRL)",
+          "body": "A TRL 6 technology without real conversations with industrial buyers remains an academic project. Before scaling volume, define minimum technical specifications with an anchor customer (purity, shelf stability, cost per kilogram/hectare, and applicable regulatory approvals such as SENASA, DIGESA, or INVIMA)."
+        },
+        {
+          "heading": "3. Designing a paid or co-funded pilot",
+          "body": "Structure bounded 60-to-90-day pilots with binary success KPIs agreed upon in writing. A pilot backed by clear performance metrics becomes your strongest credential for raising venture capital or closing commercial supply contracts."
+        }
+      ],
+      "takeaways": [
+        "Measure your SRL maturity by combining scientific, regulatory, and commercial traction.",
+        "Leverage consortium and public innovation facilities before committing to heavy CAPEX.",
+        "Agree on concrete success metrics upfront with your first corporate partner."
+      ]
+    },
+    {
+      "slug": "fondos-no-reembolsables-vs-rondas-safe-latam",
+      "type": "guide",
+      "category": "Capital & Grants",
+      "title": "Non-dilutive grants vs. Pre-Seed SAFE rounds for bio-startups in LATAM",
+      "excerpt": "When to fund validation with public grants (ProInnóvate, CONCYTEC, CORFO) and when to open your cap table to angel investors or venture capital.",
+      "author": "Investment Team",
+      "entity": "Scale Incubator",
+      "readTime": "5 min",
+      "date": "Investment",
+      "image": "/image_scale.png",
+      "ctaType": "apply",
+      "sections": [
+        {
+          "heading": "1. Non-dilutive capital to de-risk scientific uncertainty",
+          "body": "At TRL 3–4 stages, technical risk remains high for traditional VC funds. Public innovation grants (ProInnóvate, Fondecyt/CONCYTEC, CORFO, FAPESP) allow founders to finance experimental validation and prototyping without giving up equity prematurely."
+        },
+        {
+          "heading": "2. When to raise a Pre-Seed round via SAFE",
+          "body": "Once you have functional proof-of-concept, an IP protection roadmap underway, and early market validation, private venture capital accelerates what public grants rarely cover swiftly: commercial hiring, regional expansion, and closing initial B2B contracts."
+        },
+        {
+          "heading": "3. What a bioeconomy investment committee evaluates",
+          "body": "Clear barriers to entry (IP or exclusive feedstock access), a complementary founding team (science + business), a realistic regulatory pathway, and a use-of-funds plan that takes the startup to its next verifiable milestone within 12 to 18 months."
+        }
+      ],
+      "takeaways": [
+        "Combine R&D grants with private equity for commercial traction (blended finance).",
+        "Maintain a clean cap table where operating founders retain strong long-term incentives.",
+        "Prepare a lightweight data room featuring your tech brief, regulatory roadmap, and unit economics."
+      ]
+    },
+    {
+      "slug": "caso-crybs-diagnostico-biotecnologico",
+      "type": "case",
+      "category": "Portfolio Case Study",
+      "title": "CRYBS Case Study: taking applied biotech from lab bench to BHV-verified validation",
+      "excerpt": "How to structure technical evidence, B2B value propositions, and investment readiness across 8 weeks of intensive acceleration.",
+      "author": "BHV Alumni Portfolio",
+      "entity": "Graduated Cohort",
+      "readTime": "3 min",
+      "date": "Case Study",
+      "image": "/startups/crybs.png",
+      "ctaType": "marketplace",
+      "sections": [
+        {
+          "heading": "The initial challenge: translating complex science into a clear commercial offer",
+          "body": "As with most Latin American scientific spin-offs, the primary challenge entering the program was not laboratory quality, but packaging the technology into an actionable product understood by institutional buyers and investors."
+        },
+        {
+          "heading": "Coordinated intervention across all 3 consortium pillars",
+          "body": "Over the 8-week Bootcamp, the team worked in parallel on experimental validation review (IGBM), IP protection strategy (BioGenia), and financial modeling alongside their investor pitch (Scale)—standing out at their cohort’s Demo Day."
+        }
+      ],
+      "takeaways": [
+        "A clear technology brief opens corporate doors far faster than a lengthy academic paper.",
+        "Combining scientific validation with a sharp commercial narrative shortens B2B sales cycles."
+      ]
+    },
+    {
+      "slug": "caso-apirobotics-biosafeme-agro-alimentos",
+      "type": "case",
+      "category": "Portfolio Case Study",
+      "title": "Biotechnology and engineering in the field: lessons from BioSafe Me and ApiRobotics",
+      "excerpt": "Regional solutions connecting agricultural productivity, food safety, and measurable sustainability.",
+      "author": "BHV Alumni Portfolio",
+      "entity": "LATAM Case Studies",
+      "readTime": "4 min",
+      "date": "Case Study",
+      "image": "/startups/apirobotics.png",
+      "ctaType": "marketplace",
+      "sections": [
+        {
+          "heading": "Solving concrete pain points across agri-food supply chains",
+          "body": "Technologies that achieve early adoption in Latin America share a key trait: they integrate seamlessly into existing producer or agro-exporter workflows without requiring an operational overhaul, demonstrating cost savings or yield gains from the very first pilot."
+        },
+        {
+          "heading": "Regional visibility through the BHV Marketplace",
+          "body": "By standardizing their technology profiles with verifiable environmental impact metrics, TRL levels, and desired partnership models, startups make it easy for corporations with open-innovation challenges to quickly identify pilot or supply opportunities."
+        }
+      ],
+      "takeaways": [
+        "Anchor your pitch in direct economic ROI alongside measurable environmental benefits.",
+        "Keep your Marketplace profile updated to match incoming corporate innovation challenges."
+      ]
+    }
+  ],
+  "PT": [
+    {
+      "slug": "propiedad-intelectual-nagoya-latam",
+      "type": "guide",
+      "category": "Propriedade Intelectual",
+      "title": "Propriedade Intelectual e Protocolo de Nagoya antes de publicar sua biotecnologia",
+      "excerpt": "O que você pode mostrar a investidores e corporações em um marketplace tecnológico sem comprometer o requisito de novidade perante INDECOPI, SIC, INPI ou PCT.",
+      "author": "Equipe Científica & Transferência",
+      "entity": "IGBM · BioGenia",
+      "readTime": "5 min",
+      "date": "Coorte 2027-I",
+      "image": "/image_igbm.png",
+      "featured": true,
+      "ctaType": "marketplace",
+      "sections": [
+        {
+          "heading": "1. A regra de ouro antes de divulgar online",
+          "body": "Publicar resultados em um catálogo web, pitch público ou artigo acadêmico antes de depositar um pedido de patente constitui divulgação pública. Embora alguns escritórios latino-americanos prevejam um período de graça de 12 meses (como INPI no Brasil, INDECOPI no Peru ou SIC na Colômbia), em jurisdições europeias essa divulgação pode invalidar a novidade imediatamente."
+        },
+        {
+          "heading": "2. O que mostrar na sua Ficha Tecnológica (e o que preservar)",
+          "body": "No Marketplace da Biohub Venture você deve comunicar o desempenho validado e o problema que resolve (por exemplo: redução de 50% em agroquímicos ou diagnóstico em 20 minutos), reservando como segredo industrial a sequência específica, concentração exata, cepa não depositada ou parâmetros críticos de fermentação."
+        },
+        {
+          "heading": "3. Biodiversidade e Acesso a Recursos Genéticos (Decisão Andina 391 / Nagoya)",
+          "body": "Se o seu desenvolvimento utiliza microrganismos nativos, extratos botânicos silvestres ou derivados da biodiversidade amazônica/andina, os escritórios de patentes exigem comprovação da origem legal do recurso (cadastro/contrato de acesso junto ao SisGen, SERFOR, MINAM ou órgão competente). Ter essa rota regularizada acelera acordos de codesenvolvimento com empresas globais."
+        }
+      ],
+      "takeaways": [
+        "Descreva métricas e benefícios validados, nunca a receita ou protocolo replicável.",
+        "Verifique se o seu insumo biológico exige regularização de acesso ao patrimônio genético ou opera com biomassa comercial.",
+        "Use acordos de confidencialidade (NDA) antes de compartilhar dossiês técnicos profundos em reuniões 1:1."
+      ]
+    },
+    {
+      "slug": "de-trl3-a-piloto-comercial-bioeconomia",
+      "type": "guide",
+      "category": "Escalonamento & TRL",
+      "title": "Do TRL 3 ao Piloto Comercial: como validar seu MVP biotecnológico sem queimar capital",
+      "excerpt": "Como estruturar ensaios em ambiente relevante, parcerias com centros tecnológicos ou universidades e primeiros acordos B2B na América Latina.",
+      "author": "Diretoria de Bioprocessos",
+      "entity": "BioGenia Venture Studio",
+      "readTime": "6 min",
+      "date": "Guia Técnico",
+      "image": "/image_biogenia.png",
+      "ctaType": "srl",
+      "sections": [
+        {
+          "heading": "1. O vale da morte entre a bancada (TRL 3) e a planta piloto (TRL 6)",
+          "body": "O erro mais frequente em startups deep-tech da região é tentar construir infraestrutura própria antes de validar a economia unitária do bioprocesso. Entre TRL 3 e TRL 5, a prioridade é demonstrar reprodutibilidade fora de condições ideais apoiando-se em laboratórios parceiros ou plantas piloto existentes."
+        },
+        {
+          "heading": "2. Equilibrar maturidade tecnológica (TRL) com maturidade comercial (CRL)",
+          "body": "Um TRL 6 sem conversas reais com clientes industriais continua sendo um projeto acadêmico. Antes de escalar volume, defina com um cliente-âncora as especificações técnicas mínimas (pureza, estabilidade, custo por quilo/hectare e regulação aplicável como ANVISA, MAPA, SENASA ou INVIMA)."
+        },
+        {
+          "heading": "3. Estruturar um piloto pago ou cofinanciado",
+          "body": "Estabeleça pilotos delimitados de 60 a 90 dias com indicadores de sucesso objetivos acordados por escrito. Um piloto com métricas claras torna-se seu melhor cartão de visitas para captar investimento ou fechar contratos de fornecimento."
+        }
+      ],
+      "takeaways": [
+        "Meça seu nível SRL combinando avanço científico, regulatório e tração comercial.",
+        "Alavanque infraestrutura de consórcios e centros tecnológicos antes de investir em CAPEX próprio.",
+        "Defina métricas de sucesso concretas com seu primeiro parceiro corporativo."
+      ]
+    },
+    {
+      "slug": "fondos-no-reembolsables-vs-rondas-safe-latam",
+      "type": "guide",
+      "category": "Capital & Subvenções",
+      "title": "Fomento não reembolsável vs. Rodadas Pre-Seed SAFE para bio-startups na LATAM",
+      "excerpt": "Quando financiar sua validação com editais públicos (FAPESP, FINEP, ProInnóvate, CORFO) e quando abrir seu cap table para investimento-anjo ou venture capital.",
+      "author": "Equipe de Investimento",
+      "entity": "Incubadora Scale",
+      "readTime": "5 min",
+      "date": "Investimento",
+      "image": "/image_scale.png",
+      "ctaType": "apply",
+      "sections": [
+        {
+          "heading": "1. Capital não dilutivo para reduzir o risco científico",
+          "body": "Nos estágios TRL 3–4, o risco técnico ainda é elevado para fundos tradicionais. Instrumentos públicos de fomento à inovação (FAPESP PIPE, FINEP, ProInnóvate, CONCYTEC, CORFO) permitem financiar validação experimental e prototipagem sem ceder participação societária prematuramente."
+        },
+        {
+          "heading": "2. Quando ativar uma rodada Pre-Seed via SAFE",
+          "body": "Quando você já possui prova funcional, propriedade intelectual encaminhada e validação inicial de mercado, o capital privado acelera o que as subvenções raramente cobrem com agilidade: equipe comercial, expansão regional e fechamento dos primeiros contratos B2B."
+        },
+        {
+          "heading": "3. O que avalia um comitê de investimento em bioeconomia",
+          "body": "Clareza sobre barreiras de entrada (PI ou acesso exclusivo a insumos), equipe complementar (ciência + negócios), rota regulatória realista e um plano de uso de recursos que leve a startup ao próximo marco verificável em 12 a 18 meses."
+        }
+      ],
+      "takeaways": [
+        "Combine subvenções para P&D com capital privado para tração comercial (blended finance).",
+        "Mantenha um cap table limpo onde os fundadores operacionais preservem incentivos claros.",
+        "Prepare um data room enxuto com ficha tecnológica, roteiro regulatório e unit economics."
+      ]
+    },
+    {
+      "slug": "caso-crybs-diagnostico-biotecnologico",
+      "type": "case",
+      "category": "Caso do Portfólio",
+      "title": "Caso CRYBS: levando biotecnologia aplicada do laboratório à validação com selo BHV",
+      "excerpt": "Como estruturar evidência técnica, proposta de valor B2B e preparação para investimento durante as 8 semanas de aceleração.",
+      "author": "Portfólio Alumni BHV",
+      "entity": "Coorte Graduada",
+      "readTime": "3 min",
+      "date": "Caso Real",
+      "image": "/startups/crybs.png",
+      "ctaType": "marketplace",
+      "sections": [
+        {
+          "heading": "O desafio inicial: traduzir ciência complexa em uma oferta comercial clara",
+          "body": "Como ocorre em grande parte das spin-offs científicas latino-americanas, o principal desafio ao iniciar o programa não era a qualidade técnica em laboratório, mas empacotar a tecnologia em um produto compreensível para compradores institucionais e investidores."
+        },
+        {
+          "heading": "A atuação integrada das 3 capacidades do consórcio",
+          "body": "Durante as 8 semanas do Bootcamp trabalhou-se em paralelo a revisão de validação experimental (IGBM), a estratégia de proteção tecnológica (BioGenia) e o modelo financeiro junto ao pitch de investimento (Scale), destacando-se no Demo Day da sua coorte."
+        }
+      ],
+      "takeaways": [
+        "Uma ficha tecnológica clara abre portas com corporações muito mais rápido do que um artigo extenso.",
+        "A combinação de validação científica e narrativa comercial reduz os ciclos de venda B2B."
+      ]
+    },
+    {
+      "slug": "caso-apirobotics-biosafeme-agro-alimentos",
+      "type": "case",
+      "category": "Caso do Portfólio",
+      "title": "Biotecnologia e engenharia em campo: aprendizados da BioSafe Me e ApiRobotics",
+      "excerpt": "Soluções desenvolvidas na região que conectam produtividade agrícola, segurança de alimentos e sustentabilidade mensurável.",
+      "author": "Portfólio Alumni BHV",
+      "entity": "Casos LATAM",
+      "readTime": "4 min",
+      "date": "Caso Real",
+      "image": "/startups/apirobotics.png",
+      "ctaType": "marketplace",
+      "sections": [
+        {
+          "heading": "Resolver dores concretas das cadeias agroalimentares",
+          "body": "As tecnologias que conquistam adoção inicial na América Latina compartilham um traço comum: integram-se aos processos existentes do produtor ou agroexportador sem exigir mudança total da operação, demonstrando economia ou ganho de produtividade desde o primeiro piloto."
+        },
+        {
+          "heading": "Visibilidade regional através do Marketplace BHV",
+          "body": "Ao padronizar suas fichas com métricas verificáveis de impacto ambiental, nível TRL e tipo de parceria buscada, as startups facilitam que empresas com desafios de inovação aberta identifiquem rapidamente oportunidades de piloto ou fornecimento."
+        }
+      ],
+      "takeaways": [
+        "Foque sua proposta no retorno econômico direto além do benefício ambiental.",
+        "Mantenha sua ficha atualizada no Marketplace para conectar-se com desafios corporativos."
+      ]
+    }
+  ]
+}

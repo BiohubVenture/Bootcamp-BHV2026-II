@@ -29,6 +29,26 @@ export const signInWithGoogle = async () => {
   return { data, error };
 };
 
+// ─── Email y Contraseña ───────────────────────────────────────────────────────
+
+/**
+ * Inicia sesión manualmente con correo electrónico y contraseña en Supabase.
+ * @param {string} email
+ * @param {string} password
+ */
+export const signInWithEmailPassword = async (email, password) => {
+  if (!isSupabaseEnabled) {
+    return { error: { message: 'Supabase no está configurado (.env.local). Actívalo para validar correo y contraseña, o usa el Modo Demo.' } };
+  }
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: email.trim(),
+    password,
+  });
+
+  return { data, error };
+};
+
 // ─── Sesión ───────────────────────────────────────────────────────────────────
 
 /**

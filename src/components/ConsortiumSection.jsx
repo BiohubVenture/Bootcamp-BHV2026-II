@@ -1,11 +1,15 @@
 import React from 'react';
-import { CONSORTIUM } from '../data/mockData';
+import { getLocalizedData } from '../data/mockData';
 import { TRANSLATIONS } from '../data/translations';
+import { useLanguage } from '../context/LanguageContext';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function ConsortiumSection({ currentLang }) {
-  const t = TRANSLATIONS[currentLang] || TRANSLATIONS.ES;
+  const { lang, tx } = useLanguage();
+  const activeLang = currentLang || lang;
+  const t = TRANSLATIONS[activeLang] || TRANSLATIONS.ES;
+  const { CONSORTIUM } = getLocalizedData(activeLang);
 
   return (
     <section id="consorcio" className="py-20 bg-bio-paper border-b border-bio-navy/10 relative overflow-hidden">
@@ -82,7 +86,9 @@ export default function ConsortiumSection({ currentLang }) {
                 </div>
 
                 <div className="space-y-2 pt-3 border-t border-bio-navy/10">
-                  <span className="text-[11px] font-extrabold text-bio-navy uppercase tracking-wider block">Aporte Clave en BHV:</span>
+                  <span className="text-[11px] font-extrabold text-bio-navy uppercase tracking-wider block">
+                    {tx('Aporte Clave en BHV:', 'Key Contribution at BHV:', 'Contribuição-Chave na BHV:')}
+                  </span>
                   {member.contribution.map((item, i) => (
                     <div key={i} className="flex items-start space-x-2 text-xs text-bio-textDark">
                       <span className="w-1.5 h-1.5 rounded-full bg-bio-green mt-1.5 flex-shrink-0" />

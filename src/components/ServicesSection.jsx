@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { SERVICES } from '../data/mockData';
+import { getLocalizedData } from '../data/mockData';
+import { TRANSLATIONS } from '../data/translations';
+import { useLanguage } from '../context/LanguageContext';
 import { Users, DollarSign, Building2, BookOpen, ShieldCheck, Rocket, CheckCircle2, ChevronRight } from 'lucide-react';
 import ServiceModal from './ServiceModal';
 
@@ -12,8 +14,13 @@ const iconMap = {
   preacceleration: Rocket
 };
 
-export default function ServicesSection() {
-  const [selectedService, setSelectedService] = useState(null);
+export default function ServicesSection({ currentLang }) {
+  const { lang, tx } = useLanguage();
+  const activeLang = currentLang || lang;
+  const t = TRANSLATIONS[activeLang] || TRANSLATIONS.ES;
+  const { SERVICES } = getLocalizedData(activeLang);
+  const [selectedServiceId, setSelectedServiceId] = useState(null);
+  const selectedService = SERVICES.find((s) => s.id === selectedServiceId) || null;
 
   return (
     <section id="servicios" className="py-16 bg-bio-paper/30 border-b border-bio-navy/10 relative">
@@ -22,13 +29,16 @@ export default function ServicesSection() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
           <span className="px-3.5 py-1 rounded-full bg-bio-green/10 text-bio-greenDark text-xs font-bold uppercase tracking-wider">
-            Toolkit Integral BHV
+            {t.serviciosSection.badge}
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-bio-navy">
-            Nuestros <span className="text-bio-green">Servicios para Founders</span>
+            {tx('Nuestros', 'Our', 'Nossos')}{' '}
+            <span className="text-bio-green">
+              {tx('Servicios para Founders', 'Services for Founders', 'Serviços para Fundadores')}
+            </span>
           </h2>
           <p className="text-bio-textMuted text-base sm:text-lg">
-            Ofrecemos un ecosistema integral de apoyo para convertir investigaciones y bioideas en empresas globales sostenibles y bancables.
+            {t.serviciosSection.subtitle}
           </p>
         </div>
 
@@ -75,10 +85,10 @@ export default function ServicesSection() {
 
                 {/* Detail Drawer Trigger Button */}
                 <button
-                  onClick={() => setSelectedService(service)}
+                  onClick={() => setSelectedServiceId(service.id)}
                   className="w-full py-2.5 px-4 rounded-lg bg-bio-cream hover:bg-bio-neon/20 text-bio-navy font-bold text-xs flex items-center justify-center space-x-1.5 transition-colors border border-bio-navy/10"
                 >
-                  <span>Ver detalles del servicio</span>
+                  <span>{t.serviciosSection.viewDetails}</span>
                   <ChevronRight className="w-4 h-4 text-bio-green" />
                 </button>
               </div>
@@ -92,7 +102,8 @@ export default function ServicesSection() {
       {selectedService && (
         <ServiceModal
           service={selectedService}
-          onClose={() => setSelectedService(null)}
+          onClose={() => setSelectedServiceId(null)}
+          currentLang={activeLang}
         />
       )}
     </section>

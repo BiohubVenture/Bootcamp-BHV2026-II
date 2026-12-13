@@ -10,8 +10,12 @@ import BootcampTimeline from '../components/BootcampTimeline';
 import TestimonialsSection from '../components/TestimonialsSection';
 import NextCohortBanner from '../components/NextCohortBanner';
 import AbstractBioGraphics from '../components/AbstractBioGraphics';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function HomePage({ onOpenApply, onOpenSrl, currentLang }) {
+  const { lang } = useLanguage();
+  const activeLang = currentLang || lang;
+
   return (
     <div className="relative space-y-0">
       
@@ -23,17 +27,17 @@ export default function HomePage({ onOpenApply, onOpenSrl, currentLang }) {
         <HeroSection 
           onOpenApply={onOpenApply} 
           onOpenSrl={onOpenSrl}
-          currentLang={currentLang}
+          currentLang={activeLang}
         />
-        <MetricsSection currentLang={currentLang} />
-        <ConsortiumSection currentLang={currentLang} />
-        <InsideBHVSection onOpenApply={onOpenApply} currentLang={currentLang} />
-        <ServicesSection currentLang={currentLang} />
-        <RfsSection onOpenApply={onOpenApply} currentLang={currentLang} />
-        <StartupsSection currentLang={currentLang} />
-        <BootcampTimeline onOpenApply={onOpenApply} currentLang={currentLang} />
-        <TestimonialsSection currentLang={currentLang} />
-        <NextCohortBanner onOpenApply={onOpenApply} currentLang={currentLang} />
+        <MetricsSection currentLang={activeLang} />
+        <ConsortiumSection currentLang={activeLang} />
+        <InsideBHVSection onOpenApply={onOpenApply} currentLang={activeLang} />
+        <ServicesSection currentLang={activeLang} />
+        <RfsSection onOpenApply={onOpenApply} currentLang={activeLang} />
+        <StartupsSection currentLang={activeLang} />
+        <BootcampTimeline onOpenApply={onOpenApply} currentLang={activeLang} />
+        <TestimonialsSection currentLang={activeLang} />
+        <NextCohortBanner onOpenApply={onOpenApply} currentLang={activeLang} />
       </div>
 
     </div>

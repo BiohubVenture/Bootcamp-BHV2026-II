@@ -50,3 +50,105 @@ export const INITIAL_PUBLISHED_MENTIONS = [
     source_url: 'https://www.linkedin.com/company/biohubventure/', published_at: '2026-08-19T00:00:00.000Z',
   },
 ];
+
+const MENTIONS_TRANSLATIONS = {
+  EN: {
+    'initial-proinnovate-apirobotics': {
+      title: 'ApiRobotics featured by ProInnóvate',
+      summary: 'ProInnóvate highlighted ApiRobotics’ smart beehives and real-time monitoring system designed to strengthen agricultural pollination.',
+    },
+    'initial-avonni-apirobotics': {
+      title: 'ApiRobotics wins Avonni-CCL Award',
+      summary: 'ApiRobotics earned the Avonni-CCL recognition in Natural Resources and Climate Action for its robotic beehives with real-time monitoring.',
+    },
+    'initial-scale-big12': {
+      title: 'ApiRobotics selected for BIG 12',
+      summary: 'Scale congratulated María Arana and Hans Camayo on ApiRobotics’ selection for Start-Up Chile’s BIG 12 cohort and highlighted its international growth potential.',
+    },
+    'initial-igbm-unalm': {
+      title: 'BioHubVenture presented at UNALM',
+      summary: 'IGBM introduced BioHubVenture as an initiative focused on empowering biotechnology startups.',
+    },
+    'initial-biogenia-deeptech': {
+      title: 'BioHubVenture as a venture building platform',
+      summary: 'Biogenia featured BioHubVenture among the vehicles working to scale deep-tech startups emerging from universities and research centers.',
+    },
+    'initial-mitchell-mentor': {
+      author_role: 'Mentor at the BHV International Bootcamp 2026',
+      title: 'Mentor testimonial',
+      quote: 'Thanks to BioHubVenture and all its partners for turning our purpose into real action.',
+    },
+    'initial-andres-participant': {
+      author_role: 'Participant in the Bioentrepreneurs International Bootcamp 2026',
+      title: 'Participant testimonial',
+      quote: 'Thanks to BioHubVenture and its partners for trusting the project and backing scientific talent across the region.',
+    },
+    'initial-program-results': {
+      title: 'Results of the Bioentrepreneurs International Bootcamp 2026',
+      summary: 'BioHubVenture reported 12 graduated startups: ApiRobotics ranked first, Pompom second, MIZETA third, and CRYBS sixth. Published as an official institutional announcement.',
+    },
+    'initial-hans-founder': {
+      author_role: 'Co-founder of ApiRobotics',
+      title: 'Founder commentary on the second cohort',
+      summary: 'Hans Camayo highlighted the work of the second cohort and mentioned ApiRobotics, Pompón, MIZETA, Dragosense, and CRYBS.',
+    },
+    'initial-crybs-demo-day': {
+      title: 'CRYBS recognized as Most Investable Startup',
+      summary: 'CRYBS announced that it was recognized as the Most Investable Startup during Demo Day. This mention is attributed to the startup itself.',
+    },
+  },
+  PT: {
+    'initial-proinnovate-apirobotics': {
+      title: 'ApiRobotics destacada pela ProInnóvate',
+      summary: 'A ProInnóvate destacou as colmeias inteligentes da ApiRobotics e seu monitoramento em tempo real para fortalecer a polinização agrícola.',
+    },
+    'initial-avonni-apirobotics': {
+      title: 'ApiRobotics vence o Prêmio Avonni-CCL',
+      summary: 'A ApiRobotics conquistou o reconhecimento Avonni-CCL em Recursos Naturais e Ação Climática por sua proposta de colmeias robotizadas com monitoramento em tempo real.',
+    },
+    'initial-scale-big12': {
+      title: 'ApiRobotics selecionada para o BIG 12',
+      summary: 'A Scale parabenizou María Arana e Hans Camayo pela seleção da ApiRobotics na geração BIG 12 do Start-Up Chile e destacou sua projeção internacional.',
+    },
+    'initial-igbm-unalm': {
+      title: 'BioHubVenture apresentada na UNALM',
+      summary: 'O IGBM apresentou a BioHubVenture como uma iniciativa voltada para impulsionar startups de biotecnologia.',
+    },
+    'initial-biogenia-deeptech': {
+      title: 'BioHubVenture como plataforma de venture building',
+      summary: 'A Biogenia incluiu a BioHubVenture entre os veículos que buscam escalar startups deep-tech surgidas de universidades e centros de pesquisa.',
+    },
+    'initial-mitchell-mentor': {
+      author_role: 'Mentor do Bootcamp Internacional BHV 2026',
+      title: 'Depoimento de mentor',
+      quote: 'Obrigado à BioHubVenture e a todos os seus parceiros por transformar nosso propósito em ação real.',
+    },
+    'initial-andres-participant': {
+      author_role: 'Participante do Bootcamp Internacional de Bioempreendedores 2026',
+      title: 'Depoimento de participante',
+      quote: 'Obrigado à BioHubVenture e seus parceiros por confiar no projeto e apostar no talento científico da região.',
+    },
+    'initial-program-results': {
+      title: 'Resultados do Bootcamp Internacional de Bioempreendedores 2026',
+      summary: 'A BioHubVenture anunciou 12 startups graduadas: a ApiRobotics ficou em primeiro lugar, a Pompom em segundo, a MIZETA em terceiro e a CRYBS em sexto. Trata-se de uma publicação institucional própria.',
+    },
+    'initial-hans-founder': {
+      author_role: 'Co-founder da ApiRobotics',
+      title: 'Comentário de fundador sobre a segunda coorte',
+      summary: 'Hans Camayo destacou o trabalho da segunda coorte e mencionou ApiRobotics, Pompón, MIZETA, Dragosense e CRYBS.',
+    },
+    'initial-crybs-demo-day': {
+      title: 'CRYBS reconhecida como startup mais investível',
+      summary: 'A CRYBS comunicou que foi reconhecida como a startup mais investível durante o Demo Day. A menção é atribuída à própria startup.',
+    },
+  },
+};
+
+export function getInitialMentions(lang = 'ES') {
+  const dict = MENTIONS_TRANSLATIONS[lang];
+  if (!dict) return INITIAL_PUBLISHED_MENTIONS;
+  return INITIAL_PUBLISHED_MENTIONS.map((item) => {
+    const localized = dict[item.id];
+    return localized ? { ...item, ...localized } : item;
+  });
+}

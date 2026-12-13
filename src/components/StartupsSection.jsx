@@ -1,21 +1,30 @@
 import React, { useState } from 'react';
-import { TOP_STARTUPS } from '../data/mockData';
+import { getLocalizedData } from '../data/mockData';
 import { TRANSLATIONS } from '../data/translations';
-import { Sparkles, MapPin, ExternalLink, ArrowRight } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { Link } from 'react-router-dom';
 import StartupModal from './StartupModal';
 
 const flagMap = {
   'Perú': '🇵🇪',
+  'Peru': '🇵🇪',
   'Colombia': '🇨🇴',
+  'Colômbia': '🇨🇴',
   'Ecuador': '🇪🇨',
+  'Equador': '🇪🇨',
   'El Salvador': '🇸🇻',
-  'Venezuela': '🇻🇪'
+  'Venezuela': '🇻🇪',
+  'Brasil': '🇧🇷',
+  'Brazil': '🇧🇷'
 };
 
 export default function StartupsSection({ currentLang }) {
-  const t = TRANSLATIONS[currentLang] || TRANSLATIONS.ES;
-  const [selectedStartup, setSelectedStartup] = useState(null);
+  const { lang, tx } = useLanguage();
+  const activeLang = currentLang || lang;
+  const t = TRANSLATIONS[activeLang] || TRANSLATIONS.ES;
+  const { TOP_STARTUPS } = getLocalizedData(activeLang);
+  const [selectedStartupId, setSelectedStartupId] = useState(null);
+  const selectedStartup = TOP_STARTUPS.find((s) => s.id === selectedStartupId) || null;
 
   return (
     <section id="startups" className="py-20 bg-bio-cream border-b border-bio-navy/10 relative overflow-hidden">
@@ -28,10 +37,14 @@ export default function StartupsSection({ currentLang }) {
               {t.startupsSection.badge}
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-bio-navy tracking-tight leading-tight">
-              Portafolio: Startups de Impacto
+              {tx('Portafolio: Startups de Impacto', 'Portfolio: High-Impact Startups', 'Portfólio: Startups de Impacto')}
             </h2>
             <p className="text-bio-textMuted text-base">
-              Empresas aceleradas por Biohub Venture que transforman la bioeconomía en LATAM.
+              {tx(
+                'Empresas aceleradas por Biohub Venture que transforman la bioeconomía en LATAM.',
+                'Companies accelerated by Biohub Venture transforming the bioeconomy across LATAM.',
+                'Empresas aceleradas pela Biohub Venture que transformam a bioeconomia na LATAM.'
+              )}
             </p>
           </div>
 
@@ -39,7 +52,13 @@ export default function StartupsSection({ currentLang }) {
             to="/startups"
             className="inline-flex items-center text-xs font-extrabold text-bio-green hover:text-bio-greenDark transition-colors flex-shrink-0"
           >
-            <span>Ver todo el portafolio ({TOP_STARTUPS.length}) →</span>
+            <span>
+              {tx(
+                `Ver todo el portafolio (${TOP_STARTUPS.length}) →`,
+                `View full portfolio (${TOP_STARTUPS.length}) →`,
+                `Ver todo o portfólio (${TOP_STARTUPS.length}) →`
+              )}
+            </span>
           </Link>
         </div>
 
@@ -50,7 +69,7 @@ export default function StartupsSection({ currentLang }) {
             return (
               <div
                 key={startup.id}
-                onClick={() => setSelectedStartup(startup)}
+                onClick={() => setSelectedStartupId(startup.id)}
                 className="retro-card overflow-hidden cursor-pointer flex flex-col justify-between hover:border-bio-green transition-all duration-300 group bg-white"
               >
                 <div className="relative h-60 sm:h-64 bg-bio-navyDeep overflow-hidden">
@@ -105,7 +124,8 @@ export default function StartupsSection({ currentLang }) {
       {selectedStartup && (
         <StartupModal
           startup={selectedStartup}
-          onClose={() => setSelectedStartup(null)}
+          onClose={() => setSelectedStartupId(null)}
+          currentLang={activeLang}
         />
       )}
     </section>

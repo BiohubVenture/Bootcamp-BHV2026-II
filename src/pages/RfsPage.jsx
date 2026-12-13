@@ -1,51 +1,34 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import { RFS_ITEMS } from '../data/mockData';
-import { TRANSLATIONS } from '../data/translations';
+import { getLocalizedData } from '../data/mockData';
 import {
   Search,
-  Filter,
   Layers3,
-  TrendingUp,
   Handshake,
   PlusCircle,
   Building2,
-  Lock,
   EyeOff,
   ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
-  Sparkles,
   MapPin,
-  Clock,
-  Briefcase,
-  ExternalLink,
   Info,
-  SlidersHorizontal,
-  LayoutGrid,
-  Leaf
+  SlidersHorizontal
 } from 'lucide-react';
 import RfsModal from '../components/RfsModal';
 import RfsChallengeCard from '../components/RfsChallengeCard';
 import SubmitCorporateNeedModal from '../components/SubmitCorporateNeedModal';
 import CorporateNeedDetailModal from '../components/CorporateNeedDetailModal';
-import { getCorporateNeedsDatabase } from '../services/dbService';
+import { getCorporateNeedsDatabase, getLocalizedCorporateNeeds } from '../services/dbService';
+import { useLanguage } from '../context/LanguageContext';
 
-const VIEW_MODES = [
-  { id: 'all', label: '🌟 Todos los Desafíos & Necesidades', desc: 'Explora tanto los 10 RFS esenciales como la base de datos de retos corporativos' },
-  { id: 'rfs', label: '🌿 10 Retos Esenciales BHV (Cohorte 2026-II)', desc: 'Desafíos estratégicos de bioeconomía amazónica para el bootcamp' },
-  { id: 'corporate', label: '🏢 Retos Corporativos (Database of Needs)', desc: 'Demandas de innovación abierta de empresas y corporativos (públicas y confidenciales)' }
-];
-
-const CATEGORIES = [
-  'Todas las Categorías',
-  'Biotecnología Agrícola & Bioinsumos',
-  'Alimentos del Futuro & Superfoods',
-  'Biomateriales & Bioempaques',
-  'HealthTech & Farma',
-  'Cosmecéutica & Bioingredientes',
-  'Trazabilidad & Gobernanza',
-  'DeepTech, IoT & Bioacústica',
-  'Climate FinTech & Carbono'
+const CATEGORY_FILTERS = [
+  { id: 'all', es: 'Todas las Categorías', en: 'All Categories', pt: 'Todas as Categorias' },
+  { id: 'agro', es: 'Biotecnología Agrícola & Bioinsumos', en: 'Agri-Biotech & Bio-Inputs', pt: 'Biotecnologia Agrícola & Bioinsumos' },
+  { id: 'food', es: 'Alimentos del Futuro & Superfoods', en: 'Future Foods & Superfoods', pt: 'Alimentos do Futuro & Superfoods' },
+  { id: 'biomaterials', es: 'Biomateriales & Bioempaques', en: 'Biomaterials & Bio-Packaging', pt: 'Biomateriais & Bioembalagens' },
+  { id: 'health', es: 'HealthTech & Farma', en: 'HealthTech & Pharma', pt: 'HealthTech & Farma' },
+  { id: 'cosmeceuticals', es: 'Cosmecéutica & Bioingredientes', en: 'Cosmeceuticals & Bio-Ingredients', pt: 'Cosmecêutica & Bioingredientes' },
+  { id: 'traceability', es: 'Trazabilidad & Gobernanza', en: 'Traceability & Governance', pt: 'Rastreabilidade & Governança' },
+  { id: 'deeptech', es: 'DeepTech, IoT & Bioacústica', en: 'DeepTech, IoT & Bioacoustics', pt: 'DeepTech, IoT & Bioacústica' },
+  { id: 'fintech', es: 'Climate FinTech & Carbono', en: 'Climate FinTech & Carbon', pt: 'Climate FinTech & Carbono' }
 ];
 
 const getSearchTextRfs = (item) => [
@@ -62,13 +45,13 @@ const getSearchTextRfs = (item) => [
   ...Object.values(item.impact || {})
 ].filter(Boolean).join(' ').toLowerCase();
 
-export default function RfsPage({ onOpenApply, currentLang }) {
-  const t = TRANSLATIONS[currentLang] || TRANSLATIONS.ES;
+export default function RfsPage({ onOpenApply }) {
+  const { lang, tx } = useLanguage();
 
   // Estado del Motor de Búsqueda Unificado
   const [viewMode, setViewMode] = useState('all'); // 'all' | 'rfs' | 'corporate'
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('Todas las Categorías');
+  const [selectedCategoryId, setSelectedCategoryId] = useState('all');
   const [anonymityFilter, setAnonymityFilter] = useState('all'); // 'all' | 'anonymous' | 'public'
 
   // Modales
@@ -78,13 +61,10 @@ export default function RfsPage({ onOpenApply, currentLang }) {
 
   // Datos
   const [corporateNeeds, setCorporateNeeds] = useState([]);
-  const [loadingCorporate, setLoadingCorporate] = useState(false);
 
   useEffect(() => {
-    setLoadingCorporate(true);
     getCorporateNeedsDatabase().then(data => {
       setCorporateNeeds(data || []);
-      setLoadingCorporate(false);
     });
   }, []);
 
@@ -93,38 +73,125 @@ export default function RfsPage({ onOpenApply, currentLang }) {
     setViewMode('corporate');
   };
 
+  const viewModes = useMemo(() => [
+    {
+      id: 'all',
+      label: tx(
+        '🌟 Todos los Desafíos & Necesidades',
+        '🌟 All Challenges & Corporate Needs',
+        '🌟 Todos os Desafios & Necessidades'
+      ),
+      desc: tx(
+        'Explora tanto los 10 RFS esenciales como la base de datos de retos corporativos',
+        'Explore both the 10 essential RFS briefs and the corporate challenges database',
+        'Explore tanto os 10 RFS essenciais quanto a base de dados de desafios corporativos'
+      )
+    },
+    {
+      id: 'rfs',
+      label: tx(
+        '🌿 10 Retos Esenciales BHV (Bioeconomía Amazónica)',
+        '🌿 10 Essential BHV Challenges (Amazonian Bioeconomy)',
+        '🌿 10 Desafios Essenciais BHV (Bioeconomia Amazônica)'
+      ),
+      desc: tx(
+        'Desafíos estratégicos permanentes de bioeconomía amazónica para el bootcamp',
+        'Permanent strategic Amazonian bioeconomy challenges for the bootcamp',
+        'Desafios estratégicos permanentes de bioeconomia amazônica para o bootcamp'
+      )
+    },
+    {
+      id: 'corporate',
+      label: tx(
+        '🏢 Retos Corporativos (Database of Needs)',
+        '🏢 Corporate Challenges (Database of Needs)',
+        '🏢 Desafios Corporativos (Database of Needs)'
+      ),
+      desc: tx(
+        'Demandas de innovación abierta de empresas y corporativos (públicas y confidenciales)',
+        'Open innovation demands from companies and corporations (public and confidential)',
+        'Demandas de inovação aberta de empresas e corporações (públicas e confidenciais)'
+      )
+    }
+  ], [tx]);
+
+  const localizedRfsItems = useMemo(() => getLocalizedData(lang).RFS_ITEMS, [lang]);
+  const localizedCorporateNeeds = useMemo(
+    () => getLocalizedCorporateNeeds(corporateNeeds, lang),
+    [corporateNeeds, lang]
+  );
+
+  const selectedCatObj = CATEGORY_FILTERS.find(c => c.id === selectedCategoryId) || CATEGORY_FILTERS[0];
+
   // Filtrado Unificado de RFS
   const filteredRfs = useMemo(() => {
     if (viewMode === 'corporate') return [];
 
     const query = searchQuery.trim().toLowerCase();
-    return RFS_ITEMS.filter((item) => {
+    const catVariants = [selectedCatObj.es, selectedCatObj.en, selectedCatObj.pt].map(s => s.toLowerCase());
+
+    return localizedRfsItems.filter((item) => {
       const matchesSearch = !query || getSearchTextRfs(item).includes(query);
-      const matchesCat = selectedCategory === 'Todas las Categorías' || 
-        item.pillarName.toLowerCase().includes(selectedCategory.toLowerCase()) ||
-        selectedCategory.toLowerCase().includes(item.pillarName.toLowerCase());
+      const pillarLower = (item.pillarName || '').toLowerCase();
+      const matchesCat =
+        selectedCategoryId === 'all' ||
+        catVariants.some(cv => pillarLower.includes(cv) || cv.includes(pillarLower));
 
       return matchesSearch && matchesCat;
     });
-  }, [searchQuery, selectedCategory, viewMode]);
+  }, [searchQuery, selectedCategoryId, selectedCatObj, viewMode, localizedRfsItems]);
 
   // Filtrado Unificado de Corporate Needs
   const filteredCorporate = useMemo(() => {
     if (viewMode === 'rfs') return [];
 
     const query = searchQuery.trim().toLowerCase();
-    return corporateNeeds.filter((item) => {
-      const matchesSearch = !query || `${item.title} ${item.companyName} ${item.sector} ${item.category} ${item.description} ${item.country}`.toLowerCase().includes(query);
-      const matchesCat = selectedCategory === 'Todas las Categorías' || item.category === selectedCategory;
+    const catVariants = [selectedCatObj.es, selectedCatObj.en, selectedCatObj.pt].map(s => s.toLowerCase());
+
+    return localizedCorporateNeeds.filter((item) => {
+      const matchesSearch =
+        !query ||
+        `${item.title} ${item.companyName} ${item.sector} ${item.category} ${item.description} ${item.country}`
+          .toLowerCase()
+          .includes(query);
+
+      const itemCatLower = (item.category || '').toLowerCase();
+      const matchesCat =
+        selectedCategoryId === 'all' ||
+        catVariants.some(cv => itemCatLower === cv || itemCatLower.includes(cv) || cv.includes(itemCatLower));
+
       const matchesAnon = anonymityFilter === 'all'
         ? true
         : anonymityFilter === 'anonymous' ? item.isAnonymous : !item.isAnonymous;
 
       return matchesSearch && matchesCat && matchesAnon;
     });
-  }, [searchQuery, selectedCategory, anonymityFilter, viewMode, corporateNeeds]);
+  }, [searchQuery, selectedCategoryId, selectedCatObj, anonymityFilter, viewMode, localizedCorporateNeeds]);
 
   const totalResults = filteredRfs.length + filteredCorporate.length;
+
+  const activeRfsItem = selectedRfs
+    ? localizedRfsItems.find(item => item.id === selectedRfs.id) || selectedRfs
+    : null;
+
+  const activeCorporateNeedItem = selectedCorporateNeed
+    ? localizedCorporateNeeds.find(item => item.id === selectedCorporateNeed.id) || selectedCorporateNeed
+    : null;
+
+  const formatCollabTag = (c) => {
+    if (c === 'codesarrollo') return tx('🔬 Co-Desarrollo I+D', '🔬 R&D Co-Development', '🔬 Co-Desenvolvimento P&D');
+    if (c === 'piloto') return tx('🌱 Piloto de Campo', '🌱 Field Pilot', '🌱 Piloto de Campo');
+    if (c === 'licencia') return tx('📜 Licenciamiento', '📜 Licensing', '📜 Licenciamento');
+    if (c === 'transferencia') return tx('🔄 Transferencia de Conocimiento', '🔄 Knowledge Transfer', '🔄 Transferência de Conhecimento');
+    if (c === 'venture_client') return '💼 Venture Client';
+    return c;
+  };
+
+  const resultsCountLabel = tx(
+    `Mostrando ${totalResults} oportunidad${totalResults !== 1 ? 'es' : ''}`,
+    `Showing ${totalResults} opportunit${totalResults !== 1 ? 'ies' : 'y'}`,
+    `Mostrando ${totalResults} oportunidade${totalResults !== 1 ? 's' : ''}`
+  );
 
   return (
     <div className="py-12 bg-bio-cream min-h-screen">
@@ -140,15 +207,23 @@ export default function RfsPage({ onOpenApply, currentLang }) {
             <div className="space-y-3.5 max-w-3xl">
               <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-bio-neon/20 border border-bio-neon/30 text-bio-neon text-xs font-mono font-black uppercase tracking-wider">
                 <Handshake className="w-4 h-4 mr-1" />
-                <span>Programa de Bio-Matchmaking Corporativo</span>
+                <span>{tx('Programa de Bio-Matchmaking Corporativo', 'Corporate Bio-Matchmaking Program', 'Programa de Bio-Matchmaking Corporativo')}</span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
-                Innovación Abierta: Conectamos los retos de la industria con la ciencia abierta
+                {tx(
+                  'Innovación Abierta: Conectamos los retos de la industria con la ciencia abierta',
+                  'Open Innovation: Connecting industry challenges with open science',
+                  'Inovação Aberta: Conectamos os desafios da indústria com a ciência aberta'
+                )}
               </h1>
 
               <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-2xl">
-                Plataforma unificada para explorar los desafíos estratégicos de la Amazonía y las demandas de innovación tecnológica de empresas para co-desarrollo, alianzas de I+D y pilotos.
+                {tx(
+                  'Plataforma unificada para explorar los desafíos estratégicos de la Amazonía y las demandas de innovación tecnológica de empresas para co-desarrollo, alianzas de I+D y pilotos.',
+                  'Unified platform to explore strategic Amazonian challenges and corporate technology demands for co-development, R&D alliances, and pilots.',
+                  'Plataforma unificada para explorar os desafios estratégicos da Amazônia e as demandas de inovação tecnológica de empresas para codesenvolvimento, alianças de P&D e pilotos.'
+                )}
               </p>
             </div>
 
@@ -159,7 +234,7 @@ export default function RfsPage({ onOpenApply, currentLang }) {
                 className="inline-flex items-center justify-center px-6 py-4 rounded-2xl font-black text-xs uppercase tracking-wider text-bio-navyDark bg-bio-neon hover:bg-white shadow-lg transition-all transform hover:-translate-y-0.5"
               >
                 <PlusCircle className="w-4 h-4 mr-2" />
-                <span>Incorporar Reto de tu Empresa</span>
+                <span>{tx('Incorporar Reto de tu Empresa', 'Submit Your Corporate Challenge', 'Incorporar Desafio da sua Empresa')}</span>
               </button>
 
               <button
@@ -167,7 +242,7 @@ export default function RfsPage({ onOpenApply, currentLang }) {
                 onClick={onOpenApply}
                 className="inline-flex items-center justify-center px-6 py-3.5 rounded-2xl font-bold text-xs text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all"
               >
-                <span>Postular Capacidad o Startup</span>
+                <span>{tx('Postular Capacidad o Startup', 'Apply with Capability or Startup', 'Submeter Capacidade ou Startup')}</span>
                 <ArrowRight className="w-4 h-4 ml-2" />
               </button>
             </div>
@@ -185,8 +260,10 @@ export default function RfsPage({ onOpenApply, currentLang }) {
             {/* Buscador Universal */}
             <div className="lg:col-span-7 relative">
               <label className="block text-[11px] font-black uppercase tracking-wider text-bio-navy mb-1.5 flex items-center justify-between">
-                <span>Motor de Búsqueda Universal</span>
-                <span className="text-bio-greenDark font-bold">🔍 Busca en RFS & Database of Needs</span>
+                <span>{tx('Motor de Búsqueda Universal', 'Universal Search Engine', 'Motor de Busca Universal')}</span>
+                <span className="text-bio-greenDark font-bold">
+                  {tx('🔍 Busca en RFS & Database of Needs', '🔍 Search RFS & Database of Needs', '🔍 Busque em RFS & Database of Needs')}
+                </span>
               </label>
               <div className="relative">
                 <Search className="w-5 h-5 text-bio-textMuted absolute left-4 top-1/2 -translate-y-1/2" />
@@ -194,7 +271,11 @@ export default function RfsPage({ onOpenApply, currentLang }) {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Buscar por desafío, molécula, sector, biopesticida, polímeros, superfood, país..."
+                  placeholder={tx(
+                    'Buscar por desafío, molécula, sector, biopesticida, polímeros, superfood, país...',
+                    'Search by challenge, molecule, sector, biopesticide, polymers, superfood, country...',
+                    'Buscar por desafio, molécula, setor, biopesticida, polímeros, superfood, país...'
+                  )}
                   className="w-full pl-12 pr-4 py-3.5 text-xs sm:text-sm rounded-2xl border-2 border-bio-navy/15 focus:outline-none focus:border-bio-green bg-bio-cream/30 font-semibold text-bio-navy shadow-inner"
                 />
               </div>
@@ -204,14 +285,14 @@ export default function RfsPage({ onOpenApply, currentLang }) {
             <div className="lg:col-span-5">
               <label className="block text-[11px] font-black uppercase tracking-wider text-bio-navy mb-1.5 flex items-center gap-1.5">
                 <SlidersHorizontal className="w-3.5 h-3.5 text-bio-green" />
-                <span>Modo de Exploración</span>
+                <span>{tx('Modo de Exploración', 'Exploration Mode', 'Modo de Exploração')}</span>
               </label>
               <select
                 value={viewMode}
                 onChange={(e) => setViewMode(e.target.value)}
                 className="w-full px-4 py-3.5 text-xs sm:text-sm rounded-2xl border-2 border-bio-green/40 focus:outline-none focus:border-bio-green bg-bio-paper/40 font-extrabold text-bio-navy shadow-sm cursor-pointer"
               >
-                {VIEW_MODES.map(mode => (
+                {viewModes.map(mode => (
                   <option key={mode.id} value={mode.id}>
                     {mode.label}
                   </option>
@@ -227,28 +308,42 @@ export default function RfsPage({ onOpenApply, currentLang }) {
             <div className="flex flex-wrap items-center gap-3">
               {/* Filtro por Categoría */}
               <div className="flex items-center space-x-2">
-                <span className="text-xs font-bold text-bio-navy whitespace-nowrap">Categoría:</span>
+                <span className="text-xs font-bold text-bio-navy whitespace-nowrap">
+                  {tx('Categoría:', 'Category:', 'Categoria:')}
+                </span>
                 <select
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  value={selectedCategoryId}
+                  onChange={(e) => setSelectedCategoryId(e.target.value)}
                   className="px-3 py-2 text-xs rounded-xl border border-bio-navy/20 focus:outline-none focus:border-bio-green bg-white font-semibold text-bio-navy"
                 >
-                  {CATEGORIES.map(cat => <option key={cat}>{cat}</option>)}
+                  {CATEGORY_FILTERS.map(cat => (
+                    <option key={cat.id} value={cat.id}>
+                      {tx(cat.es, cat.en, cat.pt)}
+                    </option>
+                  ))}
                 </select>
               </div>
 
               {/* Filtro de Visibilidad (solo relevante cuando se ve corporate o all) */}
               {viewMode !== 'rfs' && (
                 <div className="flex items-center space-x-2">
-                  <span className="text-xs font-bold text-bio-navy whitespace-nowrap">Visibilidad:</span>
+                  <span className="text-xs font-bold text-bio-navy whitespace-nowrap">
+                    {tx('Visibilidad:', 'Visibility:', 'Visibilidade:')}
+                  </span>
                   <select
                     value={anonymityFilter}
                     onChange={(e) => setAnonymityFilter(e.target.value)}
                     className="px-3 py-2 text-xs rounded-xl border border-bio-navy/20 focus:outline-none focus:border-bio-green bg-white font-semibold text-bio-navy"
                   >
-                    <option value="all">Ver Todas (Públicas & Confidenciales)</option>
-                    <option value="anonymous">🛡️ Solo Confidenciales (Anónimas)</option>
-                    <option value="public">🏢 Solo Empresas Públicas</option>
+                    <option value="all">
+                      {tx('Ver Todas (Públicas & Confidenciales)', 'View All (Public & Confidential)', 'Ver Todas (Públicas & Confidenciais)')}
+                    </option>
+                    <option value="anonymous">
+                      {tx('🛡️ Solo Confidenciales (Anónimas)', '🛡️ Confidential Only (Anonymous)', '🛡️ Apenas Confidenciais (Anônimas)')}
+                    </option>
+                    <option value="public">
+                      {tx('🏢 Solo Empresas Públicas', '🏢 Public Companies Only', '🏢 Apenas Empresas Públicas')}
+                    </option>
                   </select>
                 </div>
               )}
@@ -257,7 +352,7 @@ export default function RfsPage({ onOpenApply, currentLang }) {
             {/* Contador de Resultados Encontrados */}
             <div className="text-xs font-extrabold text-bio-navy bg-bio-cream px-4 py-2 rounded-xl border border-bio-navy/10 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-bio-green animate-pulse" />
-              <span>Mostrando {totalResults} oportunidad{totalResults !== 1 ? 'es' : ''}</span>
+              <span>{resultsCountLabel}</span>
             </div>
 
           </div>
@@ -278,13 +373,23 @@ export default function RfsPage({ onOpenApply, currentLang }) {
                 </div>
                 <div>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-bio-navy">
-                    10 Retos Esenciales — Cohorte 2026-II
+                    {tx(
+                      '10 Retos Esenciales — Bioeconomía Amazónica',
+                      '10 Essential Challenges — Amazonian Bioeconomy',
+                      '10 Desafios Essenciais — Bioeconomia Amazônica'
+                    )}
                   </h2>
-                  <p className="text-xs text-bio-textMuted">Briefs estratégicos formulados para la convocatoria actual de aceleración.</p>
+                  <p className="text-xs text-bio-textMuted">
+                    {tx(
+                      'Briefs estratégicos permanentes para el desarrollo de bionegocios de alto impacto.',
+                      'Permanent strategic briefs for building high-impact bio-ventures.',
+                      'Briefs estratégicos permanentes para o desenvolvimento de bionegócios de alto impacto.'
+                    )}
+                  </p>
                 </div>
               </div>
               <span className="text-xs font-bold text-bio-greenDark bg-bio-green/10 px-3 py-1.5 rounded-lg border border-bio-green/20">
-                {filteredRfs.length} briefs disponibles
+                {filteredRfs.length} {tx('briefs disponibles', 'briefs available', 'briefs disponíveis')}
               </span>
             </div>
 
@@ -310,9 +415,19 @@ export default function RfsPage({ onOpenApply, currentLang }) {
                 </div>
                 <div>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-bio-navy">
-                    Database of Needs — Retos Empresariales & Matchmaking
+                    {tx(
+                      'Database of Needs — Retos Empresariales & Matchmaking',
+                      'Database of Needs — Corporate Challenges & Matchmaking',
+                      'Database of Needs — Desafios Empresariais & Matchmaking'
+                    )}
                   </h2>
-                  <p className="text-xs text-bio-textMuted">Demandas tecnológicas activas planteadas por corporativos e industrias.</p>
+                  <p className="text-xs text-bio-textMuted">
+                    {tx(
+                      'Demandas tecnológicas activas planteadas por corporativos e industrias.',
+                      'Active technology demands submitted by corporations and industrial partners.',
+                      'Demandas tecnológicas ativas apresentadas por corporações e indústrias.'
+                    )}
+                  </p>
                 </div>
               </div>
 
@@ -322,7 +437,7 @@ export default function RfsPage({ onOpenApply, currentLang }) {
                 className="px-4 py-2 rounded-xl bg-bio-navy text-white text-xs font-extrabold hover:bg-bio-navyDark transition-colors flex items-center gap-1.5 self-start sm:self-auto"
               >
                 <PlusCircle className="w-3.5 h-3.5 text-bio-neon" />
-                <span>Publicar Necesidad de tu Empresa</span>
+                <span>{tx('Publicar Necesidad de tu Empresa', 'Publish Your Company Need', 'Publicar Necessidade da sua Empresa')}</span>
               </button>
             </div>
 
@@ -348,7 +463,7 @@ export default function RfsPage({ onOpenApply, currentLang }) {
                         {item.isAnonymous ? (
                           <span className="px-3 py-1 rounded-full text-[11px] font-mono font-black uppercase tracking-wider bg-bio-navy/85 backdrop-blur-md text-bio-neon border border-bio-neon/30 flex items-center gap-1.5 shadow-sm">
                             <EyeOff className="w-3.5 h-3.5 text-bio-green" />
-                            Demanda Confidencial • {item.sector}
+                            {tx('Demanda Confidencial', 'Confidential Challenge', 'Demanda Confidencial')} • {item.sector}
                           </span>
                         ) : (
                           <span className="px-3 py-1 rounded-full text-[11px] font-mono font-black uppercase tracking-wider bg-bio-green/85 backdrop-blur-md text-white border border-bio-green/30 flex items-center gap-1.5 shadow-sm">
@@ -387,12 +502,12 @@ export default function RfsPage({ onOpenApply, currentLang }) {
                       {item.collaborationTypes && item.collaborationTypes.length > 0 && (
                         <div className="pt-1">
                           <span className="text-[10px] font-extrabold text-bio-navy uppercase tracking-wider block mb-1">
-                            Modelos de Vinculación Buscados:
+                            {tx('Modelos de Vinculación Buscados:', 'Desired Collaboration Models:', 'Modelos de Parceria Buscados:')}
                           </span>
                           <div className="flex flex-wrap gap-1.5">
                             {item.collaborationTypes.map(c => (
                               <span key={c} className="px-2.5 py-0.5 rounded-lg bg-bio-paper text-bio-navy text-[10px] font-bold border border-bio-navy/10">
-                                {c === 'codesarrollo' ? '🔬 Co-Desarrollo I+D' : c === 'piloto' ? '🌱 Piloto de Campo' : c === 'licencia' ? '📜 Licenciamiento' : c === 'venture_client' ? '💼 Venture Client' : c}
+                                {formatCollabTag(c)}
                               </span>
                             ))}
                           </div>
@@ -410,7 +525,7 @@ export default function RfsPage({ onOpenApply, currentLang }) {
                         className="px-4 py-2.5 rounded-xl text-xs font-bold text-bio-navy hover:bg-bio-cream border border-bio-navy/15 transition-colors flex items-center gap-1.5"
                       >
                         <Info className="w-3.5 h-3.5 text-bio-green" />
-                        <span>Ver Ficha Completa</span>
+                        <span>{tx('Ver Ficha Completa', 'View Full Brief', 'Ver Ficha Completa')}</span>
                       </button>
 
                       <button
@@ -418,7 +533,7 @@ export default function RfsPage({ onOpenApply, currentLang }) {
                         onClick={onOpenApply}
                         className="inline-flex items-center px-4 sm:px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider text-white bg-bio-green hover:bg-bio-greenDark shadow-md transition-all"
                       >
-                        <span>Conectar / Proponer</span>
+                        <span>{tx('Conectar / Proponer', 'Connect / Propose', 'Conectar / Propor')}</span>
                         <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
                       </button>
                     </div>
@@ -433,21 +548,31 @@ export default function RfsPage({ onOpenApply, currentLang }) {
         {totalResults === 0 && (
           <div className="bg-white border border-bio-navy/10 rounded-3xl p-12 text-center space-y-4 shadow-sm">
             <Layers3 className="w-12 h-12 mx-auto text-bio-green" />
-            <h3 className="text-lg font-extrabold text-bio-navy">No encontramos oportunidades con los filtros seleccionados</h3>
+            <h3 className="text-lg font-extrabold text-bio-navy">
+              {tx(
+                'No encontramos oportunidades con los filtros seleccionados',
+                'No opportunities found matching your selected filters',
+                'Não encontramos oportunidades com os filtros selecionados'
+              )}
+            </h3>
             <p className="text-xs text-bio-textMuted max-w-md mx-auto">
-              Prueba cambiando el modo de exploración, la categoría o buscando con términos más generales.
+              {tx(
+                'Prueba cambiando el modo de exploración, la categoría o buscando con términos más generales.',
+                'Try changing the exploration mode, category, or searching with broader keywords.',
+                'Tente alterar o modo de exploração, a categoria ou buscar com termos mais gerais.'
+              )}
             </p>
             <button
               type="button"
               onClick={() => {
                 setSearchQuery('');
-                setSelectedCategory('Todas las Categorías');
+                setSelectedCategoryId('all');
                 setAnonymityFilter('all');
                 setViewMode('all');
               }}
               className="px-5 py-2.5 rounded-xl bg-bio-navy text-white text-xs font-bold"
             >
-              Restablecer Filtros
+              {tx('Restablecer Filtros', 'Reset Filters', 'Redefinir Filtros')}
             </button>
           </div>
         )}
@@ -464,9 +589,9 @@ export default function RfsPage({ onOpenApply, currentLang }) {
         />
 
         {/* Modal de Detalle de Ficha Completa de Necesidad Tecnológica */}
-        {selectedCorporateNeed && (
+        {activeCorporateNeedItem && (
           <CorporateNeedDetailModal
-            need={selectedCorporateNeed}
+            need={activeCorporateNeedItem}
             onClose={() => setSelectedCorporateNeed(null)}
             onApplyMatchmaking={() => {
               setSelectedCorporateNeed(null);
@@ -476,10 +601,10 @@ export default function RfsPage({ onOpenApply, currentLang }) {
         )}
 
         {/* Modal de Detalle de 10 RFS BHV */}
-        {selectedRfs && (
+        {activeRfsItem && (
           <RfsModal
-            rfs={selectedRfs}
-            items={RFS_ITEMS}
+            rfs={activeRfsItem}
+            items={localizedRfsItems}
             onSelect={setSelectedRfs}
             onClose={() => setSelectedRfs(null)}
             onApply={() => {

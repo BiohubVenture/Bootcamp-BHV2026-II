@@ -1,19 +1,40 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Building2, CheckCircle2, ArrowRight, Loader2, Sparkles, Award, Rocket, FileText } from 'lucide-react';
+import {
+  X, Building2, ArrowRight, Loader2, ShieldCheck,
+  Rocket, AlertCircle, Mail, Lock, Eye, EyeOff
+} from 'lucide-react';
 import { TOP_STARTUPS } from '../data/mockData';
-import { signInWithGoogle, getSession } from '../services/authService';
+import { useLanguage } from '../context/LanguageContext';
+import { signInWithGoogle, signInWithEmailPassword } from '../services/authService';
 import { isSupabaseEnabled } from '../lib/supabase';
 
-export default function StartupLoginModal({ isOpen, onClose, onLoginSuccess, preSelectedStartup }) {
-  // Entry choice: 'alumni' or 'applicant'
-  const [entryType, setEntryType] = useState('alumni');
-  const [selectedStartupId, setSelectedStartupId] = useState(
+const TEST_ACCOUNT = {
+  email: 'demo@biohubventure.com',
+  password: 'biohub2027',
+};
+
+export default function StartupLoginModal({
+  isOpen,
+  onClose,
+  onLoginSuccess,
+  onOpenOnboarding,
+  preSelectedStartup,
+  unlinkedUser,
+  onSignOut,
+}) {
+  const { tx } = useLanguage();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [selectedStartupId] = useState(
     preSelectedStartup ? String(preSelectedStartup.id) : '1'
   );
-  const [applicantStartupName, setApplicantStartupName] = useState('');
-  const [error, setError]       = useState('');
-  const [loading, setLoading]   = useState(false);
-  const closeRef                = useRef(null);
+  const [, setShowDemoMode] = useState(false);
+  const [error, setError] = useState('');
+  const [loadingMethod, setLoadingMethod] = useState(null); // 'email' | 'google' | null
+  const closeRef = useRef(null);
+
+  const canShowDemo = import.meta.env.DEV || !isSupabaseEnabled;
 
   // Escape key
   useEffect(() => {
@@ -32,87 +53,137 @@ export default function StartupLoginModal({ isOpen, onClose, onLoginSuccess, pre
 
   const foundStartup = TOP_STARTUPS.find(s => String(s.id) === selectedStartupId);
 
+  // ── Manual Email & Password Login ─────────────────────────────────────────
+  const handleEmailLogin = async (e) => {
+    e.preventDefault();
+    if (!email.trim() || !password) {
+      setError(
+        tx(
+          'Ingresa tu correo electrónico y contraseña.',
+          'Please enter your email address and password.',
+          'Insira seu e-mail e senha.'
+        )
+      );
+      return;
+    }
+
+    setLoadingMethod('email');
+    setError('');
+
+    // Acceso con cuenta de prueba inventada (formulario en blanco para publicar en Marketplace)
+    if (
+      canShowDemo &&
+      email.trim().toLowerCase() === TEST_ACCOUNT.email &&
+      password === TEST_ACCOUNT.password
+    ) {
+      const userSession = {
+        email: TEST_ACCOUNT.email,
+        name: '',
+        startupId: null,
+        startupName: '',
+        verified: true,
+        role: 'publisher',
+        isDemo: true,
+      };
+      localStorage.setItem('bhv_startup_user', JSON.stringify(userSession));
+      if (onLoginSuccess) onLoginSuccess(userSession, null);
+      setLoadingMethod(null);
+      onClose();
+      return;
+    }
+
+    const { error: authError } = await signInWithEmailPassword(email, password);
+    if (authError) {
+      setError(
+        authError.message ||
+          tx(
+            'Correo o contraseña incorrectos.',
+            'Incorrect email or password.',
+            'E-mail ou senha incorretos.'
+          )
+      );
+      if (!isSupabaseEnabled) setShowDemoMode(true);
+      setLoadingMethod(null);
+      return;
+    }
+
+    // Con Supabase activo, onAuthStateChange en StartupsPage resuelve el perfil y abre el portal.
+    setLoadingMethod(null);
+  };
+
   // ── Google OAuth Action ───────────────────────────────────────────────────
   const handleGoogleLogin = async () => {
-    setLoading(true);
+    setLoadingMethod('google');
     setError('');
 
     if (isSupabaseEnabled) {
       const { error: authError } = await signInWithGoogle();
       if (authError) {
-        setError(authError.message || 'Error al iniciar sesión con Google.');
-        setLoading(false);
+        setError(
+          authError.message ||
+            tx(
+              'Error al iniciar sesión con Google.',
+              'Error signing in with Google.',
+              'Erro ao iniciar sessão com o Google.'
+            )
+        );
+        setLoadingMethod(null);
       }
-    } else {
-      setTimeout(() => {
-        const isApplicant = entryType === 'applicant';
-        const startupObj = isApplicant
-          ? { name: applicantStartupName || 'Mi BioStartup Postulante', isApplicant: true }
-          : foundStartup;
-
-        const userSession = {
-          email:       'founder.google@biohubventure.com',
-          name:        'Founder User',
-          avatarUrl:   'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-          startupId:   isApplicant ? null : foundStartup?.id,
-          startupName: isApplicant ? (applicantStartupName || 'Mi BioStartup Postulante') : foundStartup?.name,
-          verified:    true,
-          role:        isApplicant ? 'applicant' : 'alumni',
-        };
-        localStorage.setItem('bhv_startup_user', JSON.stringify(userSession));
-        if (onLoginSuccess) onLoginSuccess(userSession, startupObj);
-        setLoading(false);
-        onClose();
-      }, 600);
+      return;
     }
+
+    setError(
+      tx(
+        'Google OAuth requiere configurar Supabase (.env.local). Puedes usar el Modo Demo abajo para pruebas locales.',
+        'Google OAuth requires configuring Supabase (.env.local). Please sign in with your registered email and password.',
+        'O Google OAuth requer configurar o Supabase (.env.local). Entre com seu e-mail e senha cadastrados.'
+      )
+    );
+    setShowDemoMode(true);
+    setLoadingMethod(null);
   };
 
-  // ── Acceso Directo Alumni ────────────────────────────────────────────────
-  const handleDirectAlumniLogin = (e) => {
+  // eslint-disable-next-line no-unused-vars
+  const handleDemoAlumniLogin = (e) => {
     e.preventDefault();
     const userSession = {
-      email:       'alumni@biohubventure.com',
-      name:        foundStartup?.founders?.[0] || 'BioFounder Alumni',
-      startupId:   foundStartup?.id,
+      email: 'demo.alumni@biohubventure.com',
+      name: foundStartup?.founders?.[0] || 'BioFounder Alumni',
+      startupId: foundStartup?.id,
       startupName: foundStartup?.name,
-      verified:    true,
-      role:        'alumni',
+      verified: true,
+      role: 'alumni',
+      isDemo: true,
     };
     localStorage.setItem('bhv_startup_user', JSON.stringify(userSession));
     if (onLoginSuccess) onLoginSuccess(userSession, foundStartup);
     onClose();
   };
 
-  // ── Acceso Onboarding Postulante ──────────────────────────────────────────
-  const handleDirectApplicantLogin = (e) => {
-    e.preventDefault();
-    const userSession = {
-      email:       'postulante@biohubventure.com',
-      name:        'BioFounder Postulante 2026-II',
-      startupId:   null,
-      startupName: applicantStartupName || 'Mi Proyecto / Startup Biotecnológica',
-      verified:    false,
-      role:        'applicant',
-    };
-    localStorage.setItem('bhv_startup_user', JSON.stringify(userSession));
-    if (onLoginSuccess) onLoginSuccess(userSession, { name: userSession.startupName, isApplicant: true });
-    onClose();
-  };
+  const unlinkedWhatsappText = unlinkedUser
+    ? encodeURIComponent(
+        tx(
+          `Hola equipo BHV, inicié sesión con ${unlinkedUser.email} y necesito vincular mi startup al Portal.`,
+          `Hello BHV team, I signed in with ${unlinkedUser.email} and need to link my startup to the Portal.`,
+          `Olá equipe BHV, entrei com ${unlinkedUser.email} e preciso vincular minha startup ao Portal.`
+        )
+      )
+    : '';
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-bio-navyDeep/85 backdrop-blur-md animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-bio-navyDeep/85 backdrop-blur-md animate-fadeIn overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="login-modal-title"
     >
-      <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl border border-bio-green/30 relative">
+      <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl border border-bio-green/30 relative my-auto">
 
         {/* Close */}
         <button
           ref={closeRef}
           onClick={onClose}
-          aria-label="Cerrar modal de acceso"
+          aria-label={tx('Cerrar modal de acceso', 'Close login modal', 'Fechar modal de acesso')}
           className="absolute top-6 right-6 p-2 rounded-full bg-bio-cream hover:bg-bio-navy/10 text-bio-navy transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
@@ -120,95 +191,170 @@ export default function StartupLoginModal({ isOpen, onClose, onLoginSuccess, pre
 
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-bio-green/15 text-bio-green flex items-center justify-center mx-auto border border-bio-green/30">
-            <Building2 className="w-6 h-6" />
+          <div className="w-12 h-12 rounded-2xl bg-bio-navy/10 text-bio-navy flex items-center justify-center mx-auto border border-bio-navy/15">
+            <Building2 className="w-6 h-6 text-bio-green" />
           </div>
           <h3 id="login-modal-title" className="text-2xl font-extrabold text-bio-navy">
-            Portal de Startups BHV
+            {tx('Portal de Startups BHV', 'BHV Startup Portal', 'Portal de Startups BHV')}
           </h3>
           <p className="text-xs text-bio-textMuted leading-relaxed">
-            Identifica tu estado para ingresar al espacio correspondiente:
+            {tx(
+              'Acceso exclusivo para founders de startups ',
+              'Exclusive access for founders of ',
+              'Acesso exclusivo para fundadores de startups '
+            )}
+            <strong>
+              {tx('Alumni o admitidas', 'Alumni or admitted startups', 'Alumni ou admitidas')}
+            </strong>.
           </p>
         </div>
 
-        {/* ── SELECTOR PRINCIPAL: ALUMNI vs POSTULANTE ── */}
-        <div className="grid grid-cols-2 gap-2 p-1 bg-bio-cream rounded-2xl border border-bio-navy/10">
-          <button
-            type="button"
-            onClick={() => setEntryType('alumni')}
-            className={`py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center space-x-1.5 cursor-pointer ${
-              entryType === 'alumni'
-                ? 'bg-bio-navy text-white shadow-sm'
-                : 'text-bio-navy/70 hover:text-bio-navy'
-            }`}
-          >
-            <Award className="w-4 h-4 text-bio-green" />
-            <span>Soy Startup Alumni</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setEntryType('applicant')}
-            className={`py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center space-x-1.5 cursor-pointer ${
-              entryType === 'applicant'
-                ? 'bg-bio-green text-white shadow-sm'
-                : 'text-bio-navy/70 hover:text-bio-navy'
-            }`}
-          >
-            <Rocket className="w-4 h-4 text-bio-neon" />
-            <span>Quiero Postular</span>
-          </button>
-        </div>
-
-        {error && (
-          <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
-            {error}
-          </div>
-        )}
-
-        {/* ── CASO 1: SOY STARTUP ALUMNI ── */}
-        {entryType === 'alumni' && (
+        {/* Estado: Usuario autenticado sin startup vinculada */}
+        {unlinkedUser ? (
           <div className="space-y-4 animate-fadeIn">
-            
-            <div className="space-y-1 text-xs">
-              <label htmlFor="login-startup-select" className="flex items-center justify-between font-extrabold text-bio-navy">
-                <span>Selecciona tu Startup en el Portafolio:</span>
-                <span className="text-[10px] text-bio-greenDark font-bold">● Certificado Blockchain</span>
-              </label>
-              <select
-                id="login-startup-select"
-                value={selectedStartupId}
-                onChange={(e) => setSelectedStartupId(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border-2 border-bio-green/40 focus:outline-none focus:border-bio-green bg-bio-cream/40 text-bio-navy font-bold text-xs"
-              >
-                {TOP_STARTUPS.map(s => (
-                  <option key={s.id} value={String(s.id)}>
-                    {s.rank} — {s.name} ({s.country} • {s.category})
-                  </option>
-                ))}
-              </select>
+            <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-xs space-y-2">
+              <div className="flex items-center space-x-2 font-extrabold text-amber-900">
+                <AlertCircle className="w-4 h-4 text-amber-600 flex-shrink-0" />
+                <span>
+                  {tx(
+                    'Cuenta verificada sin startup vinculada',
+                    'Verified account without linked startup',
+                    'Conta verificada sem startup vinculada'
+                  )}
+                </span>
+              </div>
+              <p className="leading-relaxed text-amber-900">
+                {tx('Iniciaste sesión como ', 'You signed in as ', 'Você iniciou sessão como ')}
+                <strong>{unlinkedUser.email}</strong>
+                {tx(
+                  ', pero este correo aún no está asociado a una startup del portafolio.',
+                  ', but this email is not yet linked to a portfolio startup.',
+                  ', mas este e-mail ainda não está associado a uma startup do portfólio.'
+                )}
+              </p>
             </div>
 
-            {foundStartup && (
-              <div className="p-3.5 rounded-2xl bg-bio-green/10 border border-bio-green/30 text-bio-navy text-[11px] space-y-1">
-                <div className="flex items-center space-x-1.5 font-extrabold text-bio-greenDark">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-bio-green" />
-                  <span>Startup Certificada Encontrada:</span>
-                </div>
-                <p className="text-bio-textMuted leading-relaxed">
-                  <strong>{foundStartup.name}</strong> ({foundStartup.country}) • Egresada con Sello Oficial Alumni.
-                </p>
+            <a
+              href={`https://wa.me/51925836543?text=${unlinkedWhatsappText}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-3 rounded-2xl bg-bio-green hover:bg-bio-greenDark text-white font-extrabold text-xs flex items-center justify-center space-x-2 transition-all shadow-sm"
+            >
+              <span>
+                {tx(
+                  'Solicitar vinculación de cuenta',
+                  'Request account linking',
+                  'Solicitar vinculação de conta'
+                )}
+              </span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+
+            {onSignOut && (
+              <button
+                type="button"
+                onClick={onSignOut}
+                className="w-full py-2.5 rounded-xl bg-bio-cream hover:bg-bio-paper text-bio-navy font-bold text-xs transition-colors cursor-pointer"
+              >
+                {tx(
+                  'Cerrar sesión y usar otro correo',
+                  'Sign out and use another email',
+                  'Encerrar sessão e usar outro e-mail'
+                )}
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {error && (
+              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold">
+                {error}
               </div>
             )}
 
-            {/* Google login for Alumni */}
+            {/* ── OPCIÓN 1: LOGIN MANUAL (CORREO Y CONTRASEÑA) ── */}
+            <form onSubmit={handleEmailLogin} className="space-y-3">
+              <div className="space-y-1 text-xs">
+                <label htmlFor="login-email" className="block font-bold text-bio-navy">
+                  {tx('Correo electrónico', 'Email address', 'E-mail')}
+                </label>
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-bio-navy/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    id="login-email"
+                    type="email"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder={tx('founder@tustartup.com', 'founder@yourstartup.com', 'founder@suastartup.com')}
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-bio-navy/15 focus:outline-none focus:border-bio-green bg-bio-paper/30 font-semibold text-bio-navy text-xs"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1 text-xs">
+                <label htmlFor="login-password" className="block font-bold text-bio-navy">
+                  {tx('Contraseña', 'Password', 'Senha')}
+                </label>
+                <div className="relative">
+                  <Lock className="w-4 h-4 text-bio-navy/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    id="login-password"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-bio-navy/15 focus:outline-none focus:border-bio-green bg-bio-paper/30 font-semibold text-bio-navy text-xs"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={
+                      showPassword
+                        ? tx('Ocultar contraseña', 'Hide password', 'Ocultar senha')
+                        : tx('Ver contraseña', 'Show password', 'Mostrar senha')
+                    }
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-bio-navy/40 hover:text-bio-navy cursor-pointer"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={loadingMethod !== null}
+                className="w-full py-3 rounded-2xl bg-bio-navy hover:bg-bio-navyDark text-white font-extrabold text-xs sm:text-sm flex items-center justify-center space-x-2 transition-all shadow-sm cursor-pointer disabled:opacity-60"
+              >
+                {loadingMethod === 'email' ? (
+                  <Loader2 className="w-4 h-4 animate-spin text-bio-neon" />
+                ) : (
+                  <>
+                    <span>{tx('Iniciar Sesión con Correo', 'Sign In with Email', 'Entrar com E-mail')}</span>
+                    <ArrowRight className="w-4 h-4 text-bio-neon" />
+                  </>
+                )}
+              </button>
+            </form>
+
+            {/* Separador */}
+            <div className="relative flex items-center py-0.5">
+              <div className="flex-grow border-t border-bio-navy/10" />
+              <span className="flex-shrink mx-3 text-[11px] font-bold uppercase text-bio-textMuted">
+                {tx('o', 'or', 'ou')}
+              </span>
+              <div className="flex-grow border-t border-bio-navy/10" />
+            </div>
+
+            {/* ── OPCIÓN 2: GOOGLE OAUTH ── */}
             <button
               type="button"
               onClick={handleGoogleLogin}
-              disabled={loading}
-              className="w-full py-3.5 rounded-2xl border-2 border-gray-200 hover:border-bio-navy/30 bg-white hover:bg-gray-50 text-bio-navy font-extrabold text-xs sm:text-sm flex items-center justify-center space-x-3 transition-all shadow-sm cursor-pointer disabled:opacity-60"
+              disabled={loadingMethod !== null}
+              className="w-full py-3 rounded-2xl border-2 border-bio-navy/15 hover:border-bio-green bg-white hover:bg-bio-cream/40 text-bio-navy font-extrabold text-xs sm:text-sm flex items-center justify-center space-x-3 transition-all shadow-2xs cursor-pointer disabled:opacity-60"
             >
-              {loading ? (
+              {loadingMethod === 'google' ? (
                 <Loader2 className="w-5 h-5 animate-spin text-bio-green" />
               ) : (
                 <>
@@ -218,75 +364,60 @@ export default function StartupLoginModal({ isOpen, onClose, onLoginSuccess, pre
                     <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
                     <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
                   </svg>
-                  <span>Continuar con Google</span>
+                  <span>{tx('Continuar con Google', 'Continue with Google', 'Continuar com o Google')}</span>
                 </>
               )}
             </button>
 
-            <button
-              type="button"
-              onClick={handleDirectAlumniLogin}
-              className="w-full py-2.5 rounded-xl bg-bio-cream hover:bg-bio-paper text-bio-navy font-bold text-xs transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
-            >
-              <span>Acceder directamente como {foundStartup?.name}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-bio-green" />
-            </button>
-
-          </div>
-        )}
-
-        {/* ── CASO 2: QUIERO POSTULAR (POSTULANTE 2026-II) ── */}
-        {entryType === 'applicant' && (
-          <div className="space-y-4 animate-fadeIn">
-            
-            {/* Callout de Incentivo a la Postulación */}
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-bio-navy to-bio-navyDeep text-white border border-bio-green/30 space-y-2">
-              <div className="flex items-center space-x-2">
-                <Sparkles className="w-4 h-4 text-bio-neon animate-pulse" />
-                <span className="text-[11px] font-mono font-black text-bio-neon uppercase tracking-wider">
-                  ¿Aún no has postulado? Convocatoria 2026-II
-                </span>
-              </div>
-              <p className="text-xs text-gray-200 leading-relaxed">
-                Ingresa al <strong>Onboarding de Admisión</strong> para conocer los 4 pasos, estructurar tu memoria técnica en Paténtame y acceder al formulario oficial.
-              </p>
-            </div>
-
-            <div className="space-y-1 text-xs">
-              <label htmlFor="applicant-startup-name" className="block font-bold text-bio-navy">
-                Nombre de tu Proyecto / Startup (Opcional):
-              </label>
-              <input
-                id="applicant-startup-name"
-                type="text"
-                value={applicantStartupName}
-                onChange={(e) => setApplicantStartupName(e.target.value)}
-                placeholder="Ej. BioAmazonTech / Mi Proyecto Biotecnológico"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-bio-navy/15 focus:outline-none focus:border-bio-green bg-bio-paper/30 font-bold text-bio-navy text-xs"
-              />
-            </div>
-
-            {/* Primary Action Button for Applicants */}
-            <button
-              type="button"
-              onClick={handleDirectApplicantLogin}
-              className="w-full py-3.5 rounded-2xl bg-bio-green hover:bg-bio-greenDark text-white font-extrabold text-xs sm:text-sm flex items-center justify-center space-x-2 transition-all shadow-md cursor-pointer"
-            >
-              <span>Comenzar Onboarding de Postulación</span>
-              <ArrowRight className="w-4 h-4 text-bio-neon" />
-            </button>
-
-            <div className="text-center">
-              <span className="text-[11px] text-bio-textMuted">
-                Cierre de postulaciones: <strong>15 de Septiembre 2026</strong> • 15 cupos disponibles
+            <div className="flex items-start space-x-2 p-3 rounded-xl bg-bio-cream/70 border border-bio-navy/10 text-[11px] text-bio-textMuted leading-relaxed">
+              <ShieldCheck className="w-4 h-4 text-bio-green flex-shrink-0 mt-0.5" />
+              <span>
+                {tx(
+                  'Al ingresar con tu cuenta registrada, detectaremos automáticamente tu startup y su rol en el portal.',
+                  'When signing in with your registered account, we will automatically detect your startup and portal role.',
+                  'Ao entrar com sua conta cadastrada, detectaremos automaticamente sua startup e seu perfil no portal.'
+                )}
               </span>
             </div>
 
+            {/* Separación clara hacia Onboarding público */}
+            {onOpenOnboarding && (
+              <div className="pt-2 border-t border-bio-navy/10 text-center space-y-2">
+                <p className="text-[11px] text-bio-textMuted font-medium">
+                  {tx(
+                    '¿Aún no formas parte del portafolio y quieres postular?',
+                    'Not part of the portfolio yet and want to apply?',
+                    'Ainda não faz parte do portfólio e quer se candidatar?'
+                  )}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenOnboarding();
+                  }}
+                  className="w-full py-2.5 px-4 rounded-xl bg-bio-green/10 hover:bg-bio-green text-bio-greenDark hover:text-white border border-bio-green/30 font-extrabold text-xs flex items-center justify-center space-x-1.5 transition-all cursor-pointer"
+                >
+                  <Rocket className="w-3.5 h-3.5" />
+                  <span>
+                    {tx(
+                      'Ir al Onboarding de Postulación 2027-I (Sin Login)',
+                      'Go to 2027-I Application Onboarding (No Login)',
+                      'Ir para o Onboarding de Candidatura 2027-I (Sem Login)'
+                    )}
+                  </span>
+                </button>
+              </div>
+            )}
           </div>
         )}
 
         <div className="text-center pt-2 border-t border-bio-navy/10 text-[11px] text-bio-textMuted">
-          Biohub Venture Database • Plataforma oficial de aceleración biotecnológica
+          {tx(
+            'Biohub Venture • Plataforma oficial de aceleración biotecnológica',
+            'Biohub Venture • Official biotechnology acceleration platform',
+            'Biohub Venture • Plataforma oficial de aceleração biotecnológica'
+          )}
         </div>
 
       </div>
