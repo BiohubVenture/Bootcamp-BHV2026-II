@@ -2,7 +2,8 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft, ArrowRight, Search, ExternalLink, Quote,
-  BarChart3, FileDown, Sparkles, Clock, BookOpen
+  BarChart3, FileDown, Sparkles, Clock, BookOpen,
+  Award, Users, MapPin, Trophy, Star
 } from 'lucide-react';
 import ARTICLES_BY_LANG from '../data/blogArticles.json';
 import { getPublishedMentions } from '../services/mentionsService';
@@ -81,46 +82,130 @@ export default function BlogPage({ onOpenSrl, onOpenApply }) {
             <span>{tx('Volver a Recursos', 'Back to Resources', 'Voltar para Recursos')}</span>
           </button>
 
-          {/* Header editorial limpio */}
-          <header className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="px-3 py-1 rounded-full bg-bio-green/15 text-bio-greenDark font-extrabold">
-                {activeArticle.category}
-              </span>
-              <span className="text-bio-textMuted flex items-center space-x-1 font-medium">
-                <Clock className="w-3.5 h-3.5" />
-                <span>
-                  {activeArticle.readTime} {tx('de lectura', 'read', 'de leitura')}
-                </span>
-              </span>
-              <span className="text-bio-textMuted">·</span>
-              <span className="text-bio-textMuted font-medium">{activeArticle.entity}</span>
-              {activeArticle.date && (
-                <>
-                  <span className="text-bio-textMuted">·</span>
-                  <span className="text-bio-textMuted font-medium">{activeArticle.date}</span>
-                </>
-              )}
+          {/* Portada editorial con imagen y titular integrado */}
+          <header className="relative rounded-3xl overflow-hidden bg-bio-navyDeep text-white shadow-xl border border-bio-navy/15">
+            <div className="relative h-72 sm:h-96">
+              <img
+                src={activeArticle.image}
+                alt={activeArticle.title}
+                onError={handleImgError}
+                className="w-full h-full object-cover object-[center_20%]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-bio-navyDark via-bio-navyDark/75 to-bio-navyDark/20" />
+
+              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10 space-y-3">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="px-3 py-1 rounded-full bg-bio-green text-white font-extrabold shadow-sm">
+                    {activeArticle.category}
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-xs text-gray-100 flex items-center space-x-1 font-medium">
+                    <Clock className="w-3.5 h-3.5 text-bio-neon" />
+                    <span>{activeArticle.readTime} {tx('de lectura', 'read', 'de leitura')}</span>
+                  </span>
+                  {activeArticle.date && (
+                    <span className="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-xs text-gray-100 font-medium">
+                      {activeArticle.date}
+                    </span>
+                  )}
+                </div>
+
+                <h1 className="text-2xl sm:text-4xl font-extrabold text-white leading-tight tracking-tight max-w-2xl">
+                  {activeArticle.title}
+                </h1>
+
+                <p className="text-xs sm:text-sm text-gray-200 leading-relaxed max-w-2xl">
+                  {activeArticle.excerpt}
+                </p>
+
+                <div className="pt-1 flex items-center space-x-2 text-[11px] text-bio-neon font-bold">
+                  <span>{activeArticle.author}</span>
+                  <span>·</span>
+                  <span className="text-gray-300 font-medium">{activeArticle.entity}</span>
+                </div>
+              </div>
             </div>
-
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-bio-navy leading-tight tracking-tight">
-              {activeArticle.title}
-            </h1>
-
-            <p className="text-sm sm:text-base text-bio-textMuted leading-relaxed">
-              {activeArticle.excerpt}
-            </p>
           </header>
 
-          {/* Imagen principal limpia */}
-          <div className="rounded-3xl overflow-hidden bg-white border border-bio-navy/10 h-60 sm:h-80">
-            <img
-              src={activeArticle.image}
-              alt={activeArticle.title}
-              onError={handleImgError}
-              className="w-full h-full object-cover object-[center_20%]"
-            />
-          </div>
+          {/* Elemento gráfico: Tira de cifras clave */}
+          {activeArticle.highlights?.length > 0 && (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {activeArticle.highlights.map((item, idx) => {
+                const Icons = [Users, Award, Clock, MapPin];
+                const Icon = Icons[idx % Icons.length];
+                return (
+                  <div
+                    key={idx}
+                    className="bg-white rounded-2xl border border-bio-navy/10 p-4 shadow-2xs space-y-1"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xl sm:text-2xl font-extrabold text-bio-navy">{item.value}</span>
+                      <div className="w-8 h-8 rounded-xl bg-bio-green/10 text-bio-green flex items-center justify-center">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                    </div>
+                    <p className="text-[11px] font-bold text-bio-textMuted leading-tight">{item.label}</p>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Elemento gráfico: Podio visual (Top 3 + Mención Honrosa) */}
+          {activeArticle.podium?.length > 0 && (
+            <div className="bg-white rounded-3xl border border-bio-navy/10 p-6 sm:p-8 space-y-4 shadow-2xs">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-mono font-black uppercase tracking-wider text-bio-greenDark">
+                  {tx('Podio Oficial & Reconocimientos', 'Official Podium & Honors', 'Pódio Oficial & Reconhecimentos')}
+                </span>
+                <Trophy className="w-4 h-4 text-amber-500" />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {activeArticle.podium.map((p, idx) => {
+                  const isHonor = p.isHonor;
+                  const pct = Math.min(100, Math.max(0, Number(p.score) || 0));
+                  return (
+                    <div
+                      key={idx}
+                      className={`p-4 rounded-2xl border space-y-2.5 ${
+                        isHonor
+                          ? 'bg-amber-50/70 border-amber-200'
+                          : idx === 0
+                            ? 'bg-bio-green/10 border-bio-green/40'
+                            : 'bg-bio-cream/60 border-bio-navy/10'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className={`inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${
+                          isHonor
+                            ? 'bg-amber-500 text-white'
+                            : idx === 0
+                              ? 'bg-bio-green text-white'
+                              : 'bg-bio-navy text-white'
+                        }`}>
+                          {isHonor && <Star className="w-3 h-3" />}
+                          <span>{p.badge}</span>
+                        </span>
+                        <span className="text-sm font-extrabold font-mono text-bio-navy">{p.score} / 100</span>
+                      </div>
+
+                      <div>
+                        <h3 className="text-sm sm:text-base font-extrabold text-bio-navy">{p.name}</h3>
+                        <p className="text-[11px] text-bio-textMuted">{p.note}</p>
+                      </div>
+
+                      <div className="w-full h-2 rounded-full bg-white/90 border border-bio-navy/10 overflow-hidden">
+                        <div
+                          className={`h-full rounded-full ${isHonor ? 'bg-amber-500' : 'bg-bio-green'}`}
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           {/* Cuerpo del artículo */}
           <div className="bg-white rounded-3xl border border-bio-navy/10 p-6 sm:p-10 space-y-7">
@@ -134,6 +219,94 @@ export default function BlogPage({ onOpenSrl, onOpenApply }) {
                 </p>
               </section>
             ))}
+
+            {/* Cita destacada opcional */}
+            {activeArticle.quote?.text && (
+              <blockquote className="p-5 sm:p-6 rounded-2xl bg-bio-cream/70 border-l-4 border-bio-green space-y-2.5 relative">
+                <Quote className="w-5 h-5 text-bio-green/50" />
+                <p className="text-xs sm:text-sm text-bio-navy italic leading-relaxed">
+                  “{activeArticle.quote.text}”
+                </p>
+                <footer className="text-xs font-bold text-bio-greenDark">
+                  — {activeArticle.quote.author}
+                  {activeArticle.quote.role ? ` · ${activeArticle.quote.role}` : ''}
+                </footer>
+              </blockquote>
+            )}
+
+            {/* Tabla de resultados opcional */}
+            {activeArticle.table?.headers && activeArticle.table?.rows && (
+              <div className="space-y-2.5">
+                {activeArticle.table.title && (
+                  <h3 className="text-xs font-mono font-black uppercase tracking-wider text-bio-greenDark">
+                    {activeArticle.table.title}
+                  </h3>
+                )}
+                <div className="overflow-x-auto rounded-2xl border border-bio-navy/10">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-bio-cream/90 text-bio-navy font-extrabold border-b border-bio-navy/10">
+                      <tr>
+                        {activeArticle.table.headers.map((h, i) => (
+                          <th key={i} className="px-4 py-3 whitespace-nowrap">{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-bio-navy/5">
+                      {activeArticle.table.rows.map((row, rIdx) => (
+                        <tr key={rIdx} className={rIdx < 3 ? 'bg-bio-green/5 font-semibold text-bio-navy' : 'text-bio-textDark'}>
+                          {row.map((cell, cIdx) => {
+                            const numeric = cIdx === 2 && !Number.isNaN(Number(cell)) ? Number(cell) : null;
+                            return (
+                              <td key={cIdx} className="px-4 py-2.5">
+                                {numeric !== null ? (
+                                  <div className="flex items-center space-x-2">
+                                    <span className="font-mono font-extrabold w-9">{cell}</span>
+                                    <div className="w-16 h-1.5 rounded-full bg-gray-200 overflow-hidden hidden sm:block">
+                                      <div
+                                        className={`h-full rounded-full ${rIdx < 3 ? 'bg-bio-green' : 'bg-bio-navy/50'}`}
+                                        style={{ width: `${Math.min(100, numeric)}%` }}
+                                      />
+                                    </div>
+                                  </div>
+                                ) : (
+                                  cell
+                                )}
+                              </td>
+                            );
+                          })}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {/* Galería de fotos opcional */}
+            {activeArticle.gallery?.length > 0 && (
+              <div className="space-y-3">
+                <h3 className="text-xs font-mono font-black uppercase tracking-wider text-bio-greenDark">
+                  {tx('Galería del evento', 'Event Gallery', 'Galeria do evento')}
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {activeArticle.gallery.map((photo, pIdx) => (
+                    <figure key={pIdx} className="rounded-2xl overflow-hidden border border-bio-navy/10 bg-bio-paper">
+                      <img
+                        src={photo.src}
+                        alt={photo.caption || activeArticle.title}
+                        onError={handleImgError}
+                        className="w-full h-48 object-cover object-[center_20%]"
+                      />
+                      {photo.caption && (
+                        <figcaption className="px-3.5 py-2 text-[11px] text-bio-textMuted bg-white border-t border-bio-navy/5">
+                          {photo.caption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Puntos clave */}
             {activeArticle.takeaways?.length > 0 && (

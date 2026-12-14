@@ -1,6 +1,174 @@
 {
   "ES": [
     {
+      "slug": "resultados-demoday-cohorte-2026-ii",
+      "type": "case",
+      "category": "Demo Day 2026-II",
+      "title": "Así se vivió el Demo Day de la Cohorte 2026-II de BioHubVenture en el Hub de Innovación Miraflores",
+      "excerpt": "Nueve bio-startups de Perú, Venezuela y Ecuador presentaron sus soluciones ante el jurado. La Aromática, CacaoBiome y Biocítricos (ex-Aspergillus) lideraron el podio, con mención honrosa al mejor pitch para Moda Yanesha.",
+      "author": "Consorcio BioHubVenture",
+      "entity": "IGBM · BioGenia · Scale",
+      "readTime": "4 min",
+      "date": "Diciembre 2026",
+      "image": "/demoday-2026ii/foto-3.jpg",
+      "featured": true,
+      "ctaType": "apply",
+      "sourceName": "Carpeta Oficial BioHubVenture 2026-II",
+      "sourceUrl": "https://drive.google.com/drive/folders/1BVgwsiCIN5LGx9IR-0-B-IpMAzHvSzOD?usp=sharing",
+      "sections": [
+        {
+          "heading": "1. Nueve bionegocios amazónicos del laboratorio al escenario presencial",
+          "body": "Tras 8 semanas intensivas de validación científica (IGBM), estrategia de transferencia tecnológica (BioGenia) y estructuración comercial (Incubadora Scale), las nueve startups finalistas de la segunda cohorte 2026-II presentaron sus pitches de tres minutos en el Hub de Innovación Miraflores ante un jurado conformado por Ronald Barzola, Victor Cabana, Jose Acosta y Miguel Vivanco."
+        },
+        {
+          "heading": "2. El podio, la mención honrosa y los puntajes de la cohorte",
+          "body": "Cada propuesta fue evaluada sobre 100 puntos en siete dimensiones: problema y oportunidad amazónica, propuesta de valor, viabilidad comercial, estrategia técnica y regulatoria (incluido el Protocolo de Nagoya), capacidad ejecutora del equipo, impacto socioambiental ODS y calidad de presentación. La Aromática (80.2) y CacaoBiome (75.4) superaron el umbral de 75 puntos con acceso condicional a pre-aceleración, seguidas en tercer lugar por Biocítricos (ex-Aspergillus, Venezuela, 67.1). Moda Yanesha recibió la mención honrosa al mejor pitch."
+        },
+        {
+          "heading": "3. Lo que viene para la Cohorte 2026-II y el llamado 2027-I",
+          "body": "Las startups graduadas recibirán sus certificados oficiales e iniciarán el seguimiento post-bootcamp de 6 a 12 meses junto al consorcio, mientras que La Aromática y CacaoBiome trabajarán en sus hitos de tracción de 30 días. Paralelamente, ya se encuentra abierta la lista de espera para la Cohorte 2027-I."
+        }
+      ],
+      "quote": {
+        "text": "Muy contenta y agradecida por el Demo Day, donde demostraron lo aprendido y construido a lo largo del bootcamp y producto de su esfuerzo. Aún falta construir más; este fue el principio de futuros pitches donde habrá que mejorar la traducción de la ciencia a un lenguaje más sencillo, la dicción y claridad del problema y la solución, así como buscar una emoción en el público como cuando se hace storytelling.",
+        "author": "Dra. Michelle Chirinos-Arias",
+        "role": "Directora Científica · BioHubVenture / IGBM"
+      },
+      "table": {
+        "title": "Tabla consolidada de puntajes oficiales · Demo Day 2026-II",
+        "headers": [
+          "Puesto",
+          "Startup",
+          "Puntaje (0–100)",
+          "Clasificación / Reconocimiento"
+        ],
+        "rows": [
+          [
+            "1.º",
+            "La Aromática",
+            "80.2",
+            "Listo con ajustes menores (Acceso condicional a pre-aceleración)"
+          ],
+          [
+            "2.º",
+            "CacaoBiome",
+            "75.4",
+            "Listo con ajustes menores (Acceso condicional a pre-aceleración)"
+          ],
+          [
+            "3.º",
+            "Biocítricos (ex-Aspergillus · Venezuela)",
+            "67.1",
+            "Fundación sólida · 3.er puesto"
+          ],
+          [
+            "4.º",
+            "Trazagro",
+            "66.2",
+            "Fundación sólida"
+          ],
+          [
+            "5.º",
+            "ReNUA",
+            "65.0",
+            "Fundación sólida"
+          ],
+          [
+            "6.º",
+            "Biological Pharm",
+            "63.9",
+            "Fundación sólida"
+          ],
+          [
+            "7.º",
+            "Hidromorphix (Ecuador)",
+            "63.8",
+            "Fundación sólida"
+          ],
+          [
+            "8.º",
+            "Amazonas Plastic",
+            "63.6",
+            "Fundación sólida"
+          ],
+          [
+            "9.º",
+            "Moda Yanesha",
+            "62.2",
+            "Fundación sólida · Mención Honrosa al Mejor Pitch"
+          ]
+        ]
+      },
+      "gallery": [
+        {
+          "src": "/demoday-2026ii/foto-3.jpg",
+          "caption": "Presentación de CacaoBiome en el Hub de Innovación Miraflores"
+        },
+        {
+          "src": "/demoday-2026ii/foto-1.jpg",
+          "caption": "Moda Yanesha durante su pitch presencial (Mención Honrosa al Mejor Pitch)"
+        },
+        {
+          "src": "/demoday-2026ii/foto-2.jpg",
+          "caption": "Dra. Michelle Chirinos-Arias junto al equipo de Moda Yanesha"
+        },
+        {
+          "src": "/demoday-2026ii/foto-4.jpg",
+          "caption": "Encuentro con fundadoras y equipo organizador tras las presentaciones"
+        }
+      ],
+      "takeaways": [
+        "Traducir la ciencia compleja a un lenguaje claro y cercano multiplica el impacto ante jurados e inversionistas.",
+        "Combinar evidencia técnica con storytelling conecta emocionalmente y acelera acuerdos comerciales.",
+        "La Cohorte 2027-I ya tiene su lista de espera abierta para nuevas bio-startups de Latinoamérica."
+      ],
+      "highlights": [
+        {
+          "value": "9",
+          "label": "Startups finalistas evaluadas"
+        },
+        {
+          "value": "4",
+          "label": "Jurados especialistas"
+        },
+        {
+          "value": "8 sem.",
+          "label": "Aceleración científica y comercial"
+        },
+        {
+          "value": "Miraflores",
+          "label": "Hub de Innovación presencial"
+        }
+      ],
+      "podium": [
+        {
+          "badge": "1.º Puesto",
+          "name": "La Aromática",
+          "score": "80.2",
+          "note": "Listo con ajustes menores · Pre-aceleración"
+        },
+        {
+          "badge": "2.º Puesto",
+          "name": "CacaoBiome",
+          "score": "75.4",
+          "note": "Listo con ajustes menores · Pre-aceleración"
+        },
+        {
+          "badge": "3.º Puesto",
+          "name": "Biocítricos (Venezuela)",
+          "score": "67.1",
+          "note": "Ex-Aspergillus · Fundación sólida"
+        },
+        {
+          "badge": "Mención Honrosa",
+          "name": "Moda Yanesha",
+          "score": "62.2",
+          "note": "Reconocimiento al Mejor Pitch presencial",
+          "isHonor": true
+        }
+      ]
+    },
+    {
       "slug": "propiedad-intelectual-nagoya-latam",
       "type": "guide",
       "category": "Propiedad Intelectual",
@@ -11,7 +179,6 @@
       "readTime": "5 min",
       "date": "Cohorte 2027-I",
       "image": "/image_igbm.png",
-      "featured": true,
       "ctaType": "marketplace",
       "sections": [
         {
@@ -96,63 +263,177 @@
         "Mantén un cap table limpio donde el equipo fundador operativo conserve incentivos claros.",
         "Prepara un data room ligero con ficha tecnológica, hoja de ruta regulatoria y unit economics."
       ]
-    },
-    {
-      "slug": "caso-crybs-diagnostico-biotecnologico",
-      "type": "case",
-      "category": "Caso del Portafolio",
-      "title": "Caso CRYBS: llevando biotecnología aplicada de laboratorio a validación con sello BHV",
-      "excerpt": "Cómo estructurar evidencia técnica, propuesta de valor B2B y preparación para inversión durante las 8 semanas de aceleración.",
-      "author": "Portafolio Alumni BHV",
-      "entity": "Cohorte Graduada",
-      "readTime": "3 min",
-      "date": "Caso Real",
-      "image": "/startups/crybs.png",
-      "ctaType": "marketplace",
-      "sections": [
-        {
-          "heading": "El reto inicial: traducir ciencia compleja a una oferta comercial clara",
-          "body": "Como ocurre en gran parte de spin-offs científicas latinoamericanas, el principal desafío al iniciar el programa no era la calidad técnica en laboratorio, sino empaquetar la tecnología en un producto comprensible para compradores institucionales e inversionistas."
-        },
-        {
-          "heading": "La intervención de las 3 capacidades del consorcio",
-          "body": "Durante las 8 semanas del Bootcamp se trabajó en paralelo la revisión de validación experimental (IGBM), la estrategia de resguardo tecnológico (BioGenia) y el modelo financiero junto al pitch de inversión (Scale), logrando destacar en el Demo Day de su cohorte."
-        }
-      ],
-      "takeaways": [
-        "Una ficha tecnológica clara abre puertas con corporativos mucho más rápido que un paper extenso.",
-        "La combinación de validación científica y narrativa comercial reduce los ciclos de venta B2B."
-      ]
-    },
-    {
-      "slug": "caso-apirobotics-biosafeme-agro-alimentos",
-      "type": "case",
-      "category": "Caso del Portafolio",
-      "title": "Biotecnología e ingeniería en campo: aprendizajes de BioSafe Me y ApiRobotics",
-      "excerpt": "Soluciones desarrolladas en la región que conectan productividad agrícola, inocuidad alimentaria y sostenibilidad medible.",
-      "author": "Portafolio Alumni BHV",
-      "entity": "Casos LATAM",
-      "readTime": "4 min",
-      "date": "Caso Real",
-      "image": "/startups/apirobotics.png",
-      "ctaType": "marketplace",
-      "sections": [
-        {
-          "heading": "Resolver dolores concretos de cadenas agroalimentarias",
-          "body": "Las tecnologías que logran adopción temprana en Latinoamérica comparten un rasgo común: se integran en procesos existentes del productor o agroexportador sin exigirle cambiar toda su operación, demostrando ahorro o incremento de rendimiento desde el primer piloto."
-        },
-        {
-          "heading": "Visibilidad regional a través del Marketplace BHV",
-          "body": "Al estandarizar sus fichas con métricas verificables de impacto ambiental, nivel TRL y tipo de alianza buscada, las startups facilitan que empresas con retos de innovación abierta identifiquen rápidamente oportunidades de piloto o suministro."
-        }
-      ],
-      "takeaways": [
-        "Enfoca tu propuesta en retorno económico directo además del beneficio ambiental.",
-        "Mantén actualizada tu ficha en el Marketplace para conectar con retos corporativos."
-      ]
     }
   ],
   "EN": [
+    {
+      "slug": "resultados-demoday-cohorte-2026-ii",
+      "type": "case",
+      "category": "Demo Day 2026-II",
+      "title": "Inside BioHubVenture’s Cohort 2026-II Demo Day at Hub de Innovación Miraflores",
+      "excerpt": "Nine bio-startups from Peru, Venezuela, and Ecuador pitched before an expert jury. La Aromática, CacaoBiome, and Biocítricos (formerly Aspergillus) led the podium, with Moda Yanesha earning an Honorable Mention for Best Pitch.",
+      "author": "BioHubVenture Consortium",
+      "entity": "IGBM · BioGenia · Scale",
+      "readTime": "4 min",
+      "date": "December 2026",
+      "image": "/demoday-2026ii/foto-3.jpg",
+      "featured": true,
+      "ctaType": "apply",
+      "sourceName": "Official BioHubVenture 2026-II Folder",
+      "sourceUrl": "https://drive.google.com/drive/folders/1BVgwsiCIN5LGx9IR-0-B-IpMAzHvSzOD?usp=sharing",
+      "sections": [
+        {
+          "heading": "1. Nine Amazonian bio-businesses from lab bench to live stage",
+          "body": "Following 8 intensive weeks of scientific validation (IGBM), technology transfer strategy (BioGenia), and commercial structuring (Scale Incubator), the nine finalist startups of Cohort 2026-II delivered three-minute pitches at Hub de Innovación Miraflores before a four-member jury: Ronald Barzola, Victor Cabana, Jose Acosta, and Miguel Vivanco."
+        },
+        {
+          "heading": "2. Podium, honorable mention, and full cohort scores",
+          "body": "Each startup was scored out of 100 across seven dimensions: Amazonian problem and market opportunity, validated value proposition, commercial viability, technical and regulatory pathway (including the Nagoya Protocol), team execution, SDG socio-environmental impact, and pitch delivery. La Aromática (80.2) and CacaoBiome (75.4) crossed the 75-point threshold for conditional pre-acceleration access, followed in third place by Biocítricos (formerly Aspergillus, Venezuela, 67.1). Moda Yanesha received the Honorable Mention for Best Pitch."
+        },
+        {
+          "heading": "3. What comes next for Cohort 2026-II and the 2027-I call",
+          "body": "Graduating startups will receive official certificates and begin 6 to 12 months of post-bootcamp follow-up with the consortium, while La Aromática and CacaoBiome advance on their 30-day traction milestones. Meanwhile, the Cohort 2027-I waitlist is now open for new Latin American bio-startups."
+        }
+      ],
+      "quote": {
+        "text": "Very happy and grateful for the Demo Day, where you showed everything learned and built throughout the bootcamp through your effort. There is still more to build; this was the beginning of future pitches where we will keep improving how we translate science into simpler language, clarity around the problem and solution, and connecting emotionally with the audience through storytelling.",
+        "author": "Dr. Michelle Chirinos-Arias",
+        "role": "Scientific Director · BioHubVenture / IGBM"
+      },
+      "table": {
+        "title": "Official Consolidated Scoreboard · Demo Day 2026-II",
+        "headers": [
+          "Rank",
+          "Startup",
+          "Score (0–100)",
+          "Classification / Recognition"
+        ],
+        "rows": [
+          [
+            "1st",
+            "La Aromática",
+            "80.2",
+            "Ready with minor adjustments (Conditional pre-acceleration)"
+          ],
+          [
+            "2nd",
+            "CacaoBiome",
+            "75.4",
+            "Ready with minor adjustments (Conditional pre-acceleration)"
+          ],
+          [
+            "3rd",
+            "Biocítricos (ex-Aspergillus · Venezuela)",
+            "67.1",
+            "Solid foundation · 3rd place"
+          ],
+          [
+            "4th",
+            "Trazagro",
+            "66.2",
+            "Solid foundation"
+          ],
+          [
+            "5th",
+            "ReNUA",
+            "65.0",
+            "Solid foundation"
+          ],
+          [
+            "6th",
+            "Biological Pharm",
+            "63.9",
+            "Solid foundation"
+          ],
+          [
+            "7th",
+            "Hidromorphix (Ecuador)",
+            "63.8",
+            "Solid foundation"
+          ],
+          [
+            "8th",
+            "Amazonas Plastic",
+            "63.6",
+            "Solid foundation"
+          ],
+          [
+            "9th",
+            "Moda Yanesha",
+            "62.2",
+            "Solid foundation · Honorable Mention for Best Pitch"
+          ]
+        ]
+      },
+      "gallery": [
+        {
+          "src": "/demoday-2026ii/foto-3.jpg",
+          "caption": "CacaoBiome pitching live at Hub de Innovación Miraflores"
+        },
+        {
+          "src": "/demoday-2026ii/foto-1.jpg",
+          "caption": "Moda Yanesha during their live pitch (Honorable Mention for Best Pitch)"
+        },
+        {
+          "src": "/demoday-2026ii/foto-2.jpg",
+          "caption": "Dr. Michelle Chirinos-Arias alongside the Moda Yanesha team"
+        },
+        {
+          "src": "/demoday-2026ii/foto-4.jpg",
+          "caption": "Founders and organizing team after the Demo Day pitches"
+        }
+      ],
+      "takeaways": [
+        "Translating complex science into clear, accessible language multiplies impact with juries and investors.",
+        "Pairing technical evidence with storytelling creates emotional resonance and accelerates B2B deals.",
+        "The Cohort 2027-I waitlist is now open for emerging Latin American bio-startups."
+      ],
+      "highlights": [
+        {
+          "value": "9",
+          "label": "Finalist startups evaluated"
+        },
+        {
+          "value": "4",
+          "label": "Specialist jury members"
+        },
+        {
+          "value": "8 wks",
+          "label": "Scientific & business acceleration"
+        },
+        {
+          "value": "Miraflores",
+          "label": "In-person Innovation Hub"
+        }
+      ],
+      "podium": [
+        {
+          "badge": "1st Place",
+          "name": "La Aromática",
+          "score": "80.2",
+          "note": "Ready with minor adjustments · Pre-acceleration"
+        },
+        {
+          "badge": "2nd Place",
+          "name": "CacaoBiome",
+          "score": "75.4",
+          "note": "Ready with minor adjustments · Pre-acceleration"
+        },
+        {
+          "badge": "3rd Place",
+          "name": "Biocítricos (Venezuela)",
+          "score": "67.1",
+          "note": "Formerly Aspergillus · Solid foundation"
+        },
+        {
+          "badge": "Honorable Mention",
+          "name": "Moda Yanesha",
+          "score": "62.2",
+          "note": "Awarded Best Live Pitch",
+          "isHonor": true
+        }
+      ]
+    },
     {
       "slug": "propiedad-intelectual-nagoya-latam",
       "type": "guide",
@@ -164,7 +445,6 @@
       "readTime": "5 min",
       "date": "Cohort 2027-I",
       "image": "/image_igbm.png",
-      "featured": true,
       "ctaType": "marketplace",
       "sections": [
         {
@@ -249,63 +529,177 @@
         "Maintain a clean cap table where operating founders retain strong long-term incentives.",
         "Prepare a lightweight data room featuring your tech brief, regulatory roadmap, and unit economics."
       ]
-    },
-    {
-      "slug": "caso-crybs-diagnostico-biotecnologico",
-      "type": "case",
-      "category": "Portfolio Case Study",
-      "title": "CRYBS Case Study: taking applied biotech from lab bench to BHV-verified validation",
-      "excerpt": "How to structure technical evidence, B2B value propositions, and investment readiness across 8 weeks of intensive acceleration.",
-      "author": "BHV Alumni Portfolio",
-      "entity": "Graduated Cohort",
-      "readTime": "3 min",
-      "date": "Case Study",
-      "image": "/startups/crybs.png",
-      "ctaType": "marketplace",
-      "sections": [
-        {
-          "heading": "The initial challenge: translating complex science into a clear commercial offer",
-          "body": "As with most Latin American scientific spin-offs, the primary challenge entering the program was not laboratory quality, but packaging the technology into an actionable product understood by institutional buyers and investors."
-        },
-        {
-          "heading": "Coordinated intervention across all 3 consortium pillars",
-          "body": "Over the 8-week Bootcamp, the team worked in parallel on experimental validation review (IGBM), IP protection strategy (BioGenia), and financial modeling alongside their investor pitch (Scale)—standing out at their cohort’s Demo Day."
-        }
-      ],
-      "takeaways": [
-        "A clear technology brief opens corporate doors far faster than a lengthy academic paper.",
-        "Combining scientific validation with a sharp commercial narrative shortens B2B sales cycles."
-      ]
-    },
-    {
-      "slug": "caso-apirobotics-biosafeme-agro-alimentos",
-      "type": "case",
-      "category": "Portfolio Case Study",
-      "title": "Biotechnology and engineering in the field: lessons from BioSafe Me and ApiRobotics",
-      "excerpt": "Regional solutions connecting agricultural productivity, food safety, and measurable sustainability.",
-      "author": "BHV Alumni Portfolio",
-      "entity": "LATAM Case Studies",
-      "readTime": "4 min",
-      "date": "Case Study",
-      "image": "/startups/apirobotics.png",
-      "ctaType": "marketplace",
-      "sections": [
-        {
-          "heading": "Solving concrete pain points across agri-food supply chains",
-          "body": "Technologies that achieve early adoption in Latin America share a key trait: they integrate seamlessly into existing producer or agro-exporter workflows without requiring an operational overhaul, demonstrating cost savings or yield gains from the very first pilot."
-        },
-        {
-          "heading": "Regional visibility through the BHV Marketplace",
-          "body": "By standardizing their technology profiles with verifiable environmental impact metrics, TRL levels, and desired partnership models, startups make it easy for corporations with open-innovation challenges to quickly identify pilot or supply opportunities."
-        }
-      ],
-      "takeaways": [
-        "Anchor your pitch in direct economic ROI alongside measurable environmental benefits.",
-        "Keep your Marketplace profile updated to match incoming corporate innovation challenges."
-      ]
     }
   ],
   "PT": [
+    {
+      "slug": "resultados-demoday-cohorte-2026-ii",
+      "type": "case",
+      "category": "Demo Day 2026-II",
+      "title": "Como foi o Demo Day da Coorte 2026-II da BioHubVenture no Hub de Inovação Miraflores",
+      "excerpt": "Nove bio-startups do Peru, Venezuela e Equador apresentaram suas soluções ao júri. La Aromática, CacaoBiome e Biocítricos (ex-Aspergillus) lideraram o pódio, com menção honrosa de melhor pitch para Moda Yanesha.",
+      "author": "Consórcio BioHubVenture",
+      "entity": "IGBM · BioGenia · Scale",
+      "readTime": "4 min",
+      "date": "Dezembro 2026",
+      "image": "/demoday-2026ii/foto-3.jpg",
+      "featured": true,
+      "ctaType": "apply",
+      "sourceName": "Pasta Oficial BioHubVenture 2026-II",
+      "sourceUrl": "https://drive.google.com/drive/folders/1BVgwsiCIN5LGx9IR-0-B-IpMAzHvSzOD?usp=sharing",
+      "sections": [
+        {
+          "heading": "1. Nove bionegócios amazônicos do laboratório ao palco presencial",
+          "body": "Após 8 semanas intensivas de validação científica (IGBM), estratégia de transferência tecnológica (BioGenia) e estruturação comercial (Incubadora Scale), as nove startups finalistas da segunda coorte 2026-II apresentaram seus pitches de três minutos no Hub de Inovação Miraflores diante do júri formado por Ronald Barzola, Victor Cabana, Jose Acosta e Miguel Vivanco."
+        },
+        {
+          "heading": "2. O pódio, a menção honrosa e a pontuação da coorte",
+          "body": "Cada proposta foi avaliada de 0 a 100 em sete dimensões: problema e oportunidade amazônica, proposta de valor, viabilidade comercial, estratégia técnica e regulatória (incluindo o Protocolo de Nagoya), capacidade de execução da equipe, impacto socioambiental ODS e qualidade de apresentação. La Aromática (80.2) e CacaoBiome (75.4) superaram a marca de 75 pontos com acesso condicional à pré-aceleração, seguidas em terceiro lugar pela Biocítricos (ex-Aspergillus, Venezuela, 67.1). A Moda Yanesha recebeu a Menção Honrosa de Melhor Pitch."
+        },
+        {
+          "heading": "3. Próximos passos para a Coorte 2026-II e chamada 2027-I",
+          "body": "As startups graduadas receberão seus certificados oficiais e iniciarão o acompanhamento pós-bootcamp de 6 a 12 meses com o consórcio, enquanto La Aromática e CacaoBiome avançam nos marcos de tração de 30 dias. Paralelamente, a lista de espera para a Coorte 2027-I já está aberta."
+        }
+      ],
+      "quote": {
+        "text": "Muito feliz e grata pelo Demo Day, onde vocês demonstraram o que aprenderam e construíram ao longo do bootcamp com seu esforço. Ainda há muito a construir; este foi o começo de futuros pitches nos quais será importante aprimorar a tradução da ciência para uma linguagem mais simples, a dicção e clareza do problema e da solução, além de gerar emoção no público por meio do storytelling.",
+        "author": "Dra. Michelle Chirinos-Arias",
+        "role": "Diretora Científica · BioHubVenture / IGBM"
+      },
+      "table": {
+        "title": "Tabela consolidada de pontuações oficiais · Demo Day 2026-II",
+        "headers": [
+          "Posição",
+          "Startup",
+          "Pontuação (0–100)",
+          "Classificação / Reconhecimento"
+        ],
+        "rows": [
+          [
+            "1.º",
+            "La Aromática",
+            "80.2",
+            "Pronto com ajustes menores (Acesso condicional à pré-aceleração)"
+          ],
+          [
+            "2.º",
+            "CacaoBiome",
+            "75.4",
+            "Pronto com ajustes menores (Acesso condicional à pré-aceleração)"
+          ],
+          [
+            "3.º",
+            "Biocítricos (ex-Aspergillus · Venezuela)",
+            "67.1",
+            "Fundação sólida · 3.º lugar"
+          ],
+          [
+            "4.º",
+            "Trazagro",
+            "66.2",
+            "Fundação sólida"
+          ],
+          [
+            "5.º",
+            "ReNUA",
+            "65.0",
+            "Fundação sólida"
+          ],
+          [
+            "6.º",
+            "Biological Pharm",
+            "63.9",
+            "Fundação sólida"
+          ],
+          [
+            "7.º",
+            "Hidromorphix (Equador)",
+            "63.8",
+            "Fundação sólida"
+          ],
+          [
+            "8.º",
+            "Amazonas Plastic",
+            "63.6",
+            "Fundação sólida"
+          ],
+          [
+            "9.º",
+            "Moda Yanesha",
+            "62.2",
+            "Fundação sólida · Menção Honrosa de Melhor Pitch"
+          ]
+        ]
+      },
+      "gallery": [
+        {
+          "src": "/demoday-2026ii/foto-3.jpg",
+          "caption": "Apresentação da CacaoBiome no Hub de Inovação Miraflores"
+        },
+        {
+          "src": "/demoday-2026ii/foto-1.jpg",
+          "caption": "Moda Yanesha durante seu pitch presencial (Menção Honrosa de Melhor Pitch)"
+        },
+        {
+          "src": "/demoday-2026ii/foto-2.jpg",
+          "caption": "Dra. Michelle Chirinos-Arias ao lado da equipe Moda Yanesha"
+        },
+        {
+          "src": "/demoday-2026ii/foto-4.jpg",
+          "caption": "Encontro com fundadoras e equipe organizadora após os pitches"
+        }
+      ],
+      "takeaways": [
+        "Traduzir ciência complexa para uma linguagem clara multiplica o impacto diante de jurados e investidores.",
+        "Unir evidência técnica e storytelling cria conexão emocional e acelera parcerias comerciais.",
+        "A lista de espera da Coorte 2027-I já está aberta para novas bio-startups da América Latina."
+      ],
+      "highlights": [
+        {
+          "value": "9",
+          "label": "Startups finalistas avaliadas"
+        },
+        {
+          "value": "4",
+          "label": "Jurados especialistas"
+        },
+        {
+          "value": "8 sem.",
+          "label": "Aceleração científica e comercial"
+        },
+        {
+          "value": "Miraflores",
+          "label": "Hub de Inovação presencial"
+        }
+      ],
+      "podium": [
+        {
+          "badge": "1.º Lugar",
+          "name": "La Aromática",
+          "score": "80.2",
+          "note": "Pronto com ajustes menores · Pré-aceleração"
+        },
+        {
+          "badge": "2.º Lugar",
+          "name": "CacaoBiome",
+          "score": "75.4",
+          "note": "Pronto com ajustes menores · Pré-aceleração"
+        },
+        {
+          "badge": "3.º Lugar",
+          "name": "Biocítricos (Venezuela)",
+          "score": "67.1",
+          "note": "Ex-Aspergillus · Fundação sólida"
+        },
+        {
+          "badge": "Menção Honrosa",
+          "name": "Moda Yanesha",
+          "score": "62.2",
+          "note": "Reconhecimento de Melhor Pitch presencial",
+          "isHonor": true
+        }
+      ]
+    },
     {
       "slug": "propiedad-intelectual-nagoya-latam",
       "type": "guide",
@@ -317,7 +711,6 @@
       "readTime": "5 min",
       "date": "Coorte 2027-I",
       "image": "/image_igbm.png",
-      "featured": true,
       "ctaType": "marketplace",
       "sections": [
         {
@@ -401,60 +794,6 @@
         "Combine subvenções para P&D com capital privado para tração comercial (blended finance).",
         "Mantenha um cap table limpo onde os fundadores operacionais preservem incentivos claros.",
         "Prepare um data room enxuto com ficha tecnológica, roteiro regulatório e unit economics."
-      ]
-    },
-    {
-      "slug": "caso-crybs-diagnostico-biotecnologico",
-      "type": "case",
-      "category": "Caso do Portfólio",
-      "title": "Caso CRYBS: levando biotecnologia aplicada do laboratório à validação com selo BHV",
-      "excerpt": "Como estruturar evidência técnica, proposta de valor B2B e preparação para investimento durante as 8 semanas de aceleração.",
-      "author": "Portfólio Alumni BHV",
-      "entity": "Coorte Graduada",
-      "readTime": "3 min",
-      "date": "Caso Real",
-      "image": "/startups/crybs.png",
-      "ctaType": "marketplace",
-      "sections": [
-        {
-          "heading": "O desafio inicial: traduzir ciência complexa em uma oferta comercial clara",
-          "body": "Como ocorre em grande parte das spin-offs científicas latino-americanas, o principal desafio ao iniciar o programa não era a qualidade técnica em laboratório, mas empacotar a tecnologia em um produto compreensível para compradores institucionais e investidores."
-        },
-        {
-          "heading": "A atuação integrada das 3 capacidades do consórcio",
-          "body": "Durante as 8 semanas do Bootcamp trabalhou-se em paralelo a revisão de validação experimental (IGBM), a estratégia de proteção tecnológica (BioGenia) e o modelo financeiro junto ao pitch de investimento (Scale), destacando-se no Demo Day da sua coorte."
-        }
-      ],
-      "takeaways": [
-        "Uma ficha tecnológica clara abre portas com corporações muito mais rápido do que um artigo extenso.",
-        "A combinação de validação científica e narrativa comercial reduz os ciclos de venda B2B."
-      ]
-    },
-    {
-      "slug": "caso-apirobotics-biosafeme-agro-alimentos",
-      "type": "case",
-      "category": "Caso do Portfólio",
-      "title": "Biotecnologia e engenharia em campo: aprendizados da BioSafe Me e ApiRobotics",
-      "excerpt": "Soluções desenvolvidas na região que conectam produtividade agrícola, segurança de alimentos e sustentabilidade mensurável.",
-      "author": "Portfólio Alumni BHV",
-      "entity": "Casos LATAM",
-      "readTime": "4 min",
-      "date": "Caso Real",
-      "image": "/startups/apirobotics.png",
-      "ctaType": "marketplace",
-      "sections": [
-        {
-          "heading": "Resolver dores concretas das cadeias agroalimentares",
-          "body": "As tecnologias que conquistam adoção inicial na América Latina compartilham um traço comum: integram-se aos processos existentes do produtor ou agroexportador sem exigir mudança total da operação, demonstrando economia ou ganho de produtividade desde o primeiro piloto."
-        },
-        {
-          "heading": "Visibilidade regional através do Marketplace BHV",
-          "body": "Ao padronizar suas fichas com métricas verificáveis de impacto ambiental, nível TRL e tipo de parceria buscada, as startups facilitam que empresas com desafios de inovação aberta identifiquem rapidamente oportunidades de piloto ou fornecimento."
-        }
-      ],
-      "takeaways": [
-        "Foque sua proposta no retorno econômico direto além do benefício ambiental.",
-        "Mantenha sua ficha atualizada no Marketplace para conectar-se com desafios corporativos."
       ]
     }
   ]
