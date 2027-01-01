@@ -1,6 +1,41 @@
 {
   "ES": [
     {
+      "slug": "diagnostico-molecular-salud-tropical-y-validacion-preclinica-en",
+      "type": "guide",
+      "category": "Salud & Biotecnología",
+      "title": "Diagnóstico Molecular, Salud Tropical y Validación Preclínica en LATAM: claves prácticas para founders (Enero de 2027)",
+      "excerpt": "Análisis mensual del ecosistema sobre diagnóstico molecular, salud tropical y validación preclínica en latam y cómo estructurar pilotos, validación técnica y tracción comercial en Latinoamérica.",
+      "author": "Equipo Editorial & Científico BHV",
+      "entity": "Comité Científico IGBM",
+      "readTime": "5 min",
+      "date": "Enero de 2027",
+      "image": "/image_igbm.png",
+      "featured": true,
+      "ctaType": "srl",
+      "sourceName": "Pan American Health Organization (PAHO)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUFZ1YUJlRWt3bnBwZnBMbDdmbFBOUHhCQ2dqM2QyNlp2bUJzaVdjRExPcV9USkU0RlAxVWFmSG1KcVQ5WXhaNy0wUDQ1cDIyTmVHX1V2SlRJZ2t6R28tckN5UDgyZklMNWxtb2J0N2RjSmRKdzg4LXBUa0dKdW9QVDRxV2syMUdsRHB1S3RhemZydThMQjBjb0hjMkx4TmlfLTBaVDVvcy1uR00?oc=5",
+      "sections": [
+        {
+          "heading": "1. Señal actual del mercado y la ciencia en la región",
+          "body": "El seguimiento mensual de tendencias destaca \"Cuba y Brasil consolidan alianzas estratégicas en salud y biotecnología - Pan American Health Organization (PAHO)\" (Pan American Health Organization (PAHO)) como una señal relevante para emprendedores científicos. En Latinoamérica, traducir avances de laboratorio en soluciones adoptables exige alinear desde temprano la evidencia experimental con necesidades operativas concretas de productores e industrias."
+        },
+        {
+          "heading": "2. Ruta regulatoria y validación en entorno relevante",
+          "body": "Antes de comprometer capital en escalamiento industrial, valida reproducibilidad técnica junto a laboratorios aliados y verifica los requisitos regulatorios aplicables en tu mercado objetivo (SENASA, DIGESA, INVIMA, ANVISA o cumplimiento del Protocolo de Nagoya cuando intervienen recursos biológicos nativos)."
+        },
+        {
+          "heading": "3. Cómo convertir esta oportunidad en tracción B2B o inversión",
+          "body": "Documenta métricas cuantificables de ahorro, productividad o reducción de impacto ambiental en una Ficha Tecnológica estandarizada. Esto facilita acuerdos de piloto co-financiado con corporativos y fortalece tu posición ante convocatorias CTI y rondas Pre-Seed."
+        }
+      ],
+      "takeaways": [
+        "Conecta tu validación de laboratorio con un indicador económico directo para el cliente B2B.",
+        "Anticípate a los permisos sanitarios y de biodiversidad desde TRL 4.",
+        "Mantén actualizada tu ficha en el Marketplace BHV para captar pilotos corporativos."
+      ]
+    },
+    {
       "slug": "resultados-demoday-cohorte-2026-ii",
       "type": "case",
       "category": "Demo Day 2026-II",
@@ -11,7 +46,6 @@
       "readTime": "4 min",
       "date": "Diciembre 2026",
       "image": "/demoday-2026ii/foto-3.jpg",
-      "featured": true,
       "ctaType": "apply",
       "sourceName": "Carpeta Oficial BioHubVenture 2026-II",
       "sourceUrl": "https://drive.google.com/drive/folders/1BVgwsiCIN5LGx9IR-0-B-IpMAzHvSzOD?usp=sharing",
@@ -267,6 +301,41 @@
   ],
   "EN": [
     {
+      "slug": "diagnostico-molecular-salud-tropical-y-validacion-preclinica-en",
+      "type": "guide",
+      "category": "Health & Biotech",
+      "title": "Molecular Diagnostics, Tropical Health, and Preclinical Validation in LATAM: practical takeaways for founders (January 2027)",
+      "excerpt": "Monthly ecosystem brief on molecular diagnostics, tropical health, and preclinical validation in latam and how to structure pilots, technical validation, and commercial traction across Latin America.",
+      "author": "BHV Editorial & Scientific Team",
+      "entity": "IGBM Scientific Committee",
+      "readTime": "5 min",
+      "date": "January 2027",
+      "image": "/image_igbm.png",
+      "featured": true,
+      "ctaType": "srl",
+      "sourceName": "Pan American Health Organization (PAHO)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUFZ1YUJlRWt3bnBwZnBMbDdmbFBOUHhCQ2dqM2QyNlp2bUJzaVdjRExPcV9USkU0RlAxVWFmSG1KcVQ5WXhaNy0wUDQ1cDIyTmVHX1V2SlRJZ2t6R28tckN5UDgyZklMNWxtb2J0N2RjSmRKdzg4LXBUa0dKdW9QVDRxV2syMUdsRHB1S3RhemZydThMQjBjb0hjMkx4TmlfLTBaVDVvcy1uR00?oc=5",
+      "sections": [
+        {
+          "heading": "1. Current market and scientific signal across the region",
+          "body": "This month's ecosystem monitoring highlights \"Cuba y Brasil consolidan alianzas estratégicas en salud y biotecnología - Pan American Health Organization (PAHO)\" (Pan American Health Organization (PAHO)) as an actionable signal for science founders. Across Latin America, turning bench breakthroughs into adoptable solutions requires aligning experimental evidence early with concrete industrial workflows."
+        },
+        {
+          "heading": "2. Regulatory pathway and relevant-environment validation",
+          "body": "Before committing capital to industrial scale-up, validate technical reproducibility alongside partner laboratories and map applicable regulatory requirements in your target market (SENASA, DIGESA, INVIMA, ANVISA, or Nagoya Protocol compliance when working with native genetic resources)."
+        },
+        {
+          "heading": "3. Turning this opportunity into B2B traction or funding",
+          "body": "Document quantifiable cost-saving, yield, or environmental metrics in a standardized Technology Sheet. Clear metrics accelerate co-funded corporate pilots and strengthen applications for non-dilutive grants and Pre-Seed rounds."
+        }
+      ],
+      "takeaways": [
+        "Tie laboratory validation directly to an economic KPI for your B2B buyer.",
+        "Map sanitary and biodiversity access permits starting at TRL 4.",
+        "Keep your BHV Marketplace technology profile updated for corporate matchmaking."
+      ]
+    },
+    {
       "slug": "resultados-demoday-cohorte-2026-ii",
       "type": "case",
       "category": "Demo Day 2026-II",
@@ -277,7 +346,6 @@
       "readTime": "4 min",
       "date": "December 2026",
       "image": "/demoday-2026ii/foto-3.jpg",
-      "featured": true,
       "ctaType": "apply",
       "sourceName": "Official BioHubVenture 2026-II Folder",
       "sourceUrl": "https://drive.google.com/drive/folders/1BVgwsiCIN5LGx9IR-0-B-IpMAzHvSzOD?usp=sharing",
@@ -533,6 +601,41 @@
   ],
   "PT": [
     {
+      "slug": "diagnostico-molecular-salud-tropical-y-validacion-preclinica-en",
+      "type": "guide",
+      "category": "Saúde & Biotecnologia",
+      "title": "Diagnóstico Molecular, Saúde Tropical e Validação Pré-Clínica na LATAM: chaves práticas para fundadores (Janeiro de 2027)",
+      "excerpt": "Análise mensal do ecossistema sobre diagnóstico molecular, saúde tropical e validação pré-clínica na latam e como estruturar pilotos, validação técnica e tração comercial na América Latina.",
+      "author": "Equipe Editorial & Científica BHV",
+      "entity": "Comitê Científico IGBM",
+      "readTime": "5 min",
+      "date": "Janeiro de 2027",
+      "image": "/image_igbm.png",
+      "featured": true,
+      "ctaType": "srl",
+      "sourceName": "Pan American Health Organization (PAHO)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUFZ1YUJlRWt3bnBwZnBMbDdmbFBOUHhCQ2dqM2QyNlp2bUJzaVdjRExPcV9USkU0RlAxVWFmSG1KcVQ5WXhaNy0wUDQ1cDIyTmVHX1V2SlRJZ2t6R28tckN5UDgyZklMNWxtb2J0N2RjSmRKdzg4LXBUa0dKdW9QVDRxV2syMUdsRHB1S3RhemZydThMQjBjb0hjMkx4TmlfLTBaVDVvcy1uR00?oc=5",
+      "sections": [
+        {
+          "heading": "1. Sinal atual do mercado e da ciência na região",
+          "body": "O monitoramento mensal de tendências destaca \"Cuba y Brasil consolidan alianzas estratégicas en salud y biotecnología - Pan American Health Organization (PAHO)\" (Pan American Health Organization (PAHO)) como um sinal relevante para empreendedores científicos. Na América Latina, transformar avanços de bancada em soluções adotáveis exige alinhar cedo a evidência experimental às demandas operacionais da indústria."
+        },
+        {
+          "heading": "2. Rota regulatória e validação em ambiente relevante",
+          "body": "Antes de comprometer capital em escala industrial, valide a reprodutibilidade técnica com laboratórios parceiros e verifique os requisitos regulatórios do mercado-alvo (ANVISA, MAPA, SENASA, INVIMA ou conformidade com SisGen / Protocolo de Nagoya para biodiversidade nativa)."
+        },
+        {
+          "heading": "3. Como converter essa oportunidade em tração B2B ou investimento",
+          "body": "Documente métricas quantificáveis de economia, produtividade ou impacto ambiental em uma Ficha Tecnológica padronizada. Isso acelera pilotos cofinanciados com corporações e fortalece candidaturas a editais de fomento e rodadas Pre-Seed."
+        }
+      ],
+      "takeaways": [
+        "Conecte sua validação laboratorial a um indicador econômico direto para o cliente B2B.",
+        "Antecipe registros sanitários e de acesso ao patrimônio genético a partir do TRL 4.",
+        "Mantenha sua ficha atualizada no Marketplace BHV para atrair pilotos corporativos."
+      ]
+    },
+    {
       "slug": "resultados-demoday-cohorte-2026-ii",
       "type": "case",
       "category": "Demo Day 2026-II",
@@ -543,7 +646,6 @@
       "readTime": "4 min",
       "date": "Dezembro 2026",
       "image": "/demoday-2026ii/foto-3.jpg",
-      "featured": true,
       "ctaType": "apply",
       "sourceName": "Pasta Oficial BioHubVenture 2026-II",
       "sourceUrl": "https://drive.google.com/drive/folders/1BVgwsiCIN5LGx9IR-0-B-IpMAzHvSzOD?usp=sharing",
